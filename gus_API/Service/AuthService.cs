@@ -33,7 +33,7 @@ namespace gus_API.Service
                 RoleId = (int)RoleEnum.Client,
                 IsActive = true,
                 Salt = salt,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.Now
             };
 
 
@@ -74,7 +74,7 @@ namespace gus_API.Service
             if (code == null)
                 throw new InvalidOperationException("Неверный код");
 
-            if (code.ExpiresAt <= DateTime.UtcNow)
+            if (code.ExpiresAt <= DateTime.Now)
                 throw new InvalidOperationException("Код подтверждения истек");
 
             var token = _tokenService.GenerateToken(code.User);
@@ -91,7 +91,7 @@ namespace gus_API.Service
             if (user == null) return; 
 
             var userBans = await _context.UserBans.Where(i => i.User == user).ToListAsync();
-            if (userBans.Any(b => b.EndDate > DateTime.UtcNow))
+            if (userBans.Any(b => b.EndDate > DateTime.Now))
                 throw new InvalidOperationException("Пользователь заблокирован");
 
             var token = _tokenService.GeneratePasswordResetToken();
@@ -99,8 +99,8 @@ namespace gus_API.Service
             _context.PasswordResets.Add(new PasswordReset
             {
                 Token = token,
-                CreatedAt = DateTime.UtcNow,
-                ExpiresAt = DateTime.UtcNow.AddMinutes(15),
+                CreatedAt = DateTime.Now,
+                ExpiresAt = DateTime.Now.AddMinutes(15),
                 UserId = user.Id,
                 Used = false
             });
@@ -114,7 +114,7 @@ namespace gus_API.Service
             var tokenRecord = await _context.PasswordResets
                 .FirstOrDefaultAsync(t => t.Token == model.Token && !t.Used);
 
-            if (tokenRecord == null || tokenRecord.ExpiresAt < DateTime.UtcNow)
+            if (tokenRecord == null || tokenRecord.ExpiresAt < DateTime.Now)
                 throw new InvalidOperationException("Ссылка недействительна или истекла");
 
             if (model.Password != model.Reset)

@@ -16,7 +16,15 @@ namespace gus_API.Service
         }
         private async Task<List<ProductCardDto>> GetCards(List<Product> products)
         {
-            var user = await _userService.GetCurrentUserAsync();
+            User? user = null;
+
+            try
+            {
+                user = await _userService.GetCurrentUserAsync();
+            }
+            catch
+            {
+            }
 
             List<int> favoriteProductIds = new();
 
@@ -47,6 +55,7 @@ namespace gus_API.Service
 
             return cards;
         }
+
 
 
 
