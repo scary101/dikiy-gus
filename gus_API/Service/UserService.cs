@@ -37,6 +37,18 @@ namespace gus_API.Service
             }   
             return userId;
         }
+        public async Task CheckAdmin()
+        {
+            var userIdClaim = _httpContextAccessor.HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
+                throw new UnauthorizedAccessException("Invalid token");
+            var user = await _context.Users.FindAsync(userId);
+
+            if (user == null || !user.RoleId.Equals((int)RoleEnum.Админ))
+            {
+                throw new UnauthorizedAccessException("В доступе отказано");
+            }
+        }
         public async Task<Entrepreneur> GetCurrentEntrepreneurAsync()
         {
             int userId = GetCurrentUserId();

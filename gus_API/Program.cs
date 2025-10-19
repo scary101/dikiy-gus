@@ -84,6 +84,14 @@ builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<WalletService>();
 builder.Services.AddScoped<ReviewService>();
+builder.Services.AddScoped<AuditService>();
+builder.Services.AddScoped<BackupService>();
+builder.Services.AddScoped<ImportService>();
+
+builder.Services.AddSwaggerGen(c =>
+{
+    c.EnableAnnotations();
+});
 
 
 var app = builder.Build();

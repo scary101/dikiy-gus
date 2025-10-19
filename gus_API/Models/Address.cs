@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace gus_API.Models;
 
@@ -19,5 +20,6 @@ public partial class Address
 
     public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
 
+    [JsonIgnore]
     public virtual User User { get; set; } = null!;
 }

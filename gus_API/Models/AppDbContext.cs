@@ -19,6 +19,8 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<Address> Addresses { get; set; }
 
+    public virtual DbSet<AuditLog> AuditLogs { get; set; }
+
     public virtual DbSet<Cart> Carts { get; set; }
 
     public virtual DbSet<Category> Categories { get; set; }
@@ -119,6 +121,28 @@ public partial class AppDbContext : DbContext
                 .HasForeignKey(d => d.UserId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("addresses_user_id_fkey");
+        });
+
+        modelBuilder.Entity<AuditLog>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("audit_log_pkey");
+
+            entity.ToTable("audit_log");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Action).HasColumnName("action");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("created_at");
+            entity.Property(e => e.NewValues)
+                .HasColumnType("jsonb")
+                .HasColumnName("new_values");
+            entity.Property(e => e.OldValues)
+                .HasColumnType("jsonb")
+                .HasColumnName("old_values");
+            entity.Property(e => e.RecordId).HasColumnName("record_id");
+            entity.Property(e => e.TableName).HasColumnName("table_name");
         });
 
         modelBuilder.Entity<Cart>(entity =>
@@ -426,7 +450,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Price).HasColumnName("price");
             entity.Property(e => e.Rating).HasColumnName("rating");
             entity.Property(e => e.ReviewsCount).HasColumnName("reviews_count");
-            entity.Property(e => e.Stock).HasColumnName("stock");
+            entity.Property(e => e.Stock)
+                .HasDefaultValue(0)
+                .HasColumnName("stock");
             entity.Property(e => e.UpdatedAt)
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("updated_at");
