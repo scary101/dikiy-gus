@@ -15,7 +15,7 @@ namespace gus_API.Controllers
             _catalogService = catalogService;
         }
         [HttpGet("main")]
-        public async Task<IActionResult> GetMainPageCards([FromQuery] int count = 12)
+        public async Task<IActionResult> GetMainPageCards([FromQuery] int count = 20)
         {
             var products = await _catalogService.GetMainPageCards(count);
             return Ok(products);

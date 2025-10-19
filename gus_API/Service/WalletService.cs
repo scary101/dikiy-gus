@@ -95,6 +95,6 @@ namespace gus_API.Service
                 .ToList();
         }
 
-
+ 
     }
 }

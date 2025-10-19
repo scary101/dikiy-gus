@@ -79,7 +79,7 @@ namespace gus_API.Service
             return query;
         }
 
-        public async Task<List<ProductCardDto>> GetMainPageCards(int count = 12)
+        public async Task<List<ProductCardDto>> GetMainPageCards(int count = 20)
         {
             var products = await _context.Products
                 .Where(p => p.IsActive == true && p.Stock > 0)
@@ -216,6 +216,7 @@ namespace gus_API.Service
                     UserId = r.UserId,
                     Rating = r.Rating,
                     Text = r.Text,
+                    UserName = r.User != null ? r.User.FirstName : "Аноним",
                     CreatedAt = r.CreatedAt
                 }).ToList()
             };

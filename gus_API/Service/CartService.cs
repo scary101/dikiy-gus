@@ -20,7 +20,7 @@ namespace gus_API.Service
             var user = await _userService.GetCurrentUserAsync();
 
             var product = await _context.Products.FindAsync(productId);
-            if (product == null || product.Stock <= 0)
+            if (product == null || product.Stock <= 0 || product.IsActive == false || product.Stock == null )
                 throw new InvalidOperationException("Товар не найден или закончился");
 
             var cartItem = await _context.Carts

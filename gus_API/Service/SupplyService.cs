@@ -58,9 +58,12 @@ namespace gus_API.Service
             if (supply == null)
                 throw new InvalidOperationException("Поставка не найдена");
 
+            if(supply.StatusId == 3)
+                throw new InvalidOperationException("Поставка была завершнена");
+
             supply.StatusId = model.Status_id;
 
-            if (model.Status_id == 2)
+            if (model.Status_id == 3)
             {
                 supply.ManagerId = manager;
                 supply.CompletedAt = DateTime.Now;
@@ -75,6 +78,7 @@ namespace gus_API.Service
                     if (product != null)
                     {
                         product.Stock = (product.Stock ?? 0) + supplyItem.Quantity;
+                        product.IsActive = true;
                     }
                 }
             }

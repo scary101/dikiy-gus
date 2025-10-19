@@ -1,6 +1,7 @@
 ﻿using gus_API.Models;
 using gus_API.Models.DTOs.ProductDTOs;
 using gus_API.Models.DTOs.SupplyDTOs;
+using gus_API.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace gus_API.Service
@@ -150,6 +151,12 @@ namespace gus_API.Service
             if (product == null)
                 throw new InvalidOperationException("Продукт не найден или не принадлежит текущему предпринимателю.");
 
+            if (model.IsActive.HasValue && model.IsActive.Value == false)
+            {
+                await DeleteProduct(product);
+                return;
+            }
+
             product.Name = model.Name;
             product.Description = model.Description;
             product.Price = model.Price;
@@ -197,7 +204,57 @@ namespace gus_API.Service
 
             await _context.SaveChangesAsync();
         }
-        
+
+        public async Task DeleteProduct(Product product)
+        {
+
+            var activeOrdersWithProduct = await _context.Orders
+                .Include(o => o.OrderItems)
+                .Where(o =>
+                    o.OrderItems.Any(oi => oi.ProductId == product.Id) &&
+                    o.StatusId != (int)OrderStatusEnum.Отменен &&
+                    o.StatusId != (int)OrderStatusEnum.Завершен)
+                .ToListAsync();
+
+            using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                foreach (var order in activeOrdersWithProduct)
+                {
+                    var itemsToRemove = order.OrderItems
+                        .Where(oi => oi.ProductId == product.Id)
+                        .ToList();
+
+                    if (order.OrderItems.Count == itemsToRemove.Count)
+                    {
+                        order.StatusId = (int)OrderStatusEnum.Отменен;
+                        order.Total = 0;
+                    }
+                    else
+                    {
+                        foreach (var item in itemsToRemove)
+                        {
+                            order.OrderItems.Remove(item);
+                            _context.OrderItems.Remove(item);
+                        }
+
+                        order.Total = order.OrderItems.Sum(i => i.Price * i.Quantity);
+                    }
+                }
+
+                product.IsActive = false;
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw new InvalidOperationException("Ошибка при удалении товара");
+            }
+        }
+
 
     }
 }

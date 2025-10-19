@@ -64,7 +64,7 @@ namespace gus_API.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = "Внутренняя ошибка сервера" });
+                return BadRequest("В доступе отказано"); ;
             }
         }
 
