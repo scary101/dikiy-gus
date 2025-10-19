@@ -31,7 +31,7 @@ namespace gus_API.Service
                 throw new UnauthorizedAccessException("Invalid token");
             var user = await _context.Users.FindAsync(userId);
 
-            if (user == null || !user.RoleId.Equals((int)RoleEnum.Manager))
+            if (user == null || !user.RoleId.Equals((int)RoleEnum.Склад))
             {
                 throw new UnauthorizedAccessException("В доступе отказано");
             }   
@@ -51,8 +51,13 @@ namespace gus_API.Service
             return entrepreneur;
         }
 
-        public Task<User> GetCurrentUserAsync() =>
-            _context.Users.FirstOrDefaultAsync(u => u.Id == GetCurrentUserId());
+        public async Task<User> GetCurrentUserAsync()
+        {
+            int currentUserId = GetCurrentUserId();
+            return await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == currentUserId);
+        }
+
     }
 
 }

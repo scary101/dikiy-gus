@@ -37,6 +37,8 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<OrderItem> OrderItems { get; set; }
 
+    public virtual DbSet<OrderStatus> OrderStatuses { get; set; }
+
     public virtual DbSet<PasswordReset> PasswordResets { get; set; }
 
     public virtual DbSet<Payout> Payouts { get; set; }
@@ -290,9 +292,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.CreatedAt)
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("created_at");
-            entity.Property(e => e.Status)
-                .HasColumnType("character varying")
-                .HasColumnName("status");
+            entity.Property(e => e.StatusId)
+                .HasDefaultValue(1)
+                .HasColumnName("status_id");
             entity.Property(e => e.Total).HasColumnName("total");
             entity.Property(e => e.UpdatedAt)
                 .HasColumnType("timestamp without time zone")
@@ -303,6 +305,11 @@ public partial class AppDbContext : DbContext
                 .HasForeignKey(d => d.AddressId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("orders_address_id_fkey");
+
+            entity.HasOne(d => d.Status).WithMany(p => p.Orders)
+                .HasForeignKey(d => d.StatusId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("fk_order_status");
 
             entity.HasOne(d => d.User).WithMany(p => p.Orders)
                 .HasForeignKey(d => d.UserId)
@@ -331,6 +338,20 @@ public partial class AppDbContext : DbContext
                 .HasForeignKey(d => d.ProductId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("order_items_product_id_fkey");
+        });
+
+        modelBuilder.Entity<OrderStatus>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("order_statuses_pkey");
+
+            entity.ToTable("order_statuses");
+
+            entity.HasIndex(e => e.Name, "order_statuses_name_key").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Name)
+                .HasMaxLength(50)
+                .HasColumnName("name");
         });
 
         modelBuilder.Entity<PasswordReset>(entity =>
@@ -609,6 +630,7 @@ public partial class AppDbContext : DbContext
 
             entity.HasOne(d => d.Role).WithMany(p => p.Users)
                 .HasForeignKey(d => d.RoleId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("users_role_id_fkey");
         });
 
@@ -642,14 +664,15 @@ public partial class AppDbContext : DbContext
 
             entity.ToTable("wallets");
 
+            entity.HasIndex(e => e.EntrepreneurId, "ux_wallet_entrepreneur").IsUnique();
+
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Balance).HasColumnName("balance");
-            entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.Property(e => e.EntrepreneurId).HasColumnName("entrepreneur_id");
 
-            entity.HasOne(d => d.User).WithMany(p => p.Wallets)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("wallets_user_id_fkey");
+            entity.HasOne(d => d.Entrepreneur).WithOne(p => p.WalletNavigation)
+                .HasForeignKey<Wallet>(d => d.EntrepreneurId)
+                .HasConstraintName("fk_wallet_entrepreneur");
         });
 
         OnModelCreatingPartial(modelBuilder);

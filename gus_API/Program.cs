@@ -81,6 +81,9 @@ builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<FavoriteService>();
 builder.Services.AddScoped<CartService>();
+builder.Services.AddScoped<OrderService>();
+builder.Services.AddScoped<WalletService>();
+
 
 var app = builder.Build();
 

@@ -42,4 +42,6 @@ public partial class Entrepreneur
     public virtual User User { get; set; } = null!;
 
     public virtual Wallet? Wallet { get; set; }
+
+    public virtual Wallet? WalletNavigation { get; set; }
 }

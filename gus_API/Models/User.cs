@@ -47,13 +47,11 @@ public partial class User
 
     public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
 
-    public virtual Role? Role { get; set; }
+    public virtual Role Role { get; set; } = null!;
 
     public virtual ICollection<Supply> Supplies { get; set; } = new List<Supply>();
 
     public virtual ICollection<Telegram> Telegrams { get; set; } = new List<Telegram>();
 
     public virtual ICollection<UserBan> UserBans { get; set; } = new List<UserBan>();
-
-    public virtual ICollection<Wallet> Wallets { get; set; } = new List<Wallet>();
 }

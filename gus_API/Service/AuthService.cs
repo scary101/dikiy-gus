@@ -30,7 +30,7 @@ namespace gus_API.Service
             {
                 Email = model.Email,
                 Password = PasswordHasher.HashPassword(model.Password, out string salt),
-                RoleId = (int)RoleEnum.Client,
+                RoleId = (int)RoleEnum.Клиент,
                 IsActive = true,
                 Salt = salt,
                 CreatedAt = DateTime.Now

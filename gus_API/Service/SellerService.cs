@@ -51,6 +51,12 @@ namespace gus_API.Service
             };
             _context.Entrepreneurs.Add(ep);
             await _context.SaveChangesAsync();
+            var wallet = new Wallet
+            {
+                EntrepreneurId = ep.Id
+            };
+            _context.Wallets.Add(wallet);
+            await _context.SaveChangesAsync();
         }
         public async Task EnterEp(int id)
         {
@@ -80,7 +86,7 @@ namespace gus_API.Service
         public async Task<EntrepreneurDto> GetInfoEp()
         {
             var user = await _userService.GetCurrentUserAsync();
-            var ep =  _context.Entrepreneurs.FirstOrDefault(ep => ep.Id == user.Id);
+            var ep =  _context.Entrepreneurs.FirstOrDefault(ep => ep.UserId == user.Id);
 
             if(user.IsActive == false || user.Isep ==false)
             {
@@ -135,5 +141,7 @@ namespace gus_API.Service
             };
             return epdetail;
         }
+
+
     }
 }

@@ -2,8 +2,9 @@
 {
     public enum RoleEnum
     {
-        Client = 1,
-        Admin = 2,
-        Manager = 3,
+        Клиент = 1,
+        Админ = 2,
+        Склад = 3,
+        Доставка = 4
     }
 }

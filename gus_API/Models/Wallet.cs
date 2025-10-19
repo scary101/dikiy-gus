@@ -7,13 +7,13 @@ public partial class Wallet
 {
     public int Id { get; set; }
 
-    public int UserId { get; set; }
-
     public decimal? Balance { get; set; }
+
+    public int EntrepreneurId { get; set; }
 
     public virtual ICollection<Accrual> Accruals { get; set; } = new List<Accrual>();
 
-    public virtual ICollection<Entrepreneur> Entrepreneurs { get; set; } = new List<Entrepreneur>();
+    public virtual Entrepreneur Entrepreneur { get; set; } = null!;
 
-    public virtual User User { get; set; } = null!;
+    public virtual ICollection<Entrepreneur> Entrepreneurs { get; set; } = new List<Entrepreneur>();
 }
