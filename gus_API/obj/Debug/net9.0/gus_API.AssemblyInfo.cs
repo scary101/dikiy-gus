@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("gus_API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af8285d29061e2d0980e17945c94e33ff3f6f38e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ccd405a501c5487540bdb37c7e9b9ffad241e261")]
 [assembly: System.Reflection.AssemblyProductAttribute("gus_API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("gus_API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
