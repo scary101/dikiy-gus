@@ -1,0 +1,8 @@
+C:\Users\meloc\source\repos\MarketGus\MarketGus\MarketGus.Client\obj\Debug\net9.0\MarketGus.Client.csproj.AssemblyReference.cache
+C:\Users\meloc\source\repos\MarketGus\MarketGus\MarketGus.Client\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\meloc\source\repos\MarketGus\MarketGus\MarketGus.Client\obj\Debug\net9.0\MarketGus.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\meloc\source\repos\MarketGus\MarketGus\MarketGus.Client\obj\Debug\net9.0\MarketGus.Client.AssemblyInfoInputs.cache
+C:\Users\meloc\source\repos\MarketGus\MarketGus\MarketGus.Client\obj\Debug\net9.0\MarketGus.Client.AssemblyInfo.cs
+C:\Users\meloc\source\repos\MarketGus\MarketGus\MarketGus.Client\obj\Debug\net9.0\MarketGus.Client.csproj.CoreCompileInputs.cache
+C:\Users\meloc\source\repos\MarketGus\MarketGus\MarketGus.Client\obj\Debug\net9.0\MarketGus.Client.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\meloc\source\repos\MarketGus\MarketGus\MarketGus.Client\obj\Debug\net9.0\MarketGus.Client.sourcelink.json

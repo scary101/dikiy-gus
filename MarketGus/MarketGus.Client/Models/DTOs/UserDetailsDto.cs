@@ -20,6 +20,6 @@ namespace MarketGus.Models.DTOs
 
         public string? Email {  get; set; }
 
-        public List<AdressUpdateDto>? Adress { get; set; }
+        public List<AdressResponseDto>? Adress { get; set; }
     }
 }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MarketGus.Client")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c68ac5bdd7a22f191ef9a587d35b3671e274b91b")]
 [assembly: System.Reflection.AssemblyProductAttribute("MarketGus.Client")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MarketGus.Client")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

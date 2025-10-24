@@ -1,0 +1,106 @@
+﻿using MarketGus.Client.Service.AuthService;
+using MarketGus.Models.DTOs.ProductDTOs;
+using System.Net.Http.Json;
+
+namespace MarketGus.Client.ViewModels
+{
+    public class ProductViewModel
+    {
+        private readonly HttpClient _httpClient;
+        private readonly IAuthService _authService;
+
+        public ProductViewModel(HttpClient httpClient, IAuthService authService)
+        {
+            _httpClient = httpClient;
+            _authService = authService;
+        }
+
+        public async Task<int?> AddProductAsync(ProductCreateDto model)
+        {
+            var content = new MultipartFormDataContent();
+            content.Add(new StringContent(model.Name), nameof(model.Name));
+            content.Add(new StringContent(model.Description), nameof(model.Description));
+            content.Add(new StringContent(model.Price.ToString()), nameof(model.Price));
+            content.Add(new StringContent(model.CategoryId.ToString()), nameof(model.CategoryId));
+            if (model.IsActive.HasValue)
+                content.Add(new StringContent(model.IsActive.ToString()), nameof(model.IsActive));
+            if (model.Photo != null)
+            {
+                var stream = model.Photo.OpenReadStream();
+                content.Add(new StreamContent(stream), nameof(model.Photo), model.Photo.FileName);
+            }
+            if (model.Characteristics != null)
+            {
+                for (int i = 0; i < model.Characteristics.Count; i++)
+                {
+                    content.Add(new StringContent(model.Characteristics[i].CharacteristicId.ToString()), $"Characteristics[{i}].CharacteristicId");
+                    content.Add(new StringContent(model.Characteristics[i].Value), $"Characteristics[{i}].Value");
+                }
+            }
+
+            var response = await _httpClient.PostAsync("api/product/add", content);
+            if (response.IsSuccessStatusCode)
+            {
+                var result = await response.Content.ReadFromJsonAsync<AddProductResponse>();
+                return result?.Id;
+            }
+            return null;
+        }
+
+        public async Task<bool> UpdateProductAsync(int id, ProductCreateDto model)
+        {
+            var content = new MultipartFormDataContent();
+            content.Add(new StringContent(model.Name), nameof(model.Name));
+            content.Add(new StringContent(model.Description), nameof(model.Description));
+            content.Add(new StringContent(model.Price.ToString()), nameof(model.Price));
+            content.Add(new StringContent(model.CategoryId.ToString()), nameof(model.CategoryId));
+            if (model.IsActive.HasValue)
+                content.Add(new StringContent(model.IsActive.ToString()), nameof(model.IsActive));
+            if (model.Photo != null)
+            {
+                var stream = model.Photo.OpenReadStream();
+                content.Add(new StreamContent(stream), nameof(model.Photo), model.Photo.FileName);
+            }
+            if (model.Characteristics != null)
+            {
+                for (int i = 0; i < model.Characteristics.Count; i++)
+                {
+                    content.Add(new StringContent(model.Characteristics[i].CharacteristicId.ToString()), $"Characteristics[{i}].CharacteristicId");
+                    content.Add(new StringContent(model.Characteristics[i].Value), $"Characteristics[{i}].Value");
+                }
+            }
+
+            var response = await _httpClient.PutAsync($"api/product/update/{id}", content);
+            return response.IsSuccessStatusCode;
+        }
+
+        public async Task<List<ProductListDto>> GetAllProductsAsync()
+        {
+            var response = await _httpClient.GetAsync("api/product/all");
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadFromJsonAsync<List<ProductListDto>>() ?? new List<ProductListDto>();
+        }
+
+        public async Task<ProductListDto?> GetProductByIdAsync(int id)
+        {
+            var response = await _httpClient.GetAsync($"api/product/{id}");
+            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                return null;
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadFromJsonAsync<ProductListDto>();
+        }
+
+        public async Task<List<ProductListDto>> GetProductsByEntrepreneurAsync()
+        {
+            var response = await _httpClient.GetAsync("api/product/byep");
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadFromJsonAsync<List<ProductListDto>>() ?? new List<ProductListDto>();
+        }
+    }
+
+    public class AddProductResponse
+    {
+        public string Message { get; set; }
+        public int Id { get; set; }
+    }
+}

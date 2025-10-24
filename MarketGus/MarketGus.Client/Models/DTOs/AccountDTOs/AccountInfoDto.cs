@@ -1,4 +1,4 @@
-﻿namespace MarketGus.Models.DTOs.AdminDTOs
+﻿namespace MarketGus.Models.DTOs.AccountDTOs
 {
     public class AccountInfoDto
     {
