@@ -1,0 +1,78 @@
+﻿@inject NavigationManager NavManager
+@inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
+
+<header class="main-header">
+    <div class="left-section">
+        <div class="logo-circle" @onclick="NavigateHome">
+            <img src="goose-logo.png" alt="Гусь" />
+        </div>
+        <button class="catalog-btn" @onclick="NavigateToCatalog">
+            <Blazicon Svg="Lucide.Menu" class="icon" />
+            <span>Каталог</span>
+        </button>
+    </div>
+
+    <div class="center-section">
+        <div class="search-bar">
+            <input type="text" placeholder="Поиск..." />
+            <Blazicon Svg="Lucide.Search" class="search-icon" />
+        </div>
+    </div>
+
+    <div class="right-section">
+        <div class="icon-button">
+            <Blazicon Svg="Lucide.Heart" class="icon" />
+            <span>Избранное</span>
+        </div>
+        <div class="icon-button">
+            <Blazicon Svg="Lucide.ShoppingCart" class="icon" />
+            <span>Корзина</span>
+        </div>
+        @if (isUserLoggedIn)
+        {
+            <button class="user-area" @onclick="NavigateToProfile">
+                <div class="user-avatar">
+                    <img src="/avatar.png" alt="User avatar" />
+                </div>
+                <span>Привет, @displayName!</span>
+            </button>
+
+        }
+        else
+        {
+            <button class="login-btn" @onclick="NavigateToLogin">
+                Войти
+            </button>
+        }
+    </div>
+</header>
+
+@code {
+    private string displayName = "user";
+    private bool isUserLoggedIn = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var user = await ProfileVM.GetProfileAsync();
+        isUserLoggedIn = user != null;
+        displayName = isUserLoggedIn ? user.FirstName.Split(' ').First() : "user";
+    }
+
+    private void NavigateToCatalog()
+    {
+        NavManager.NavigateTo("/catalog");
+    }
+    private void NavigateToProfile()
+    {
+        NavManager.NavigateTo("/profile");
+    }
+
+    private void NavigateToLogin()
+    {
+        NavManager.NavigateTo("/auth");
+    }
+    private void NavigateHome()
+    {
+        NavManager.NavigateTo("/");
+    }
+}

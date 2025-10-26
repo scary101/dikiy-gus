@@ -1,0 +1,74 @@
+﻿@page "/seller-profile"
+@inject GusWeb.Client.ViewModels.SellerViewModel SellerVM
+@using GusWeb.Models.DTOs
+
+<link href="css/seller-profile.css" rel="stylesheet" />
+
+<div class="page-container">
+    <Sidebar />
+
+    <div class="entrepreneur-page">
+        @if (isLoading)
+        {
+            <p class="loading">Загрузка информации...</p>
+        }
+        else if (entrepreneur == null)
+        {
+            <p class="error">Информация об ИП не найдена.</p>
+        }
+        else
+        {
+            <h2 class="page-title">Информация об ИП</h2>
+
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="label">Краткое наименование:</span>
+                    <span class="value">@entrepreneur.ShortName</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Полное наименование:</span>
+                    <span class="value">@entrepreneur.FullName</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">ИНН:</span>
+                    <span class="value">@entrepreneur.Inn</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">ОГРНИП:</span>
+                    <span class="value">@entrepreneur.Ogrnip</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">БИК:</span>
+                    <span class="value">@entrepreneur.Bik</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Номер расчетного счета:</span>
+                    <span class="value">@entrepreneur.AccountNumber</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Юридический адрес:</span>
+                    <span class="value">@entrepreneur.LegalAddress</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Название магазина:</span>
+                    <span class="value">@entrepreneur.MagazinName</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Дата регистрации:</span>
+                    <span class="value">@entrepreneur.CreateAt</span>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private InfoEntrepreneurDto entrepreneur;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        entrepreneur = await SellerVM.GetMyEntrepreneurAsync();
+        isLoading = false;
+    }
+}

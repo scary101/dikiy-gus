@@ -1,0 +1,146 @@
+﻿@page "/register-seller"
+@inject GusWeb.Client.ViewModels.SellerViewModel SellerVM
+@using GusWeb.Models.DTOs
+@inject NavigationManager NavManager
+
+<link href="css/registerSeller.css" rel="stylesheet" />
+
+<div class="register-container">
+    <h2>Регистрация ИП</h2>
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="toast error-toast" @ref="errorToast">
+            @errorMessage
+        </div>
+    }
+    @if (isSubmitting)
+    {
+        <p class="info">Отправка данных... Пожалуйста, ожидайте подтверждения регистрации.</p>
+    }
+    else
+    {
+        <EditForm Model="@entrepreneur" OnValidSubmit="SubmitForm">
+            <DataAnnotationsValidator />
+            <ValidationSummary class="validation-message" />
+
+            <div class="form-group">
+                <label>Краткое наименование</label>
+                <InputText @bind-Value="entrepreneur.ShortName" class="input" />
+                <ValidationMessage For="@(() => entrepreneur.ShortName)" class="validation-message" />
+            </div>
+
+            <div class="form-group">
+                <label>Полное наименование</label>
+                <InputText @bind-Value="entrepreneur.FullName" class="input" />
+                <ValidationMessage For="@(() => entrepreneur.FullName)" class="validation-message" />
+            </div>
+
+            <div class="form-group">
+                <label>ИНН</label>
+                <InputText @bind-Value="entrepreneur.Inn" class="input" />
+                <ValidationMessage For="@(() => entrepreneur.Inn)" class="validation-message" />
+            </div>
+
+            <div class="form-group">
+                <label>ОГРНИП</label>
+                <InputText @bind-Value="entrepreneur.Ogrnip" class="input" />
+                <ValidationMessage For="@(() => entrepreneur.Ogrnip)" class="validation-message" />
+            </div>
+
+            <div class="form-group">
+                <label>БИК</label>
+                <InputText @bind-Value="entrepreneur.Bik" class="input" />
+                <ValidationMessage For="@(() => entrepreneur.Bik)" class="validation-message" />
+            </div>
+
+            <div class="form-group">
+                <label>Номер расчетного счета</label>
+                <InputText @bind-Value="entrepreneur.AccountNumber" class="input" />
+                <ValidationMessage For="@(() => entrepreneur.AccountNumber)" class="validation-message" />
+            </div>
+
+            <div class="form-group">
+                <label>Юридический адрес</label>
+                <InputText @bind-Value="entrepreneur.LegalAddress" class="input" />
+                <ValidationMessage For="@(() => entrepreneur.LegalAddress)" class="validation-message" />
+            </div>
+
+            <div class="form-group">
+                <label>Название магазина</label>
+                <InputText @bind-Value="entrepreneur.MagazinName" class="input" />
+                <ValidationMessage For="@(() => entrepreneur.MagazinName)" class="validation-message" />
+            </div>
+
+            <div class="form-group checkbox-group">
+                <InputCheckbox @bind-Value="isAgreed" id="agreement" />
+                <label for="agreement">
+                    Я подтверждаю, что ознакомлен с
+                    <a href="files/r.pdf" target="_blank">правилами использования платформы</a>,
+                    действующим законодательством предпринимательства и согласен на обработку моих данных.
+                </label>
+            </div>
+
+
+            <button class="btn submit" type="submit" disabled="@( !isAgreed )">Зарегистрироваться</button>
+        </EditForm>
+
+        @if (!string.IsNullOrEmpty(infoMessage))
+        {
+            <p class="info">@infoMessage</p>
+        }
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <p class="error">@errorMessage</p>
+        }
+    }
+</div>
+
+@code {
+    private EntrepreneurDto entrepreneur = new();
+    private bool isSubmitting = false;
+    private bool isAgreed = false;
+    private string? infoMessage;
+    private string? errorMessage;
+    private ElementReference errorToast;
+
+    private async Task SubmitForm()
+    {
+        if (!isAgreed)
+        {
+            await ShowError("Вы должны согласиться с правилами использования платформы.");
+            return;
+        }
+
+        isSubmitting = true;
+        errorMessage = null;
+        infoMessage = null; 
+
+        var result = await SellerVM.RegisterEntrepreneurAsync(entrepreneur);
+
+        isSubmitting = false;
+
+        if (result.IsSuccess)
+        {
+            infoMessage = "Регистрация отправлена. Пожалуйста, ожидайте подтверждение. Через 5 секунд вы будете перенаправлены на профиль.";
+            StateHasChanged();
+            await Task.Delay(5000);
+            NavManager.NavigateTo("/profile");
+        }
+        else
+        {
+            await ShowError(result.ErrorMessage ?? "Произошла ошибка при регистрации. Попробуйте еще раз.");
+        }
+    }
+
+
+
+    private async Task ShowError(string message)
+    {
+        errorMessage = message;
+        StateHasChanged();
+        await Task.Delay(5000); 
+        errorMessage = null;
+        StateHasChanged();
+    }
+}

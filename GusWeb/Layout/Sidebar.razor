@@ -1,0 +1,53 @@
+﻿<link href="css/sidebar.css" rel="stylesheet" />
+
+<nav class="sidebar">
+    <ul class="menu-list">
+        <li @onclick="GoToProfile">Профиль</li>
+        <li @onclick="GoToActiveOrders">Активные заказы</li>
+        <li @onclick="GoToOrderHistory">История заказов</li>
+        @if (userRole == "User")
+        {
+            <li @onclick="GoToBecomeSeller">Стать продавцом</li>
+        }
+
+        @if (userRole == "Seller")
+        {
+            <li @onclick="GoToSellerProfile">Профиль продавца</li>
+            <li @onclick="GoToMyProducts">Мои товары</li>
+            <li @onclick="GoToMyShipments">Мои поставки</li>
+        }
+    </ul>
+
+    <button class="logout-btn" @onclick="Logout">
+        <Blazicon Svg="Lucide.LogOut" class="logout-icon" />
+        <span>Выйти</span>
+    </button>
+</nav>
+
+@code {
+    private string userRole;
+
+    [Inject] private GusWeb.Client.ViewModels.ProfileViewModel ProfileVM { get; set; } = null!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        userRole = await ProfileVM.GetRole();
+    }
+
+    [Inject] private NavigationManager NavManager { get; set; } = null!;
+   
+
+    private async Task Logout()
+    {
+        await ProfileVM.LogoutAsync();
+        NavManager.NavigateTo("/", forceLoad: true);
+    }
+
+    private void GoToActiveOrders() => NavManager.NavigateTo("/active-orders");
+    private void GoToProfile() => NavManager.NavigateTo("/profile");
+    private void GoToOrderHistory() => NavManager.NavigateTo("/order-history");
+    private void GoToBecomeSeller() => NavManager.NavigateTo("/register-seller");
+    private void GoToSellerProfile() => NavManager.NavigateTo("/seller-profile");
+    private void GoToMyProducts() => NavManager.NavigateTo("/my-products");
+    private void GoToMyShipments() => NavManager.NavigateTo("/my-shipments");
+}

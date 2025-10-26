@@ -1,0 +1,194 @@
+﻿.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 150px 15px 150px; /* сверху 20px, снизу 15px, по бокам 150px */
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-size: 1.2rem; /* общий масштаб шрифтов */
+}
+
+/* ---------- Left ---------- */
+.left-section {
+    display: flex;
+    align-items: center;
+    gap: 24px; /* увеличение на 1.2 */
+}
+
+.logo-circle {
+    width: 60px;  
+    height: 60px; 
+    border-radius: 50%; 
+    background-color: #0b8a47; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.logo-circle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.logo-circle img {
+    width: 42px; /* увеличено на 1.2 */
+    height: 42px;
+}
+
+.catalog-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* увеличение на 1.2 */
+    background: #0b8a47;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 17px; /* увеличение на 1.2 */
+    font-size: 1.14rem; /* увеличение на 1.2 */
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.catalog-btn:hover {
+    background: #0f7039;
+    transform: translateY(-1px);
+}
+
+/* ---------- Center ---------- */
+.center-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.search-bar {
+    position: relative;
+    width: 72%; /* увеличение на 1.2 */
+    max-width: 576px; /* увеличение на 1.2 */
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 48px 12px 18px; /* увеличение на 1.2 */
+    border-radius: 24px; /* увеличение на 1.2 */
+    border: 1px solid #ccc;
+    font-size: 1.14rem; /* увеличение на 1.2 */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #0b8a47;
+    box-shadow: 0 0 0 3px rgba(11, 138, 71, 0.15);
+}
+
+.search-icon {
+    position: absolute;
+    right: 14px; /* увеличение на 1.2 */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px; /* увеличение на 1.2 */
+    height: 26px;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.search-icon:hover {
+    opacity: 1;
+}
+
+/* ---------- Right ---------- */
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* увеличение на 1.2 */
+}
+
+.icon-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.96rem; /* увеличение на 1.2 */
+    color: #444;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.icon-button:hover {
+    color: #0b8a47;
+    transform: translateY(-2px);
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.08rem;
+    color: #333;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: transform 0.2s, color 0.2s;
+}
+
+    .user-area:hover {
+        color: #0b8a47;
+        transform: translateY(-2px);
+    }
+
+.user-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #0b8a47;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.user-area:hover .user-avatar {
+    transform: scale(1.08);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border-color: #0f7039;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-btn {
+    background: #0b8a47;
+    color: #fff;
+    border: none;
+    padding: 7px 17px; /* увеличение на 1.2 */
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.14rem; /* увеличение на 1.2 */
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-btn:hover {
+    background: #0f7039;
+    transform: translateY(-1px);
+}
+
+.icon {
+    width: 24px; /* увеличение на 1.2 */
+    height: 24px;
+}

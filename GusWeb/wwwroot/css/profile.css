@@ -1,0 +1,155 @@
+﻿.profile-page {
+    display: flex;
+}
+
+.profile-content {
+    flex: 1;
+    padding: 40px 60px;
+}
+
+/* 🔹 Остальной CSS (как у тебя) */
+.profile-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #0b8a47;
+}
+
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.user-info, .addresses {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.input {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .input:focus {
+        border-color: #0b8a47;
+        box-shadow: 0 0 0 3px rgba(11,138,71,0.1);
+        outline: none;
+    }
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+    .btn.edit, .btn.save, .btn.add {
+        background: #0b8a47;
+        color: #fff;
+    }
+
+        .btn.edit:hover, .btn.save:hover, .btn.add:hover {
+            background: #0f7039;
+        }
+
+    .btn.cancel {
+        background: #ccc;
+        color: #333;
+    }
+
+        .btn.cancel:hover {
+            background: #bbb;
+        }
+
+    .btn.delete {
+        background: #e74c3c;
+        color: white;
+    }
+
+        .btn.delete:hover {
+            background: #c0392b;
+        }
+
+.address-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #fafafa;
+}
+
+.address-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* 🔹 Модалка */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal {
+    background: white;
+    border-radius: 16px;
+    padding: 25px 30px;
+    width: 400px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    animation: fadeIn 0.25s ease;
+}
+
+    .modal.small {
+        width: 350px;
+        text-align: center;
+    }
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Дополнительно для маленьких кнопок редактирования/удаления */
+.btn.small {
+    padding: 4px 8px;
+    font-size: 0.85rem;
+}

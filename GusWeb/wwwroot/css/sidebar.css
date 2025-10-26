@@ -1,0 +1,79 @@
+﻿/* Основной контейнер sidebar */
+.sidebar {
+    position: relative;
+    width: 220px;
+    min-height: 100vh;
+    background-color: #0b8a47;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0;
+    margin: 0;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    border-radius: 16px; /* закругляем углы */
+}
+
+/* Список меню */
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .menu-list li {
+        cursor: pointer;
+        padding: 10px 15px;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+        .menu-list li:hover {
+            background-color: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+/* Кнопка выхода как текст */
+.logout-btn {
+    margin-top: auto;
+    background: transparent;
+    color: #e74c3c;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .logout-btn:hover {
+        color: #c0392b;
+        transform: translateX(2px);
+    }
+
+.logout-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .menu-list li {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+
+    .logout-btn {
+        padding: 8px 12px;
+        font-size: 0.95rem;
+    }
+}

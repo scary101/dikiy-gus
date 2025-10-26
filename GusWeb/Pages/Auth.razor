@@ -1,0 +1,189 @@
+﻿@page "/auth"
+@layout AuthLayout
+@inject GusWeb.Client.ViewModel.AuthViewModel AuthViewModel
+<link href="css/auth.css" rel="stylesheet" />
+
+@using GusWeb.Models.DTOs
+@inject NavigationManager NavManager
+
+
+@code {
+    private enum AuthStage { Login, Register, Verify, ForgotPassword }
+    private AuthStage currentStage = AuthStage.Login;
+
+    private LoginDto loginModel = new();
+    private RegisterDto registerModel = new();
+    private VerifyCodeDto verifyModel = new();
+    private EmailDto forgotModel = new();
+
+    private string message = string.Empty;
+    private bool isLoading = false;
+
+    private async Task HandleLogin()
+    {
+        isLoading = true;
+        try
+        {
+            message = await AuthViewModel.LoginUserAsync(loginModel);
+
+            if (AuthViewModel.LastResponseSuccess)
+            {
+                verifyModel = new VerifyCodeDto { Email = loginModel.Email };
+                SwitchTo(AuthStage.Verify);
+                message = "Мы отправили код подтверждения на вашу почту.";
+            }
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+    private async Task HandleForgotPassword()
+    {
+        isLoading = true;
+        try
+        {
+            var success = await AuthViewModel.SendResetLinkAsync(forgotModel);
+            message = success
+                ? "Ссылка для сброса пароля отправлена на ваш email."
+                : "Ошибка при отправке ссылки.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task HandleRegister()
+    {
+        isLoading = true;
+        message = await AuthViewModel.RegisterUserAsync(registerModel);
+        isLoading = false;
+    }
+
+    private async Task HandleVerify()
+    {
+        isLoading = true;
+        try
+        {
+            message = await AuthViewModel.VerifyCodeAsync(verifyModel);
+
+            if (AuthViewModel.LastResponseSuccess)
+            {
+                NavManager.NavigateTo("/", forceLoad: true);
+            }
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void SwitchTo(AuthStage stage)
+    {
+        message = string.Empty;
+        currentStage = stage;
+    }
+    private void GoHome()
+    {
+        NavManager.NavigateTo("/");
+    }
+}
+
+<div class="auth-container">
+    <div class="wrapper">
+        <div class="form-header">
+            <button class="btn-home" @onclick="GoHome">На главную</button>
+        </div>
+        @if (currentStage == AuthStage.Login)
+        {
+            <form @onsubmit:preventDefault="true" @onsubmit="async () => await HandleLogin()">
+                <h2>Вход</h2>
+
+                <div class="input-field">
+                    <input placeholder=" " @bind="loginModel.Email" required />
+                    <label>Email</label>
+                </div>
+                <div class="input-field">
+                    <input type="password" placeholder=" " @bind="loginModel.Password" required />
+                    <label>Пароль</label>
+                </div>
+
+                <button type="submit" disabled="@isLoading">@(isLoading ? "..." : "Войти")</button>
+
+                <div class="register">
+                    <p>Нет аккаунта? <a @onclick="() => SwitchTo(AuthStage.Register)">Регистрация</a></p>
+                </div>
+                <div class="register">
+                    <p>Забыли пароль? <a @onclick="() => SwitchTo(AuthStage.ForgotPassword)">Сбросить пароль</a></p>
+                </div>
+            </form>
+        }
+        else if (currentStage == AuthStage.Register)
+        {
+            <form @onsubmit:preventDefault="true" @onsubmit="async () => await HandleRegister()">
+                <h2>Регистрация</h2>
+
+                <div class="input-field">
+                    <input placeholder=" " @bind="registerModel.Email" required />
+                    <label>Email</label>
+                </div>
+                <div class="input-field">
+                    <input type="password" placeholder=" " @bind="registerModel.Password" required />
+                    <label>Пароль</label>
+                </div>
+                <div class="input-field">
+                    <input type="password" placeholder=" " @bind="registerModel.Confirm" required />
+                    <label>Повторите пароль</label>
+                </div>
+
+                <button type="submit" disabled="@isLoading">@(isLoading ? "..." : "Зарегистрироваться")</button>
+
+                <div class="register">
+                    <p>Уже есть аккаунт? <a @onclick="() => SwitchTo(AuthStage.Login)">Войти</a></p>
+                </div>
+            </form>
+        }
+        else if (currentStage == AuthStage.Verify)
+        {
+            <form @onsubmit:preventDefault="true" @onsubmit="async () => await HandleVerify()">
+                <h2>Подтверждение</h2>
+                <p class="info-text">Введите код, отправленный на <b>@verifyModel.Email</b></p>
+
+                <div class="input-field">
+                    <input placeholder=" " @bind="verifyModel.Code" required />
+                    <label>Код подтверждения</label>
+                </div>
+
+                <button type="submit" disabled="@isLoading">@(isLoading ? "..." : "Подтвердить")</button>
+
+                <div class="register">
+                    <p><a @onclick="() => SwitchTo(AuthStage.Login)">Назад к входу</a></p>
+                </div>
+            </form>
+        }
+        else if (currentStage == AuthStage.ForgotPassword)
+        {
+            <form @onsubmit:preventDefault="true" @onsubmit="async () => await HandleForgotPassword()">
+                <h2>Сброс пароля</h2>
+                <p class="info-text">Введите email, на который зарегистрирован аккаунт:</p>
+
+                <div class="input-field">
+                    <input placeholder=" " @bind="forgotModel.Email" type="email" required />
+                    <label>Email</label>
+                </div>
+
+                <button type="submit" disabled="@isLoading">@(isLoading ? "..." : "Отправить ссылку")</button>
+
+                <div class="register">
+                    <p><a @onclick="() => SwitchTo(AuthStage.Login)">Назад к входу</a></p>
+                </div>
+            </form>
+        }
+
+        @if (!string.IsNullOrEmpty(message))
+        {
+            <div class="message">@message</div>
+        }
+    </div>
+</div>

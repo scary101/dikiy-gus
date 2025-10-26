@@ -1,0 +1,42 @@
+using Blazored.LocalStorage;
+using GusWeb;
+
+using GusWeb.Client.ViewModel;
+using GusWeb.Client.ViewModels;
+using GusWeb.Service;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+
+var builder = WebAssemblyHostBuilder.CreateDefault(args);
+builder.RootComponents.Add<App>("#app");
+builder.RootComponents.Add<HeadOutlet>("head::after");
+
+builder.Services.AddBlazoredLocalStorage();
+
+builder.Services.AddScoped<AccountViewModel>();
+builder.Services.AddScoped<AuditViewModel>();
+builder.Services.AddScoped<AuthViewModel>();
+builder.Services.AddScoped<CartViewModel>();
+builder.Services.AddScoped<CategoriesViewModel>();
+builder.Services.AddScoped<CharacteristicViewModel>();
+builder.Services.AddScoped<FavoritesViewModel>();
+builder.Services.AddScoped<OrderViewModel>();
+builder.Services.AddScoped<ProductViewModel>();
+builder.Services.AddScoped<ProfileViewModel>();
+builder.Services.AddScoped<ReviewViewModel>();
+builder.Services.AddScoped<SellerViewModel>();
+builder.Services.AddScoped<SupplyViewModel>();
+builder.Services.AddScoped<WalletViewModel>();
+
+builder.Services.AddBlazoredLocalStorage();
+builder.Services.AddScoped<IAuthService, AuthService>();
+
+builder.Services.AddScoped<AuthorizationMessageHandler>();
+
+builder.Services.AddScoped(sp => new HttpClient
+{
+    BaseAddress = new Uri("https://localhost:7027/")
+});
+
+
+await builder.Build().RunAsync();

@@ -1,0 +1,232 @@
+﻿@page "/profile"
+@inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
+@inject NavigationManager NavManager
+@using GusWeb.Models.DTOs
+
+<link href="css/profile.css" rel="stylesheet" />
+
+<div class="profile-page">
+
+    <Sidebar />
+
+    <!-- Основной контент -->
+    <main class="profile-content">
+        <h2 class="profile-title">Профиль гуся</h2>
+
+        @if (isLoading)
+        {
+            <div class="loading">Загрузка...</div>
+        }
+        else if (user == null)
+        {
+            NavManager.NavigateTo("/", forceLoad: true);
+        }
+        else
+        {
+            <div class="profile-container">
+                <!-- Личные данные -->
+                <section class="user-info">
+                    <h3>Личные данные</h3>
+                    <EditForm Model="@user" OnValidSubmit="SaveUserDetails">
+                        <DataAnnotationsValidator />
+
+                        <div class="form-group">
+                            <label>Имя</label>
+                            <InputText @bind-Value="user.FirstName" class="input" disabled="@(!isEditing)" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Фамилия</label>
+                            <InputText @bind-Value="user.MiddleName" class="input" disabled="@(!isEditing)" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Отчество</label>
+                            <InputText @bind-Value="user.LastName" class="input" disabled="@(!isEditing)" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <InputText @bind-Value="user.Email" class="input" disabled />
+                        </div>
+
+                        @if (isEditing)
+                        {
+                            <div class="btn-group">
+                                <button class="btn save" type="submit">💾 Сохранить</button>
+                                <button class="btn cancel" type="button" @onclick="CancelEdit">Отмена</button>
+                            </div>
+                        }
+                        else
+                        {
+                            <button class="btn edit" type="button" @onclick="() => isEditing = true">✏️ Изменить данные</button>
+                        }
+                    </EditForm>
+                </section>
+
+                <!-- Адреса -->
+                <section class="addresses">
+                    <h3>Адреса доставки</h3>
+
+                    @if (user.Adress == null || !user.Adress.Any())
+                    {
+                        <p class="no-addresses">Адресов пока нет</p>
+                    }
+                    else
+                    {
+                        @foreach (var addr in user.Adress)
+                        {
+                            <div class="address-item">
+                                <div>
+                                    <strong>@addr.City</strong>, @addr.Street, д.@addr.House, кв.@addr.Apartment
+                                </div>
+                                <div class="address-actions">
+                                    <button class="btn small edit" @onclick="() => OpenEditAddress(addr)">✏️</button>
+                                    <button class="btn small delete" @onclick="() => ConfirmDelete(addr.Id)">🗑️</button>
+                                </div>
+                            </div>
+                        }
+                    }
+
+                    <button class="btn add" @onclick="OpenAddAddress">➕ Добавить адрес</button>
+                </section>
+            </div>
+        }
+    </main>
+</div>
+
+@if (showAddressModal)
+{
+    <div class="modal-backdrop" @onclick="CloseModal">
+        <div class="modal" @onclick:stopPropagation>
+            <h3>@(editingAddress != null ? "Редактирование адреса" : "Добавление адреса")</h3>
+
+            <EditForm Model="@addressForm" OnValidSubmit="SaveAddress">
+                <DataAnnotationsValidator />
+                <div class="modal-body">
+                    <InputText @bind-Value="addressForm.City" placeholder="Город" class="input" />
+                    <InputText @bind-Value="addressForm.Street" placeholder="Улица" class="input" />
+                    <InputText @bind-Value="addressForm.House" placeholder="Дом" class="input" />
+                    <InputText @bind-Value="addressForm.Apartment" placeholder="Квартира" class="input" />
+                </div>
+                <div class="btn-group">
+                    <button class="btn save" type="submit">Сохранить</button>
+                    <button class="btn cancel" type="button" @onclick="CloseModal">Отмена</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@if (showDeleteConfirm)
+{
+    <div class="modal-backdrop" @onclick="() => showDeleteConfirm = false">
+        <div class="modal small" @onclick:stopPropagation>
+            <h3>Удалить адрес?</h3>
+            <p>Вы уверены, что хотите удалить этот адрес?</p>
+            <div class="btn-group">
+                <button class="btn delete" @onclick="DeleteConfirmed">Да, удалить</button>
+                <button class="btn cancel" @onclick="() => showDeleteConfirm = false">Отмена</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private UserDetailsDto? user;
+    private bool isLoading = true;
+    private bool isEditing = false;
+    private bool showAddressModal = false;
+    private bool showDeleteConfirm = false;
+
+    private AdressCreateDto addressForm = new();
+    private AdressResponseDto? editingAddress;
+    private int addressToDelete;
+
+    protected override async Task OnInitializedAsync()
+    {
+        user = await ProfileVM.GetProfileAsync();
+        isLoading = false;
+    }
+
+    private async Task SaveUserDetails()
+    {
+        var success = await ProfileVM.UpdateUserDetailsAsync(user!);
+        if (success)
+            isEditing = false;
+    }
+
+    private void CancelEdit() => isEditing = false;
+
+    private void OpenAddAddress()
+    {
+        editingAddress = null;
+        addressForm = new();
+        showAddressModal = true;
+    }
+
+    private void OpenEditAddress(AdressResponseDto addr)
+    {
+        editingAddress = addr;
+        addressForm = new AdressCreateDto
+        {
+            City = addr.City,
+            Street = addr.Street,
+            House = addr.House,
+            Apartment = addr.Apartment
+        };
+        showAddressModal = true;
+    }
+
+    private void CloseModal()
+    {
+        showAddressModal = false;
+        editingAddress = null;
+        addressForm = new();
+    }
+
+    private async Task SaveAddress()
+    {
+        if (editingAddress == null)
+        {
+            var added = await ProfileVM.AddAddressAsync(addressForm);
+            if (added != null)
+            {
+                user!.Adress ??= new List<AdressResponseDto>();
+                user.Adress.Add(added);
+            }
+        }
+        else
+        {
+            var updated = await ProfileVM.UpdateAddressAsync(editingAddress.Id, new AdressUpdateDto
+            {
+                City = addressForm.City,
+                Street = addressForm.Street,
+                House = addressForm.House,
+                Apartment = addressForm.Apartment
+            });
+
+            if (updated != null)
+            {
+                var index = user!.Adress!.FindIndex(a => a.Id == editingAddress.Id);
+                if (index != -1) user.Adress[index] = updated;
+            }
+        }
+
+        CloseModal();
+    }
+
+    private void ConfirmDelete(int id)
+    {
+        addressToDelete = id;
+        showDeleteConfirm = true;
+    }
+
+    private async Task DeleteConfirmed()
+    {
+        showDeleteConfirm = false;
+        var ok = await ProfileVM.DeleteAdress(addressToDelete);
+        if (ok)
+            user!.Adress = user.Adress!.Where(a => a.Id != addressToDelete).ToList();
+    }
+}
