@@ -18,8 +18,9 @@ public partial class Address
 
     public string? Apartment { get; set; }
 
-    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
+    public bool IsActive { get; set; }
 
+    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
     [JsonIgnore]
     public virtual User User { get; set; } = null!;
 }

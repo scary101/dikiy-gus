@@ -7,7 +7,6 @@ namespace gus_API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class SellerController : ControllerBase
     {
         private readonly SellerService _sellerService;

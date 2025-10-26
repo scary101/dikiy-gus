@@ -21,7 +21,6 @@ namespace gus_API.Controllers
         }
 
         [HttpPost("create")]
-        [Authorize]
         public async Task<IActionResult> CreateSupply([FromBody] SupplyCreateDto model)
         {
             try
@@ -45,7 +44,6 @@ namespace gus_API.Controllers
         }
 
         [HttpPut("status")]
-        [Authorize]
         public async Task<IActionResult> UpdateSupplyStatus([FromBody] SupplyStatusDto model)
         {
             try
@@ -69,7 +67,6 @@ namespace gus_API.Controllers
         }
 
         [HttpGet("all")]
-        [Authorize]
         public async Task<IActionResult> GetAllSupplies()
         {
             try
@@ -84,7 +81,7 @@ namespace gus_API.Controllers
         }
 
         [HttpGet("my-supplies")]
-        [Authorize]
+        
         public async Task<IActionResult> GetMySupplies()
         {
             try

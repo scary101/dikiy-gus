@@ -101,6 +101,32 @@ namespace gus_API.Controllers
                 return BadRequest(ex.Message);
             }
         }
+        [HttpPut("delete/{adressId}")]
+        public async Task<IActionResult> Delete(int adressId)
+        {
+            try
+            {
+                await _profileService.Delete(adressId);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        [HttpGet("getrole")]
+        public async Task<IActionResult> GetRole()
+        {
+            try
+            {
+                var role = await _profileService.GetRole();
+                return Ok(role);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 
 }

@@ -8,7 +8,6 @@ namespace gus_API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class OrderController : ControllerBase
     {
         private readonly OrderService _orderService;

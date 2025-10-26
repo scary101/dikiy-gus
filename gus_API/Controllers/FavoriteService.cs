@@ -7,7 +7,6 @@ namespace gus_API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class FavoritesController : ControllerBase
     {
         private readonly FavoriteService _favoriteService;

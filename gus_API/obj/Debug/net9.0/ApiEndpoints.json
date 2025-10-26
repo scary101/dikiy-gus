@@ -59,6 +59,22 @@
   },
   {
     "ContainingType": "gus_API.Controllers.AuthController",
+    "Method": "CheckResetToken",
+    "RelativePath": "api/auth/check-reset-token",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "token",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "gus_API.Controllers.AuthController",
     "Method": "LoginUser",
     "RelativePath": "api/auth/login",
     "HttpMethod": "POST",
@@ -802,6 +818,22 @@
   },
   {
     "ContainingType": "gus_API.Controllers.ProfileController",
+    "Method": "Delete",
+    "RelativePath": "api/Profile/delete/{adressId}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "adressId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "gus_API.Controllers.ProfileController",
     "Method": "GetAdress",
     "RelativePath": "api/Profile/getAdress/{adressId}",
     "HttpMethod": "GET",
@@ -814,6 +846,16 @@
         "IsRequired": true
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "gus_API.Controllers.ProfileController",
+    "Method": "GetRole",
+    "RelativePath": "api/Profile/getrole",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   },
   {

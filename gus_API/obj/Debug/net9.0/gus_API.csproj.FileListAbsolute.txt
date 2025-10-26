@@ -1135,8 +1135,8 @@ C:\Users\meloc\source\repos\dikiy-gus\gus_API\obj\Debug\net9.0\refint\gus_API.dl
 C:\Users\meloc\source\repos\dikiy-gus\gus_API\obj\Debug\net9.0\gus_API.pdb
 C:\Users\meloc\source\repos\dikiy-gus\gus_API\obj\Debug\net9.0\gus_API.genruntimeconfig.cache
 C:\Users\meloc\source\repos\dikiy-gus\gus_API\obj\Debug\net9.0\ref\gus_API.dll
-C:\Users\meloc\source\repos\dikiy-gus\gus_API\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
 C:\Users\meloc\source\repos\dikiy-gus\gus_API\bin\Debug\net9.0\Scrutor.dll
 C:\Users\meloc\source\repos\dikiy-gus\gus_API\bin\Debug\net9.0\Swashbuckle.AspNetCore.Filters.dll
 C:\Users\meloc\source\repos\dikiy-gus\gus_API\bin\Debug\net9.0\Swashbuckle.AspNetCore.Filters.Abstractions.dll
 C:\Users\meloc\source\repos\dikiy-gus\gus_API\bin\Debug\net9.0\Swashbuckle.AspNetCore.Annotations.dll
+C:\Users\meloc\source\repos\dikiy-gus\gus_API\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

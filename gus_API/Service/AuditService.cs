@@ -1,4 +1,5 @@
 ﻿using gus_API.Models;
+using gus_API.Models.DTOs;
 using Microsoft.EntityFrameworkCore;
 
 namespace gus_API.Service

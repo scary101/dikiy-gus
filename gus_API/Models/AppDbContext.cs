@@ -67,6 +67,10 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<Wallet> Wallets { get; set; }
 
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseNpgsql("Host=62.109.2.222;Port=5432;Database=gus_db;Username=super;Password=super");
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Accrual>(entity =>
@@ -108,6 +112,9 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.House)
                 .HasColumnType("character varying")
                 .HasColumnName("house");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("isActive");
             entity.Property(e => e.Street)
                 .HasColumnType("character varying")
                 .HasColumnName("street");

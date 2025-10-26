@@ -2,6 +2,7 @@
 using gus_API.Models.DTOs;
 using gus_API.Models.Enums;
 using Microsoft.EntityFrameworkCore;
+using System.Net;
 
 namespace gus_API.Service
 {
@@ -100,7 +101,7 @@ namespace gus_API.Service
             {
                 Token = token,
                 CreatedAt = DateTime.Now,
-                ExpiresAt = DateTime.Now.AddMinutes(15),
+                ExpiresAt = DateTime.Now.AddMinutes(60),
                 UserId = user.Id,
                 Used = false
             });
@@ -112,9 +113,9 @@ namespace gus_API.Service
         public async Task ResetPasswordAsync(ResetPasswordDto model)
         {
             var tokenRecord = await _context.PasswordResets
-                .FirstOrDefaultAsync(t => t.Token == model.Token && !t.Used);
+                .FirstOrDefaultAsync(t => t.Token == model.Token);
 
-            if (tokenRecord == null || tokenRecord.ExpiresAt < DateTime.Now)
+            if (tokenRecord == null || tokenRecord.Used || tokenRecord.ExpiresAt < DateTime.Now)
                 throw new InvalidOperationException("Ссылка недействительна или истекла");
 
             if (model.Password != model.Reset)
@@ -128,8 +129,19 @@ namespace gus_API.Service
             user.Salt = salt;
 
             tokenRecord.Used = true;
+
             await _context.SaveChangesAsync();
         }
+        public async Task CheckTokenReset(string token)
+        {
+            token = token.Replace(" ", "+");
+            var tokenRecord = await _context.PasswordResets
+                .FirstOrDefaultAsync(t => t.Token == token && !t.Used);
+
+            if (tokenRecord == null || tokenRecord.ExpiresAt < DateTime.Now)
+                throw new InvalidOperationException("Ссылка недействительна или истекла.");
+        }
+
     }
 
 }

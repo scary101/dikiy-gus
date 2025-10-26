@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Security.Claims;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace gus_API.Controllers
 {
@@ -103,6 +104,19 @@ namespace gus_API.Controllers
                 }
                 await _authService.ResetPasswordAsync(model);
                 return Ok("Пароль успешно изменен. Эту страницу можно закрыть");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        [HttpGet("check-reset-token")]
+        public async Task<IActionResult> CheckResetToken([FromQuery] string token)
+        {
+            try
+            {
+                await _authService.CheckTokenReset(token);
+                return Ok();
             }
             catch (Exception ex)
             {

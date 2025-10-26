@@ -36,6 +36,18 @@ namespace gus_API.Service
                     throw new InvalidOperationException("Название магазина уже используется.");
             }
             var user = await _userService.GetCurrentUserAsync();
+            var epactive = await _context.Entrepreneurs.FirstOrDefaultAsync(i => i.UserId == user.Id);
+            if (epactive != null)
+            {
+                if(epactive.IsActive == true)
+                {
+                    throw new InvalidOperationException("Вы уже зарегестрировались как продавец");
+                }
+                else
+                {
+                    throw new InvalidOperationException("Ваша заявка на рассмотрении. Ожидайте");
+                }
+            }
             var ep = new Entrepreneur
             {
                 UserId = user.Id,
@@ -83,7 +95,7 @@ namespace gus_API.Service
             await _emailService.SendEmailEpEntry(_context.Users.FirstOrDefault(i => i.Id == ep.UserId).Email, ep.IsActive);
             await _context.SaveChangesAsync();
         }
-        public async Task<EntrepreneurDto> GetInfoEp()
+        public async Task<InfoEntrepreneurDto> GetInfoEp()
         {
             var user = await _userService.GetCurrentUserAsync();
             var ep =  _context.Entrepreneurs.FirstOrDefault(ep => ep.UserId == user.Id);
@@ -93,7 +105,7 @@ namespace gus_API.Service
                 throw new InvalidOperationException("У пользователя нет доступа к функциям ИП");
             }
 
-            var epDto = new EntrepreneurDto
+            var epDto = new InfoEntrepreneurDto
             {
                 AccountNumber = ep.AccountNumber,
                 Inn = ep.Inn,
@@ -102,7 +114,8 @@ namespace gus_API.Service
                 FullName = ep.FullName,
                 Ogrnip = ep.Ogrnip,
                 LegalAddress = ep.LegalAddress,
-                MagazinName = ep.MagazinName
+                MagazinName = ep.MagazinName,
+                CreateAt = ep.CreatedAt,
             };
             return epDto;
         }

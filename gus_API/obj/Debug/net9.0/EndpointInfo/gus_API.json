@@ -247,6 +247,27 @@
         }
       }
     },
+    "/api/auth/check-reset-token": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Backup/download": {
       "get": {
         "tags": [
@@ -1388,6 +1409,41 @@
         }
       }
     },
+    "/api/Profile/delete/{adressId}": {
+      "put": {
+        "tags": [
+          "Profile"
+        ],
+        "parameters": [
+          {
+            "name": "adressId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Profile/getrole": {
+      "get": {
+        "tags": [
+          "Profile"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Review": {
       "post": {
         "tags": [
@@ -1761,11 +1817,36 @@
         },
         "additionalProperties": false
       },
+      "AdressResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          },
+          "house": {
+            "type": "string",
+            "nullable": true
+          },
+          "apartment": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "AdressUpdateDto": {
         "required": [
           "city",
           "house",
-          "id",
           "street"
         ],
         "type": "object",
@@ -1791,10 +1872,6 @@
             "pattern": "^[0-9]+$",
             "type": "string",
             "nullable": true
-          },
-          "id": {
-            "type": "integer",
-            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -2296,7 +2373,7 @@
           "adress": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/AdressUpdateDto"
+              "$ref": "#/components/schemas/AdressResponseDto"
             },
             "nullable": true
           }

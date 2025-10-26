@@ -21,7 +21,7 @@ namespace gus_API.Service
             if (user == null) throw new KeyNotFoundException("Пользователь не найден");
 
             var addresses = await _context.Addresses
-                .Where(a => a.UserId == user.Id)
+                .Where(a => a.UserId == user.Id && a.IsActive == true)
                 .ToListAsync();
 
             return new UserDetailsDto
@@ -30,7 +30,7 @@ namespace gus_API.Service
                 LastName = user.LastName,
                 Email = user.Email,
                 MiddleName = user.MiddleName,
-                Adress = addresses.Select(a => new AdressUpdateDto
+                Adress = addresses.Select(a => new AdressResponseDto
                 {
                     Id = a.Id,
                     City = a.City,
@@ -53,7 +53,7 @@ namespace gus_API.Service
             await _context.SaveChangesAsync();
         }
 
-        public async Task<Address> AddAddressAsync(AdressCreateDto model)
+        public async Task<AdressResponseDto> AddAddressAsync(AdressCreateDto model)
         {
             var user = await _userService.GetCurrentUserAsync();
 
@@ -68,33 +68,97 @@ namespace gus_API.Service
 
             _context.Addresses.Add(address);
             await _context.SaveChangesAsync();
-            return address;
+
+            return new AdressResponseDto
+            {
+                Id = address.Id,
+                City = address.City,
+                Street = address.Street,
+                House = address.House,
+                Apartment = address.Apartment
+            };
         }
 
-        public async Task<Address> UpdateAddressAsync(int addressId, AdressUpdateDto model)
+        public async Task<AdressResponseDto> UpdateAddressAsync(int addressId, AdressUpdateDto model)
         {
             var userId = _userService.GetCurrentUserId();
             var address = await _context.Addresses
                 .FirstOrDefaultAsync(a => a.Id == addressId && a.UserId == userId);
             if (address == null) throw new KeyNotFoundException("Адрес не найден");
+            var hasOrders = await _context.Orders.AnyAsync(i => i.AddressId == addressId);
+            if (hasOrders != null)
+            {
+                var newAdress = new Address
+                {
+                    UserId = userId,
+                    City = model.City,
+                    Street = model.Street,
+                    House = model.House,
+                    Apartment = model.Apartment,
+                    IsActive = true
+                };
+                address.IsActive = false;
+                _context.Addresses.Add(newAdress); 
+            }
+            else
+            {
+                address.City = model.City;
+                address.Street = model.Street;
+                address.House = model.House;
+                address.Apartment = model.Apartment;
+                address.IsActive = true;
+            }
 
-            address.City = model.City;
-            address.Street = model.Street;
-            address.House = model.House;
-            address.Apartment = model.Apartment;
-
+            
             await _context.SaveChangesAsync();
-            return address;
+            return new AdressResponseDto
+            {
+                Id = address.Id,
+                City = address.City,
+                Street = address.Street,
+                House = address.House,
+                Apartment = address.Apartment
+            };
         }
 
-        public async Task<Address> GetAddressAsync(int addressId)
+        public async Task<AdressResponseDto> GetAddressAsync(int addressId)
         {
             var userId = _userService.GetCurrentUserId();
             var address = await _context.Addresses
                 .FirstOrDefaultAsync(a => a.Id == addressId && a.UserId == userId);
             if (address == null) throw new KeyNotFoundException("Адрес не найден");
-            return address;
+
+            return new AdressResponseDto
+            {
+                Id = address.Id,
+                City = address.City,
+                Street = address.Street,
+                House = address.House,
+                Apartment = address.Apartment
+            };
+        }
+        public async Task Delete(int adressId)
+        {
+            var userId = _userService.GetCurrentUserId();
+            var adress = await _context.Addresses .FirstOrDefaultAsync(a => a.Id == adressId && a.UserId == userId);
+            if (adress == null) throw new KeyNotFoundException("Адрес не найден");
+            adress.IsActive = false;
+            await _context.SaveChangesAsync();
+        }
+        public async Task<string> GetRole()
+        {
+            var user = await _userService.GetCurrentUserAsync();
+            var role = await _context.Roles.FirstOrDefaultAsync(r => r.Id == user.RoleId);
+            var ep = _context.Entrepreneurs.FirstOrDefault(i => i.UserId == user.Id);
+            if(user.Isep && ep.IsActive == true)
+            {
+                return "Seller";
+            }
+            else
+            {
+                return role.Name;
+            }
+            
         }
     }
-
 }

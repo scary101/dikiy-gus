@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
+
 public class WalletController : ControllerBase
 {
     private readonly WalletService _walletService;
