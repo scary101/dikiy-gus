@@ -15,6 +15,12 @@
             <li @onclick="GoToSellerProfile">Профиль продавца</li>
             <li @onclick="GoToMyProducts">Мои товары</li>
             <li @onclick="GoToMyShipments">Мои поставки</li>
+            <li @onclick="GoToWarehouseSupplies">Управление поставками</li>
+        }
+
+        @if (userRole == "Storage")
+        {
+            <li @onclick="GoToWarehouseSupplies">Управление поставками</li>
         }
     </ul>
 
@@ -49,5 +55,6 @@
     private void GoToBecomeSeller() => NavManager.NavigateTo("/register-seller");
     private void GoToSellerProfile() => NavManager.NavigateTo("/seller-profile");
     private void GoToMyProducts() => NavManager.NavigateTo("/my-products");
-    private void GoToMyShipments() => NavManager.NavigateTo("/my-shipments");
+    private void GoToMyShipments() => NavManager.NavigateTo("/my-supplies");
+    private void GoToWarehouseSupplies() => NavManager.NavigateTo("/warehouse-supplies");
 }

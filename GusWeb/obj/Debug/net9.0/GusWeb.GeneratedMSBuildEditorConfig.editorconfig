@@ -52,6 +52,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/MyProducts.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTXlQcm9kdWN0cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/MySupplies.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTXlTdXBwbGllcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Profile.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
@@ -66,6 +74,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/SellerProfile.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VsbGVyUHJvZmlsZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/WarehouseSupplies.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV2FyZWhvdXNlU3VwcGxpZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/meloc/source/repos/GusWeb/GusWeb/_Imports.razor]

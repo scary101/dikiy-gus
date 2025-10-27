@@ -192,3 +192,94 @@
     width: 24px; /* увеличение на 1.2 */
     height: 24px;
 }
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .main-header {
+        padding: 15px 40px 10px 40px;
+    }
+
+    .search-bar {
+        width: 90%;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: 10px 20px;
+        flex-wrap: wrap;
+    }
+
+    .left-section {
+        gap: 12px;
+    }
+
+    .logo-circle {
+        width: 48px;
+        height: 48px;
+    }
+
+    .logo-circle img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .catalog-btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        gap: 6px;
+    }
+
+    .catalog-btn span {
+        display: none;
+    }
+
+    .center-section {
+        order: 3;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .search-bar {
+        width: 100%;
+        max-width: none;
+    }
+
+    .right-section {
+        gap: 15px;
+    }
+
+    .icon-button span {
+        font-size: 0.7rem;
+    }
+
+    .user-area span {
+        display: none;
+    }
+
+    .login-btn {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header {
+        font-size: 1rem;
+    }
+
+    .logo-circle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .logo-circle img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .icon-button span {
+        display: none;
+    }
+}

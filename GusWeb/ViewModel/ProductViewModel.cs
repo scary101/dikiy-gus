@@ -1,5 +1,6 @@
 ﻿
 using GusWeb.Models.DTOs.ProductDTOs;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 namespace GusWeb.Client.ViewModels
@@ -7,16 +8,27 @@ namespace GusWeb.Client.ViewModels
     public class ProductViewModel
     {
         private readonly HttpClient _httpClient;
-        
+        private readonly IAuthService _authService;
 
-        public ProductViewModel(HttpClient httpClient)
+        public ProductViewModel(HttpClient httpClient, IAuthService authService)
         {
             _httpClient = httpClient;
-           
+            _authService = authService;
+        }
+
+        private async Task AddAuthHeaderAsync()
+        {
+            var token = await _authService.GetTokenAsync();
+            if (!string.IsNullOrEmpty(token))
+            {
+                _httpClient.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", token);
+            }
         }
 
         public async Task<int?> AddProductAsync(ProductCreateDto model)
         {
+            await AddAuthHeaderAsync();
             var content = new MultipartFormDataContent();
             content.Add(new StringContent(model.Name), nameof(model.Name));
             content.Add(new StringContent(model.Description), nameof(model.Description));
@@ -27,7 +39,7 @@ namespace GusWeb.Client.ViewModels
             if (model.Photo != null)
             {
                 var stream = model.Photo.OpenReadStream();
-                content.Add(new StreamContent(stream), nameof(model.Photo), model.Photo.FileName);
+                content.Add(new StreamContent(stream), nameof(model.Photo), model.Photo.Name);
             }
             if (model.Characteristics != null)
             {
@@ -49,6 +61,7 @@ namespace GusWeb.Client.ViewModels
 
         public async Task<bool> UpdateProductAsync(int id, ProductCreateDto model)
         {
+            await AddAuthHeaderAsync();
             var content = new MultipartFormDataContent();
             content.Add(new StringContent(model.Name), nameof(model.Name));
             content.Add(new StringContent(model.Description), nameof(model.Description));
@@ -59,7 +72,7 @@ namespace GusWeb.Client.ViewModels
             if (model.Photo != null)
             {
                 var stream = model.Photo.OpenReadStream();
-                content.Add(new StreamContent(stream), nameof(model.Photo), model.Photo.FileName);
+                content.Add(new StreamContent(stream), nameof(model.Photo), model.Photo.Name);
             }
             if (model.Characteristics != null)
             {
@@ -76,6 +89,7 @@ namespace GusWeb.Client.ViewModels
 
         public async Task<List<ProductListDto>> GetAllProductsAsync()
         {
+            await AddAuthHeaderAsync();
             var response = await _httpClient.GetAsync("api/product/all");
             response.EnsureSuccessStatusCode();
             return await response.Content.ReadFromJsonAsync<List<ProductListDto>>() ?? new List<ProductListDto>();
@@ -83,6 +97,7 @@ namespace GusWeb.Client.ViewModels
 
         public async Task<ProductListDto?> GetProductByIdAsync(int id)
         {
+            await AddAuthHeaderAsync();
             var response = await _httpClient.GetAsync($"api/product/{id}");
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
                 return null;
@@ -92,6 +107,7 @@ namespace GusWeb.Client.ViewModels
 
         public async Task<List<ProductListDto>> GetProductsByEntrepreneurAsync()
         {
+            await AddAuthHeaderAsync();
             var response = await _httpClient.GetAsync("api/product/byep");
             response.EnsureSuccessStatusCode();
             return await response.Content.ReadFromJsonAsync<List<ProductListDto>>() ?? new List<ProductListDto>();

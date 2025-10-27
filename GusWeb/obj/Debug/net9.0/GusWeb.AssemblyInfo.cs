@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GusWeb")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+914dbc1c4d20ceeb5f5c9115b2d51c1cffcc4337")]
 [assembly: System.Reflection.AssemblyProductAttribute("GusWeb")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GusWeb")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

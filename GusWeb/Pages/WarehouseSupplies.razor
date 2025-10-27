@@ -1,0 +1,204 @@
+@page "/warehouse-supplies"
+@inject GusWeb.Client.ViewModels.SupplyViewModel SupplyVM
+@inject IJSRuntime JSRuntime
+@using GusWeb.Models.DTOs.SupplyDTOs
+
+<link href="css/supplies.css" rel="stylesheet" />
+
+<div class="page-container">
+    <Sidebar />
+
+    <div class="supplies-page">
+        <div class="page-header">
+            <h2 class="page-title">Управление поставками</h2>
+        </div>
+
+        @if (isLoading)
+        {
+            <div class="loading">Загрузка...</div>
+        }
+        else if (supplies == null || !supplies.Any())
+        {
+            <div class="empty-state">
+                <p>Нет поставок для обработки</p>
+            </div>
+        }
+        else
+        {
+            <div class="supplies-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Продавец</th>
+                            <th>Статус</th>
+                            <th>Дата создания</th>
+                            <th>Менеджер</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var supply in supplies)
+                        {
+                            <tr>
+                                <td>#@supply.Id</td>
+                                <td>@supply.EntrepreneurName</td>
+                                <td>
+                                    <span class="status-badge @GetStatusClass(supply.Status)">@GetStatusName(supply.Status)</span>
+                                </td>
+                                <td>@supply.CreatedAt?.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>
+                                    @if (supply.Manager != null)
+                                    {
+                                        @($"{supply.Manager.FirstName} {supply.Manager.MiddleName}")
+                                    }
+                                    else
+                                    {
+                                        <span class="no-manager">Не назначен</span>
+                                    }
+                                </td>
+                                <td class="actions-cell">
+                                    <button class="btn small view" @onclick="() => OpenViewSupplyModal(supply)">👁️ Товары</button>
+                                    @if (supply.Status == "В обработке")
+                                    {
+                                        <button class="btn small update" @onclick="async () => await UpdateStatus(supply.Id, 2)">✓ Принять</button>
+                                    }
+                                    @if (supply.Status == "Принята")
+                                    {
+                                        <button class="btn small update" @onclick="async () => await UpdateStatus(supply.Id, 3)">📦 Завершить</button>
+                                    }
+                                    @if (supply.Status == "Завершена")
+                                    {
+                                        <button class="btn small download" @onclick="async () => await DownloadInvoice(supply.Id)">📄 Отчет</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Модальное окно просмотра товаров в поставке -->
+@if (showViewModal && selectedSupply != null)
+{
+    <div class="modal-backdrop" @onclick="CloseViewModal">
+        <div class="modal" @onclick:stopPropagation>
+            <h3>Товары в поставке #@selectedSupply.Id</h3>
+            <div class="modal-body">
+                <p><strong>Продавец:</strong> @selectedSupply.EntrepreneurName</p>
+                <p><strong>Статус:</strong> <span class="status-badge @GetStatusClass(selectedSupply.Status)">@GetStatusName(selectedSupply.Status)</span></p>
+                <p><strong>Дата создания:</strong> @selectedSupply.CreatedAt?.ToString("dd.MM.yyyy HH:mm")</p>
+                
+                <div class="items-table">
+                    <h4>Товары:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (selectedSupply.Items != null && selectedSupply.Items.Any())
+                            {
+                                @foreach (var item in selectedSupply.Items)
+                                {
+                                    <tr>
+                                        <td>@item.ProductName</td>
+                                        <td>@item.Quantity шт.</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn cancel" @onclick="CloseViewModal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<SupplyListDto>? supplies;
+    private bool isLoading = true;
+    private bool showViewModal = false;
+    private SupplyListDto? selectedSupply;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        isLoading = true;
+        supplies = await SupplyVM.GetAllSuppliesAsync();
+        isLoading = false;
+    }
+
+    private async Task UpdateStatus(int supplyId, int statusId)
+    {
+        var statusDto = new SupplyStatusDto
+        {
+            Supply_id = supplyId,
+            Status_id = statusId
+        };
+
+        var success = await SupplyVM.UpdateSupplyStatusAsync(statusDto);
+        if (success)
+        {
+            await LoadData();
+        }
+    }
+
+    private async Task DownloadInvoice(int supplyId)
+    {
+        try
+        {
+            var pdfBytes = await SupplyVM.GetSupplyPdfAsync(supplyId);
+            if (pdfBytes != null && pdfBytes.Length > 0)
+            {
+                var fileName = $"supply_report_{supplyId}.pdf";
+                await JSRuntime.InvokeVoidAsync("downloadFile", fileName, pdfBytes, "application/pdf");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка при скачивании файла: {ex.Message}");
+        }
+    }
+
+    private void OpenViewSupplyModal(SupplyListDto supply)
+    {
+        selectedSupply = supply;
+        showViewModal = true;
+    }
+
+    private void CloseViewModal()
+    {
+        showViewModal = false;
+        selectedSupply = null;
+    }
+
+    private string GetStatusName(string status)
+    {
+        return status;
+    }
+
+    private string GetStatusClass(string status)
+    {
+        return status switch
+        {
+            "В обработке" => "processing",
+            "Принята" => "take",
+            "Завершена" => "on-storage",
+            _ => ""
+        };
+    }
+}
+

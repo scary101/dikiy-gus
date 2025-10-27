@@ -1,0 +1,356 @@
+@page "/my-supplies"
+@inject GusWeb.Client.ViewModels.SupplyViewModel SupplyVM
+@inject GusWeb.Client.ViewModels.ProductViewModel ProductVM
+@inject IJSRuntime JSRuntime
+@using GusWeb.Models.DTOs.ProductDTOs
+@using GusWeb.Models.DTOs.SupplyDTOs
+@using GusWeb.Models.DTOs.SupllyDTOs
+@implements IAsyncDisposable
+
+<link href="css/supplies.css" rel="stylesheet" />
+
+<div class="page-container">
+    <Sidebar />
+
+    <div class="supplies-page">
+        <div class="page-header">
+            <h2 class="page-title">Мои поставки</h2>
+            <button class="btn add-supply" @onclick="OpenCreateSupplyModal">
+                ➕ Создать поставку
+            </button>
+        </div>
+
+        @if (isLoading)
+        {
+            <div class="loading">Загрузка...</div>
+        }
+        else if (supplies == null || !supplies.Any())
+        {
+            <div class="empty-state">
+                <p>У вас пока нет поставок</p>
+                <button class="btn add-supply" @onclick="OpenCreateSupplyModal">
+                    ➕ Создать первую поставку
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="supplies-list">
+                @foreach (var supply in supplies)
+                {
+                    <div class="supply-row">
+                        <div class="supply-info">
+                            <div class="supply-id">Поставка #@supply.Id</div>
+                            <div class="supply-status">
+                                <span class="status-badge @GetStatusClass(supply.Status)">@GetStatusName(supply.Status)</span>
+                            </div>
+                            <div class="supply-date">
+                                <span>Создана: @supply.CreatedAt?.ToString("dd.MM.yyyy HH:mm")</span>
+                            </div>
+                            @if (supply.ComletedAt.HasValue)
+                            {
+                                <div class="supply-date">
+                                    <span>Завершена: @supply.ComletedAt?.ToString("dd.MM.yyyy HH:mm")</span>
+                                </div>
+                            }
+                        </div>
+                        <div class="supply-actions">
+                            <button class="btn view" @onclick="() => OpenViewSupplyModal(supply)">👁️ Товары</button>
+                            @if (supply.Status == "Завершена")
+                            {
+                                <button class="btn download" @onclick="() => DownloadInvoice(supply.Id)">📄 Накладная</button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Модальное окно создания поставки -->
+@if (showCreateModal)
+{
+    <div class="modal-backdrop" @onclick="CloseCreateModal">
+        <div class="modal large" @onclick:stopPropagation>
+            <h3>Создание поставки</h3>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Добавить товар</label>
+                    <div class="add-item-form">
+                        <select @bind="selectedProductId" @bind:after="ProductSelected" class="input" style="flex: 1;">
+                            <option value="0">Выберите товар</option>
+                            @if (products != null)
+                            {
+                                @foreach (var product in products)
+                                {
+                                    <option value="@product.Id">@product.Name</option>
+                                }
+                            }
+                        </select>
+                        <input type="number" @bind="itemQuantity" min="1" class="input" style="width: 100px;" placeholder="Кол-во" />
+                        <button class="btn add" @onclick="AddItem" type="button">Добавить</button>
+                    </div>
+                </div>
+
+                <div class="items-list">
+                    @if (supplyItems.Any())
+                    {
+                        <h4>Товары в поставке:</h4>
+                        @foreach (var item in supplyItems)
+                        {
+                            <div class="item-row">
+                                <span>@item.ProductName</span>
+                                <span>@item.Quantity шт.</span>
+                                <button class="btn small delete" @onclick="() => RemoveItem(item.ProductId)">🗑️</button>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="no-items">Нет товаров в поставке</p>
+                    }
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn save" @onclick="CreateSupply" disabled="@(!supplyItems.Any())">Создать поставку</button>
+                <button class="btn cancel" @onclick="CloseCreateModal">Отмена</button>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Модальное окно просмотра товаров в поставке -->
+@if (showViewModal && selectedSupply != null)
+{
+    <div class="modal-backdrop" @onclick="CloseViewModal">
+        <div class="modal" @onclick:stopPropagation>
+            <h3>Товары в поставке #@selectedSupply.Id</h3>
+            <div class="modal-body">
+                <div class="items-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Количество</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (selectedSupply.Items != null && selectedSupply.Items.Any())
+                            {
+                                @foreach (var item in selectedSupply.Items)
+                                {
+                                    <tr>
+                                        <td>@item.ProductName</td>
+                                        <td>@item.Quantity шт.</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn cancel" @onclick="CloseViewModal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<SupplyListDto>? supplies;
+    private List<ProductListDto>? products;
+    private List<SupplyItemForCreate> supplyItems = new();
+    private bool isLoading = true;
+    private bool showCreateModal = false;
+    private bool showViewModal = false;
+    private SupplyListDto? selectedSupply;
+    private int selectedProductId = 0;
+    private int itemQuantity = 1;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+        await RegisterHotkeys();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+        }
+    }
+
+    private async Task RegisterHotkeys()
+    {
+        var dotNetRef = DotNetObjectReference.Create(this);
+        await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Alt+N", dotNetRef, "HandleAltN");
+        await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Ctrl+S", dotNetRef, "HandleCtrlS");
+        await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Escape", dotNetRef, "HandleEscape");
+    }
+
+    [JSInvokable]
+    public void HandleAltN()
+    {
+        if (!showCreateModal && !showViewModal)
+        {
+            InvokeAsync(() => { OpenCreateSupplyModal(); StateHasChanged(); });
+        }
+    }
+
+    [JSInvokable]
+    public void HandleCtrlS()
+    {
+        if (showCreateModal && supplyItems.Any())
+        {
+            InvokeAsync(async () => { await CreateSupply(); StateHasChanged(); });
+        }
+    }
+
+    [JSInvokable]
+    public void HandleEscape()
+    {
+        if (showCreateModal)
+        {
+            CloseCreateModal();
+            StateHasChanged();
+        }
+        else if (showViewModal)
+        {
+            CloseViewModal();
+            StateHasChanged();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await Task.CompletedTask;
+    }
+
+    private async Task LoadData()
+    {
+        isLoading = true;
+        supplies = await SupplyVM.GetMySuppliesAsync();
+        products = await ProductVM.GetProductsByEntrepreneurAsync();
+        isLoading = false;
+    }
+
+    private void OpenCreateSupplyModal()
+    {
+        showCreateModal = true;
+        supplyItems = new List<SupplyItemForCreate>();
+        selectedProductId = 0;
+        itemQuantity = 1;
+    }
+
+    private void CloseCreateModal()
+    {
+        showCreateModal = false;
+        supplyItems = new List<SupplyItemForCreate>();
+        selectedProductId = 0;
+        itemQuantity = 1;
+    }
+
+    private void ProductSelected()
+    {
+    }
+
+    private void AddItem()
+    {
+        if (selectedProductId > 0 && itemQuantity > 0 && products != null)
+        {
+            var product = products.FirstOrDefault(p => p.Id == selectedProductId);
+            if (product != null && !supplyItems.Any(i => i.ProductId == selectedProductId))
+            {
+                supplyItems.Add(new SupplyItemForCreate
+                {
+                    ProductId = selectedProductId,
+                    ProductName = product.Name,
+                    Quantity = itemQuantity
+                });
+            }
+        }
+    }
+
+    private void RemoveItem(int productId)
+    {
+        supplyItems.RemoveAll(i => i.ProductId == productId);
+    }
+
+    private async Task CreateSupply()
+    {
+        if (supplyItems.Any())
+        {
+            var supplyDto = new SupplyCreateDto
+            {
+                Items = supplyItems.Select(i => new SupplyItemCreateDto
+                {
+                    ProductId = i.ProductId,
+                    Quantity = i.Quantity
+                }).ToList()
+            };
+
+            var success = await SupplyVM.CreateSupplyAsync(supplyDto);
+            if (success)
+            {
+                await LoadData();
+                CloseCreateModal();
+            }
+        }
+    }
+
+    private void OpenViewSupplyModal(SupplyListDto supply)
+    {
+        selectedSupply = supply;
+        showViewModal = true;
+    }
+
+    private void CloseViewModal()
+    {
+        showViewModal = false;
+        selectedSupply = null;
+    }
+
+    private async Task DownloadInvoice(int supplyId)
+    {
+        try
+        {
+            var pdfBytes = await SupplyVM.GetSupplyPdfAsync(supplyId);
+            if (pdfBytes != null && pdfBytes.Length > 0)
+            {
+                var fileName = $"invoice_{supplyId}.pdf";
+                await JSRuntime.InvokeVoidAsync("downloadFile", fileName, pdfBytes, "application/pdf");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка при скачивании файла: {ex.Message}");
+        }
+    }
+
+    private string GetStatusName(string status)
+    {
+        return status; 
+    }
+
+    private string GetStatusClass(string status)
+    {
+        return status switch
+        {
+            "В обработке" => "processing",
+            "Принята" => "take",
+            "Завершена" => "on-storage",
+            _ => ""
+        };
+    }
+
+    public class SupplyItemForCreate
+    {
+        public int ProductId { get; set; }
+        public string ProductName { get; set; } = null!;
+        public int Quantity { get; set; }
+    }
+}
+

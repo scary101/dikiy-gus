@@ -179,4 +179,25 @@ button {
 		text-decoration: none; 
 	}
 
+/* Адаптивность */
+@media (max-width: 480px) {
+	.wrapper {
+		padding: 30px 20px;
+	}
+
+	h2 {
+		font-size: 1.5rem;
+	}
+
+	.input-field input {
+		padding: 12px 10px;
+		font-size: 14px;
+	}
+
+	button {
+		padding: 12px;
+		font-size: 15px;
+	}
+}
+
 

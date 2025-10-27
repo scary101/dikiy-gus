@@ -83,3 +83,57 @@
     flex-direction: column;
     justify-content: flex-start;
 }
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .page-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .entrepreneur-page {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .entrepreneur-page {
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
+
+    .info-row {
+        flex-direction: column;
+        gap: 5px;
+        align-items: flex-start;
+    }
+
+    .label, .value {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .entrepreneur-page {
+        padding: 15px;
+    }
+
+    .page-title {
+        font-size: 1.2rem;
+    }
+
+    .info-card {
+        padding: 15px;
+    }
+}

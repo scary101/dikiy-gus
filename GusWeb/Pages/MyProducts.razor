@@ -1,0 +1,522 @@
+@page "/my-products"
+@inject GusWeb.Client.ViewModels.ProductViewModel ProductVM
+@inject GusWeb.Client.ViewModels.CategoriesViewModel CategoriesVM
+@inject GusWeb.Client.ViewModels.CharacteristicViewModel CharacteristicVM
+@inject IJSRuntime JSRuntime
+@using GusWeb.Models.DTOs.ProductDTOs
+@using GusWeb.Models.DTOs.CategoryDTOs
+
+<link href="css/my-products.css" rel="stylesheet" />
+
+<div class="page-container">
+    <Sidebar />
+
+    <div class="products-page">
+        <div class="page-header">
+            <h2 class="page-title">Мои товары</h2>
+            <button class="btn add-product" @onclick="OpenAddProductModal">
+                ➕ Добавить товар
+            </button>
+        </div>
+
+        @if (isLoading)
+        {
+            <div class="loading">Загрузка товаров...</div>
+        }
+        else if (products == null || !products.Any())
+        {
+            <div class="empty-state">
+                <p>У вас пока нет товаров</p>
+                <button class="btn add-product" @onclick="OpenAddProductModal">
+                    ➕ Добавить первый товар
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="products-grid">
+                @foreach (var product in products)
+                {
+                    <div class="product-card">
+                        <div class="product-image">
+                            @if (!string.IsNullOrEmpty(product.PhotoPath))
+                            {
+                                <img src="@GetImageUrl(product.PhotoPath)" alt="@product.Name" />
+                            }
+                            else
+                            {
+                                <div class="no-image">📦</div>
+                            }
+                        </div>
+                        <div class="product-info">
+                            <h3>@product.Name</h3>
+                            <p class="product-description">@product.Description</p>
+                            <div class="product-details">
+                                <span class="price">@product.Price ₽</span>
+                                <span class="category">@product.CategoryName</span>
+                                <span class="stock">Остаток: @(product.Stock ?? 0)</span>
+                            </div>
+                            <div class="product-status">
+                                @if (product.IsActive == true)
+                                {
+                                    <span class="status-badge active">✓ Активен</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge inactive">⊗ Неактивен</span>
+                                }
+                                @if (product.Rating.HasValue)
+                                {
+                                    <span class="rating">⭐ @product.Rating.Value.ToString("F1")</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn edit" @onclick="async () => await OpenEditProductModal(product)">✏️ Изменить</button>
+                            <button class="btn delete" @onclick="() => ConfirmDelete(product.Id, product.Name)">🗑️ Удалить</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Модальное окно для добавления/редактирования товара -->
+@if (showProductModal)
+{
+    <div class="modal-backdrop" @onclick="CloseProductModal">
+        <div class="modal large" @onclick:stopPropagation>
+            <h3>@(editingProduct != null ? "Редактирование товара" : "Добавление товара")</h3>
+
+            <EditForm Model="@productForm" OnValidSubmit="SaveProduct">
+                <DataAnnotationsValidator />
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Название товара *</label>
+                        <InputText @bind-Value="productForm.Name" class="input" placeholder="Например: Яблоки" />
+                        <ValidationMessage For="@(() => productForm.Name)" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Описание</label>
+                        <InputTextArea @bind-Value="productForm.Description" class="input" rows="3" placeholder="Описание товара" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Цена *</label>
+                        <InputNumber @bind-Value="productForm.Price" class="input" placeholder="0.00" min="0.01" step="0.01" />
+                        <ValidationMessage For="@(() => productForm.Price)" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Родительская категория *</label>
+                        <InputSelect @bind-Value="selectedParentCategoryId" @bind-Value:after="LoadSubCategories" class="input">
+                            <option value="0">Выберите родительскую категорию</option>
+                            @if (parentCategories != null)
+                            {
+                                @foreach (var cat in parentCategories)
+                                {
+                                    <option value="@cat.Id">@cat.Name</option>
+                                }
+                            }
+                        </InputSelect>
+                    </div>
+
+                    @if (subCategories != null && subCategories.Any())
+                    {
+                        <div class="form-group">
+                            <label>Подкатегория *</label>
+                            <InputSelect @bind-Value="productForm.CategoryId" @bind-Value:after="LoadCharacteristicsForCategory" class="input">
+                                <option value="0">Выберите подкатегорию</option>
+                                @foreach (var subCat in subCategories)
+                                {
+                                    <option value="@subCat.Id">@subCat.Name</option>
+                                }
+                            </InputSelect>
+                            <ValidationMessage For="@(() => productForm.CategoryId)" />
+                        </div>
+                    }
+
+                    @if (characteristics != null && characteristics.Any() && productForm.CategoryId > 0)
+                    {
+                        <div class="form-group">
+                            <label>Характеристики товара</label>
+                            @for (int i = 0; i < characteristics.Count; i++)
+                            {
+                                var characteristic = characteristics[i];
+                                var index = i; // Capture index for closure
+                                var placeHolderText = $"Введите значение {characteristic.Name}";
+                                <div class="characteristic-input">
+                                    <label>@characteristic.Name @(characteristic.Unit != null ? $"({characteristic.Unit})" : "") *</label>
+                                    <input type="text"
+                                           value="@GetCharacteristicValue(index)"
+                                           @oninput="(e) => SetCharacteristicValue(index, ((ChangeEventArgs)e).Value?.ToString() ?? string.Empty)"
+                                           class="input"
+                                           placeholder="@placeHolderText" />
+
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    <div class="form-group">
+                        <label>Фото товара</label>
+                        <InputFile OnChange="HandleFileSelected" class="input-file" />
+                        @if (selectedFile != null)
+                        {
+                            <p class="file-info">Выбран файл: @selectedFile.Name</p>
+                        }
+                    </div>
+
+                    @if (editingProduct != null)
+                    {
+                        <div class="current-image">
+                            @if (!string.IsNullOrEmpty(editingProduct.PhotoPath))
+                            {
+                                <p>Текущее фото:</p>
+                                <img src="@GetImageUrl(editingProduct.PhotoPath)" alt="Текущее фото" />
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn save" type="submit">💾 Сохранить</button>
+                    <button class="btn cancel" type="button" @onclick="CloseProductModal">Отмена</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<!-- Модальное окно подтверждения удаления -->
+@if (showDeleteConfirm)
+{
+    <div class="modal-backdrop" @onclick="() => showDeleteConfirm = false">
+        <div class="modal small" @onclick:stopPropagation>
+            <h3>Удалить товар?</h3>
+            <p>Вы уверены, что хотите удалить товар "@productToDelete"?</p>
+            <div class="btn-group">
+                <button class="btn delete" @onclick="DeleteConfirmed">Да, удалить</button>
+                <button class="btn cancel" @onclick="() => showDeleteConfirm = false">Отмена</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<ProductListDto>? products;
+    private List<CategoryDto>? parentCategories;
+    private List<CategoryDto>? subCategories;
+    private List<CharacteristicDto>? characteristics;
+    private List<string> characteristicValues = new();
+    private bool isLoading = true;
+    private bool showProductModal = false;
+    private bool showDeleteConfirm = false;
+    private ProductListDto? editingProduct;
+    private ProductCreateDto productForm = new();
+    private IBrowserFile? selectedFile;
+    private int productIdToDelete;
+    private string productToDelete = "";
+    private int selectedParentCategoryId = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var dotNetRef = DotNetObjectReference.Create(this);
+            await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Ctrl+Q", dotNetRef, "HandleCtrlQ");
+            await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Alt+N", dotNetRef, "HandleAltN");
+            await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Ctrl+S", dotNetRef, "HandleCtrlS");
+            await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Escape", dotNetRef, "HandleEscape");
+        }
+    }
+
+    [JSInvokable]
+    public void HandleAltN()
+    {
+        if (!showProductModal && !showDeleteConfirm)
+        {
+            InvokeAsync(() => OpenAddProductModal());
+            StateHasChanged();
+        }
+    }
+
+    [JSInvokable]
+    public void HandleCtrlS()
+    {
+        if (showProductModal)
+        {
+            InvokeAsync(async () => { await SaveProduct(); StateHasChanged(); });
+        }
+    }
+
+    [JSInvokable]
+    public void HandleEscape()
+    {
+        if (showProductModal)
+        {
+            CloseProductModal();
+            StateHasChanged();
+        }
+        else if (showDeleteConfirm)
+        {
+            showDeleteConfirm = false;
+            StateHasChanged();
+        }
+    }
+
+    [JSInvokable]
+    public void HandleCtrlQ()
+    {
+        JSRuntime.InvokeVoidAsync("hotkeys.showHelp");
+    }
+
+
+    private string GetImageUrl(string? photoPath)
+    {
+        if (string.IsNullOrEmpty(photoPath))
+            return string.Empty;
+        
+        if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
+            return photoPath;
+        
+        var baseUrl = "https://localhost:7027";
+        return $"{baseUrl}{photoPath}";
+    }
+
+    private async Task LoadData()
+    {
+        isLoading = true;
+        products = await ProductVM.GetProductsByEntrepreneurAsync();
+        parentCategories = await CategoriesVM.GetParentCategoriesAsync();
+        subCategories = null;
+        characteristics = null;
+        isLoading = false;
+    }
+
+    private void OpenAddProductModal()
+    {
+        editingProduct = null;
+        productForm = new ProductCreateDto();
+        selectedFile = null;
+        selectedParentCategoryId = 0;
+        subCategories = null;
+        characteristics = null;
+        characteristicValues = new List<string>();
+        showProductModal = true;
+    }
+
+    private async Task LoadSubCategories()
+    {
+        if (selectedParentCategoryId > 0)
+        {
+            subCategories = await CategoriesVM.GetSubCategoriesAsync(selectedParentCategoryId);
+            characteristics = null;
+            characteristicValues = new List<string>();
+            StateHasChanged();
+        }
+    }
+
+    private async Task LoadCharacteristicsForCategory()
+    {
+        if (productForm.CategoryId > 0)
+        {
+            characteristics = await CharacteristicVM.GetCharacteristicsByCategoryAsync(productForm.CategoryId);
+            characteristicValues = new List<string>(new string[characteristics?.Count ?? 0]);
+            StateHasChanged();
+        }
+    }
+
+    private string GetCharacteristicValue(int index)
+    {
+        if (index >= 0 && index < characteristicValues.Count)
+        {
+            return characteristicValues[index];
+        }
+        return string.Empty;
+    }
+
+    private void SetCharacteristicValue(int index, string value)
+    {
+        while (characteristicValues.Count <= index)
+        {
+            characteristicValues.Add(string.Empty);
+        }
+        characteristicValues[index] = value;
+    }
+
+    private async Task OpenEditProductModal(ProductListDto product)
+    {
+        editingProduct = product;
+        
+        var fullProduct = await ProductVM.GetProductByIdAsync(product.Id);
+        
+        if (fullProduct != null)
+        {
+            productForm = new ProductCreateDto
+            {
+                Name = fullProduct.Name,
+                Description = fullProduct.Description ?? "",
+                Price = fullProduct.Price,
+                CategoryId = 0,
+                IsActive = fullProduct.IsActive,
+            };
+            
+            if (!string.IsNullOrEmpty(fullProduct.CategoryName))
+            {
+                var allCategories = await CategoriesVM.GetAllCategoriesAsync();
+                var category = allCategories?.FirstOrDefault(c => c.Name == fullProduct.CategoryName);
+                
+                if (category != null)
+                {
+                    productForm.CategoryId = category.Id;
+                    
+                    if (category.ParentId.HasValue)
+                    {
+                        var parentCategory = allCategories?.FirstOrDefault(c => c.Id == category.ParentId.Value);
+                        if (parentCategory != null)
+                        {
+                            selectedParentCategoryId = parentCategory.Id;
+                            await LoadSubCategories();
+                            
+                            await LoadCharacteristicsForCategory();
+
+                            if (fullProduct.Characteristics != null && characteristics != null)
+                            {
+                                characteristicValues = new List<string>(new string[characteristics.Count]);
+                                for (int i = 0; i < characteristics.Count; i++)
+                                {
+                                    var existingChar = fullProduct.Characteristics.FirstOrDefault(c => c.Name == characteristics[i].Name);
+                                    if (existingChar != null && i < characteristicValues.Count)
+                                    {
+                                        characteristicValues[i] = existingChar.Value ?? string.Empty;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+
+                        parentCategories = await CategoriesVM.GetParentCategoriesAsync();
+                        selectedParentCategoryId = category.Id;
+                        await LoadSubCategories();
+                        
+                        if (productForm.CategoryId > 0)
+                        {
+                            await LoadCharacteristicsForCategory();
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+            productForm = new ProductCreateDto
+            {
+                Name = product.Name,
+                Description = product.Description ?? "",
+                Price = product.Price,
+                CategoryId = 0,
+                IsActive = product.IsActive,
+            };
+        }
+        
+        selectedFile = null;
+        if (selectedParentCategoryId == 0)
+        {
+            subCategories = null;
+            characteristics = null;
+            characteristicValues = new List<string>();
+        }
+        
+        showProductModal = true;
+        StateHasChanged();
+    }
+
+    private void CloseProductModal()
+    {
+        showProductModal = false;
+        editingProduct = null;
+        productForm = new ProductCreateDto();
+        selectedFile = null;
+    }
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        selectedFile = e.File;
+        productForm.Photo = selectedFile;
+    }
+
+    private async Task SaveProduct()
+    {
+        if (selectedFile != null)
+        {
+            productForm.Photo = selectedFile;
+        }
+
+        if (characteristics != null && characteristicValues.Any() && characteristics.Count == characteristicValues.Count)
+        {
+            var allCharacteristics = await CharacteristicVM.GetAllCharacteristicsAsync();
+            
+            productForm.Characteristics = new List<ProductCharacteristicCreateDto>();
+            for (int i = 0; i < characteristics.Count; i++)
+            {
+                if (!string.IsNullOrWhiteSpace(characteristicValues[i]))
+                {
+                    var characteristic = allCharacteristics?.FirstOrDefault(c => c.Name == characteristics[i].Name);
+                    if (characteristic != null)
+                    {
+                        var characteristicId = characteristics[i].Name.GetHashCode();
+                        
+                        productForm.Characteristics.Add(new ProductCharacteristicCreateDto
+                        {
+                            CharacteristicId = characteristicId,
+                            Value = characteristicValues[i]
+                        });
+                    }
+                }
+            }
+        }
+
+        if (editingProduct == null)
+        {
+            var id = await ProductVM.AddProductAsync(productForm);
+            if (id != null)
+            {
+                await LoadData();
+            }
+        }
+        else
+        {
+            var success = await ProductVM.UpdateProductAsync(editingProduct.Id, productForm);
+            if (success)
+            {
+                await LoadData();
+            }
+        }
+
+        CloseProductModal();
+    }
+
+    private void ConfirmDelete(int id, string name)
+    {
+        productIdToDelete = id;
+        productToDelete = name;
+        showDeleteConfirm = true;
+    }
+
+    private async Task DeleteConfirmed()
+    {
+        showDeleteConfirm = false;
+        await LoadData();
+    }
+}
+

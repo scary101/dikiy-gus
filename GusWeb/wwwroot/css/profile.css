@@ -153,3 +153,75 @@ label {
     padding: 4px 8px;
     font-size: 0.85rem;
 }
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .profile-content {
+        padding: 30px 40px;
+    }
+
+    .page-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-content {
+        padding: 20px;
+    }
+
+    .profile-title {
+        font-size: 1.5rem;
+    }
+
+    .profile-container {
+        gap: 30px;
+    }
+
+    .user-info, .addresses {
+        padding: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    .address-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .address-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .modal {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .modal-body {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-title {
+        font-size: 1.2rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

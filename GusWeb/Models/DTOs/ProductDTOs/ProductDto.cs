@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Components.Forms;
 using System.ComponentModel.DataAnnotations;
 
 namespace GusWeb.Models.DTOs.ProductDTOs
@@ -22,7 +22,7 @@ namespace GusWeb.Models.DTOs.ProductDTOs
 
         public bool? IsActive { get; set; } = false;
 
-        public IFormFile? Photo { get; set; }
+        public IBrowserFile? Photo { get; set; }
 
         [MinLength(1, ErrorMessage = "Необходимо указать хотя бы одну характеристику.")]
         public List<ProductCharacteristicCreateDto>? Characteristics { get; set; }
