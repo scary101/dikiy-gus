@@ -1,0 +1,326 @@
+.page-container {
+    display: flex;
+    min-height: 100vh;
+    background: #f5f5f5;
+}
+
+.orders-page {
+    flex: 1;
+    padding: 40px 60px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0b8a47;
+}
+
+.loading {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+    padding: 40px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-state p {
+    font-size: 1.3rem;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* Таблица заказов */
+.orders-table {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f8f9fa;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #e9ecef;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e9ecef;
+    color: #555;
+}
+
+tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.actions-cell {
+    white-space: nowrap;
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.status-badge.created {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.status-badge.accepted {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.status-badge.assembled {
+    background: #e8f5e9;
+    color: #388e3c;
+}
+
+.status-badge.in-delivery {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.status-badge.delivering {
+    background: #e1f5fe;
+    color: #0288d1;
+}
+
+/* Кнопки */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    font-size: 0.9rem;
+    margin-right: 8px;
+}
+
+.btn.small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.btn.view {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.btn.view:hover {
+    background: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+.btn.update {
+    background: #0b8a47;
+    color: #fff;
+}
+
+.btn.update:hover {
+    background: #0f7039;
+    transform: translateY(-2px);
+}
+
+.btn.cancel {
+    background: #6c757d;
+    color: #fff;
+}
+
+.btn.cancel:hover {
+    background: #5c636a;
+    transform: translateY(-2px);
+}
+
+.btn.download {
+    background: #198754;
+    color: #fff;
+}
+
+.btn.download:hover {
+    background: #157347;
+    transform: translateY(-2px);
+}
+
+/* Модальные окна */
+.modal-backdrop {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0,0,0,0.4) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 10000 !important;
+}
+
+.modal {
+    background: white !important;
+    border-radius: 16px !important;
+    padding: 30px !important;
+    width: 600px !important;
+    max-width: 90vw !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2) !important;
+    animation: fadeIn 0.25s ease !important;
+    display: block !important;
+    position: relative !important;
+}
+
+.modal h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0b8a47;
+    margin-bottom: 20px;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-body p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.items-table {
+    margin-top: 20px;
+}
+
+.items-table h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.items-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.items-table th {
+    background: #f8f9fa;
+    padding: 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.items-table td {
+    padding: 10px;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 0.9rem;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .orders-page {
+        padding: 30px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .orders-page {
+        padding: 20px;
+    }
+
+    .orders-table {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+
+    th, td {
+        padding: 10px 8px;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .modal {
+        width: 95% !important;
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.2rem;
+    }
+
+    th, td {
+        padding: 8px 5px;
+        font-size: 0.8rem;
+    }
+
+    .btn {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+    }
+
+    .btn.small {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+    }
+}
+

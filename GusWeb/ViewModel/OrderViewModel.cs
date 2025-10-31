@@ -50,7 +50,8 @@ namespace GusWeb.Client.ViewModels
         public async Task<List<OrderDto>> GetOrdersByStatusAsync(OrderStatusEnum status)
         {
             await AddAuthHeaderAsync();
-            var response = await _httpClient.GetAsync($"api/order/status/{status}");
+            var statusId = (int)status;
+            var response = await _httpClient.GetAsync($"api/order/status/{statusId}");
             response.EnsureSuccessStatusCode();
             return await response.Content.ReadFromJsonAsync<List<OrderDto>>() ?? new List<OrderDto>();
         }
@@ -58,7 +59,8 @@ namespace GusWeb.Client.ViewModels
         public async Task<bool> UpdateOrderStatusAsync(int orderId, OrderStatusEnum newStatus)
         {
             await AddAuthHeaderAsync();
-            var response = await _httpClient.PutAsync($"api/order/{orderId}/status/{newStatus}", null);
+            var statusId = (int)newStatus;
+            var response = await _httpClient.PutAsync($"api/order/{orderId}/status/{statusId}", null);
             return response.IsSuccessStatusCode;
         }
     }

@@ -1,0 +1,121 @@
+@page "/catalog"
+@using GusWeb.Client.ViewModels
+@using GusWeb.Models.DTOs.CategoryDTOs
+@inject CatalogViewModel CatalogViewModel
+@inject NavigationManager NavManager
+
+<PageTitle>Каталог - GusWeb</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="catalog-header mb-4">
+                <h1 class="h2 mb-3">Каталог товаров</h1>
+                <p class="text-muted">Выберите категорию для просмотра товаров</p>
+            </div>
+
+            @if (isLoading)
+            {
+                <div class="loading-indicator">
+                    <div class="loading-spinner"></div>
+                    <div>Загрузка категорий...</div>
+                </div>
+            }
+            else if (categories != null && categories.Any())
+            {
+                <div class="categories-grid">
+                    @foreach (var category in categories)
+                    {
+                        <div class="category-card">
+                            <div class="category-content" @onclick="() => NavigateToCategory(category.Id)">
+                                <div class="category-icon">
+                                    <svg width="48" height="48" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="category-name">@category.Name</h3>
+                                <p class="category-arrow">→</p>
+                            </div>
+                            
+                            @{
+                                var subCategories = subCategoriesDict.ContainsKey(category.Id) 
+                                    ? subCategoriesDict[category.Id] 
+                                    : new List<CategoryDto>();
+                            }
+                            
+                            @if (subCategories.Any())
+                            {
+                                <div class="subcategories">
+                                    @foreach (var subCategory in subCategories)
+                                    {
+                                        <div class="subcategory-item" @onclick="() => NavigateToCategory(subCategory.Id)">
+                                            <span>@subCategory.Name</span>
+                                            <span class="subcategory-arrow">→</span>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+            else if (!isLoading)
+            {
+                <div class="empty-state">
+                    <div class="empty-state-icon">📦</div>
+                    <div class="empty-state-title">Категории не найдены</div>
+                    <div class="empty-state-description">
+                        В данный момент нет доступных категорий товаров.
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<CategoryDto>? categories;
+    private Dictionary<int, List<CategoryDto>> subCategoriesDict = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCategories();
+    }
+
+    private async Task LoadCategories()
+    {
+        isLoading = true;
+        try
+        {
+            categories = await CatalogViewModel.GetParentCategoriesAsync();
+            
+            if (categories != null && categories.Any())
+            {
+                subCategoriesDict.Clear();
+                foreach (var category in categories)
+                {
+                    var subCats = await CatalogViewModel.GetSubCategoriesAsync(category.Id);
+                    if (subCats != null && subCats.Any())
+                    {
+                        subCategoriesDict[category.Id] = subCats;
+                    }
+                }
+            }
+        }
+        catch (Exception)
+        {
+            categories = new List<CategoryDto>();
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void NavigateToCategory(int categoryId)
+    {
+        NavManager.NavigateTo($"/category/{categoryId}");
+    }
+}

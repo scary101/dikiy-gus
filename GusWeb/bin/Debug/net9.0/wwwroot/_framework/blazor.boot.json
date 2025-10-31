@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "GusWeb",
   "resources": {
-    "hash": "sha256-qDd2nG9SMwUkB1V8Xm3v8vXh8jbxgn2sBYAZ33QLPD8=",
+    "hash": "sha256-DsP/YnQSkgYy7enytH+KYkWVK6/k8dVb1gJ9fqJTuCI=",
     "fingerprinting": {
       "Blazicons.q7u51t1pje.wasm": "Blazicons.wasm",
       "Blazicons.Lucide.mp6q4bo6ty.wasm": "Blazicons.Lucide.wasm",
@@ -14,6 +14,7 @@
       "Microsoft.AspNetCore.Components.WebAssembly.fi19frkgoe.wasm": "Microsoft.AspNetCore.Components.WebAssembly.wasm",
       "Microsoft.AspNetCore.Http.Features.uu585bsp33.wasm": "Microsoft.AspNetCore.Http.Features.wasm",
       "Microsoft.AspNetCore.Metadata.v02r25yurk.wasm": "Microsoft.AspNetCore.Metadata.wasm",
+      "Microsoft.AspNetCore.WebUtilities.23f4zkz50r.wasm": "Microsoft.AspNetCore.WebUtilities.wasm",
       "Microsoft.Extensions.Configuration.p5dg5ykysz.wasm": "Microsoft.Extensions.Configuration.wasm",
       "Microsoft.Extensions.Configuration.Abstractions.8fldrj3njh.wasm": "Microsoft.Extensions.Configuration.Abstractions.wasm",
       "Microsoft.Extensions.Configuration.Binder.p623rjrpab.wasm": "Microsoft.Extensions.Configuration.Binder.wasm",
@@ -34,6 +35,7 @@
       "Microsoft.Extensions.Primitives.08rjikrqbs.wasm": "Microsoft.Extensions.Primitives.wasm",
       "Microsoft.JSInterop.9ydsnriizw.wasm": "Microsoft.JSInterop.wasm",
       "Microsoft.JSInterop.WebAssembly.v6rnols3v9.wasm": "Microsoft.JSInterop.WebAssembly.wasm",
+      "Microsoft.Net.Http.Headers.juzubv4v3x.wasm": "Microsoft.Net.Http.Headers.wasm",
       "Microsoft.CSharp.j3zkownjjr.wasm": "Microsoft.CSharp.wasm",
       "Microsoft.VisualBasic.Core.qljjwgjnrn.wasm": "Microsoft.VisualBasic.Core.wasm",
       "Microsoft.VisualBasic.ocn5mkr2m2.wasm": "Microsoft.VisualBasic.wasm",
@@ -210,8 +212,8 @@
       "icudt_CJK.tjcz0u77k5.dat": "icudt_CJK.dat",
       "icudt_EFIGS.tptq2av103.dat": "icudt_EFIGS.dat",
       "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat",
-      "GusWeb.t6wua34ikl.wasm": "GusWeb.wasm",
-      "GusWeb.k96prfq065.pdb": "GusWeb.pdb"
+      "GusWeb.w321qbmoh5.wasm": "GusWeb.wasm",
+      "GusWeb.j3wzkwxd9o.pdb": "GusWeb.pdb"
     },
     "jsModuleNative": {
       "dotnet.native.9ih887ebfz.js": "sha256-oS7IRiQoVt9ThQ7Y2UM3XoeY0JqPD02cg9IvRdufn2w="
@@ -243,6 +245,7 @@
       "Microsoft.AspNetCore.Components.WebAssembly.fi19frkgoe.wasm": "sha256-GZWoGwG5kqPZ3m+stwPru8VvvA8V99+H3up69gTk/qU=",
       "Microsoft.AspNetCore.Http.Features.uu585bsp33.wasm": "sha256-Wv/L2DCI0TXDORvAS5pea7Slkttfwv+ZHiwJv2cRvq8=",
       "Microsoft.AspNetCore.Metadata.v02r25yurk.wasm": "sha256-/1hi3JsmH5xwGo03hKCGcQNWX1+X87ahYTo++7h+u3g=",
+      "Microsoft.AspNetCore.WebUtilities.23f4zkz50r.wasm": "sha256-opekatN2R3vtUzM9bJqRtZZ5A7EgS4FwnmAGgmoegPM=",
       "Microsoft.Extensions.Configuration.p5dg5ykysz.wasm": "sha256-nVNPInS5JfR0WDk1MK8JG6XR7EaaT+wIT7EfQWIiiLg=",
       "Microsoft.Extensions.Configuration.Abstractions.8fldrj3njh.wasm": "sha256-tMRTLMK1LO5gUzD8/Xr9NEHYQTPR7MkoKs2UxTV9WPQ=",
       "Microsoft.Extensions.Configuration.Binder.p623rjrpab.wasm": "sha256-0UQBY2SHHJBsKjGOv8NtcuuRJ6Sq06sQ0A8eV665NnQ=",
@@ -263,6 +266,7 @@
       "Microsoft.Extensions.Primitives.08rjikrqbs.wasm": "sha256-cJ0bTIChHCfvdOf7OUoTnjDep6XHMKViMUTyqAiaD48=",
       "Microsoft.JSInterop.9ydsnriizw.wasm": "sha256-oZgTa/to3sE2tSzwcZQ0GIX1meeIGAYVE7IoJDL4RkI=",
       "Microsoft.JSInterop.WebAssembly.v6rnols3v9.wasm": "sha256-Z/XKvzIKcHVmnvT7y1f4/N5zSNqzNAfjsLaBDIyCkYs=",
+      "Microsoft.Net.Http.Headers.juzubv4v3x.wasm": "sha256-BSi5iW4o/reHyLZe8IGpxOKBKvg39wcer6Z89Pwva78=",
       "Microsoft.CSharp.j3zkownjjr.wasm": "sha256-r7YS8Hp01zUR3LoH5JsS7IrucOta+FnV199bCLii7Pk=",
       "Microsoft.VisualBasic.Core.qljjwgjnrn.wasm": "sha256-/jlp74GLHWhrCfjAmWlVClO68H3wIk+kVx9A/gjByls=",
       "Microsoft.VisualBasic.ocn5mkr2m2.wasm": "sha256-eNtd5fm3g/oUf5hiuJ1DpH74Qzd5eTxbpPOEunY0DZQ=",
@@ -430,10 +434,10 @@
       "WindowsBase.vy2l5u79y6.wasm": "sha256-ufB9Mo5joMyUs3DzXWWBFFIZNEVrt6h9N5stYB6Oln4=",
       "mscorlib.xd6mv31d55.wasm": "sha256-1YSLR2eZt3ceALFV//vZUF2AloxVil3VlrW1zZYPSEI=",
       "netstandard.kaml52uspo.wasm": "sha256-HLEwBpLfzKw2/zGSVzHzFJxznCkt/WIjahrziiMrOpA=",
-      "GusWeb.t6wua34ikl.wasm": "sha256-dfQKgyvAgjxf+WnklYA9z9cMBiCtsmhLPRmPO2ZBW10="
+      "GusWeb.w321qbmoh5.wasm": "sha256-7IaWNa9TbA06zysWH7eQZ352o3F5mdIyJli9wveBBBw="
     },
     "pdb": {
-      "GusWeb.k96prfq065.pdb": "sha256-CN049jQ6HLji0Fi/DYQKqmTAd167Pom+E+f418W+Src="
+      "GusWeb.j3wzkwxd9o.pdb": "sha256-wQ4+rIGUKhSrho4GN7k2PndaARyQG7XJ3oNl9uhrEEQ="
     }
   },
   "cacheBootResources": true,

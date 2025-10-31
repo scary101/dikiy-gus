@@ -1,0 +1,219 @@
+@page "/cart"
+@using GusWeb.Client.ViewModel
+@using GusWeb.Models.DTOs.ProductDTOs.ProductCardDTOs
+@inject CartViewModel CartViewModel
+@inject NavigationManager NavManager
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Корзина - GusWeb</PageTitle>
+<link href="css/cart.css" rel="stylesheet" />
+
+<div class="cart-container">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="cart-title">Корзина</h1>
+                
+                @if (isLoading)
+                {
+                    <div class="loading-indicator">
+                        <div class="loading-spinner"></div>
+                        <div>Загрузка корзины...</div>
+                    </div>
+                }
+                else if (cartItems != null && cartItems.Any())
+                {
+                    <div class="row">
+                        <!-- Список товаров -->
+                        <div class="col-lg-8 mb-4">
+                            <div class="cart-items">
+                                @foreach (var item in cartItems)
+                                {
+                                    <div class="cart-item">
+                                        <div class="cart-item-image">
+                                            <img src="@GetImageUrl(item.PhotoPath)" alt="@item.Name" />
+                                        </div>
+                                        
+                                        <div class="cart-item-info">
+                                            <h3 class="cart-item-title">@item.Name</h3>
+                                            <div class="cart-item-price">
+                                                @item.Price.ToString("N2") ₽ за шт.
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="cart-item-actions">
+                                            <div class="quantity-control">
+                                                <button class="btn-quantity" @onclick="() => DecreaseQuantity(item.Id)" disabled="@(item.Quantity <= 1)">
+                                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+                                                    </svg>
+                                                </button>
+                                                <span class="quantity-value">@item.Quantity</span>
+                                                <button class="btn-quantity" @onclick="() => IncreaseQuantity(item.Id)" disabled="@(item.Quantity >= item.Stock)">
+                                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            
+                                            <div class="cart-item-total">
+                                                Итого: <strong>@item.FinalyPrice.ToString("N2") ₽</strong>
+                                            </div>
+                                            
+                                            <button class="btn-remove" @onclick="() => RemoveItem(item.Id)">
+                                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            
+                            <button class="btn-clear-cart" @onclick="ClearCart">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                Очистить корзину
+                            </button>
+                        </div>
+                        
+                        <!-- Итоги -->
+                        <div class="col-lg-4">
+                            <div class="cart-summary">
+                                <h2 class="summary-title">Итого</h2>
+                                
+                                <div class="summary-row">
+                                    <span>Товаров на сумму:</span>
+                                    <span>@cartItems.Sum(x => x.FinalyPrice).ToString("N2") ₽</span>
+                                </div>
+                                
+                                <div class="summary-divider"></div>
+                                
+                                <div class="summary-row summary-total">
+                                    <span>К оплате:</span>
+                                    <strong>@cartItems.Sum(x => x.FinalyPrice).ToString("N2") ₽</strong>
+                                </div>
+                                
+                                <button class="btn-checkout" @onclick="Checkout">
+                                    Перейти к оформлению
+                                </button>
+                                
+                                <button class="btn-continue-shopping" @onclick="ContinueShopping">
+                                    Продолжить покупки
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else if (!isLoading)
+                {
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">
+                            <svg width="120" height="120" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                            </svg>
+                        </div>
+                        <h2 class="empty-cart-title">Ваша корзина пуста</h2>
+                        <p class="empty-cart-description">
+                            Добавьте товары из каталога, чтобы начать покупки
+                        </p>
+                        <button class="btn-continue-shopping-large" @onclick="ContinueShopping">
+                            Перейти в каталог
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<CartCardDto>? cartItems = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCart();
+    }
+
+    private async Task LoadCart()
+    {
+        isLoading = true;
+        try
+        {
+            cartItems = await CartViewModel.GetCartAsync();
+        }
+        catch (Exception)
+        {
+            cartItems = new List<CartCardDto>();
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task IncreaseQuantity(int productId)
+    {
+        var success = await CartViewModel.AddToCartAsync(productId);
+        if (success)
+        {
+            await LoadCart();
+        }
+    }
+
+    private async Task DecreaseQuantity(int productId)
+    {
+        var success = await CartViewModel.MinusCartAsync(productId);
+        if (success)
+        {
+            await LoadCart();
+        }
+    }
+
+    private async Task RemoveItem(int productId)
+    {
+        var success = await CartViewModel.RemoveCartItemAsync(productId);
+        if (success)
+        {
+            await LoadCart();
+        }
+    }
+
+    private async Task ClearCart()
+    {
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", "Вы действительно хотите очистить корзину?");
+        if (confirmed)
+        {
+            var success = await CartViewModel.ClearCartAsync();
+            if (success)
+            {
+                await LoadCart();
+            }
+        }
+    }
+
+    private void ContinueShopping()
+    {
+        NavManager.NavigateTo("/catalog");
+    }
+
+    private void Checkout()
+    {
+        NavManager.NavigateTo("/checkout");
+    }
+
+    private string GetImageUrl(string? photoPath)
+    {
+        if (string.IsNullOrEmpty(photoPath))
+            return "/goose-logo.png";
+        
+        if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
+            return photoPath;
+        
+        return $"https://localhost:7027{photoPath}";
+    }
+}
+

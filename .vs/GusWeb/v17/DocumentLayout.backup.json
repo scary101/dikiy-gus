@@ -3,24 +3,128 @@
   "WorkspaceRootPath": "C:\\Users\\meloc\\source\\repos\\GusWeb\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\productdetail.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\productdetail.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\viewmodel\\reviewviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\viewmodel\\reviewviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\dtos\\productdtos\\productcarddtos\\productdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\dtos\\productdtos\\productcarddtos\\productdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\deliveryorders.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\deliveryorders.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\layout\\sidebar.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\layout\\sidebar.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\mysupplies.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\mysupplies.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\enums\\roleenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\enums\\roleenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\css\\profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\wwwroot\\css\\profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\css\\my-products.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\wwwroot\\css\\my-products.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\viewmodel\\favoritesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\viewmodel\\favoritesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\css\\product-cards.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\wwwroot\\css\\product-cards.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\dtos\\entrepreneurdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\dtos\\entrepreneurdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\dtos\\productdtos\\productcarddtos\\productcarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\dtos\\productdtos\\productcarddtos\\productcarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\myproducts.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\myproducts.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\viewmodel\\categoriesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\viewmodel\\categoriesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\category.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\category.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\viewmodel\\characteristicviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\viewmodel\\characteristicviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\dtos\\productdtos\\productcarddtos\\productcardepdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\dtos\\productdtos\\productcarddtos\\productcardepdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\dtos\\productdtos\\productcharacteristicviewdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\dtos\\productdtos\\productcharacteristicviewdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\dtos\\productdtos\\categorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\dtos\\productdtos\\categorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\js\\infinite-scroll.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\wwwroot\\js\\infinite-scroll.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\js\\hotkeys.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\wwwroot\\js\\hotkeys.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\js\\downloadhelper.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\wwwroot\\js\\downloadhelper.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\search.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\search.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\layout\\header.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\layout\\header.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\dtos\\productdtos\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\dtos\\productdtos\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\mysupplies.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\mysupplies.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\warehousesupplies.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\warehousesupplies.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\enums\\roleenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\enums\\roleenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\viewmodel\\productviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -37,10 +141,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\css\\reset-password.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
       "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\wwwroot\\css\\reset-password.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\layout\\header.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\layout\\header.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\layout\\authlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -73,22 +173,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\viewmodel\\profileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\viewmodel\\profileviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\models\\dtos\\entrepreneurdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\models\\dtos\\entrepreneurdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\css\\profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\wwwroot\\css\\profile.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|solutionrelative:gusweb\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1A10F80F-ADC1-4D52-A076-C8F7737AC961}|GusWeb\\GusWeb.csproj|c:\\users\\meloc\\source\\repos\\gusweb\\gusweb\\wwwroot\\css\\sidebar.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
@@ -134,255 +218,206 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "RoleEnum.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\Enums\\RoleEnum.cs",
-              "RelativeDocumentMoniker": "GusWeb\\Models\\Enums\\RoleEnum.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\Enums\\RoleEnum.cs",
-              "RelativeToolTip": "GusWeb\\Models\\Enums\\RoleEnum.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T20:16:40.076Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "MySupplies.razor",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\MySupplies.razor",
-              "RelativeDocumentMoniker": "GusWeb\\Pages\\MySupplies.razor",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\MySupplies.razor",
-              "RelativeToolTip": "GusWeb\\Pages\\MySupplies.razor",
-              "ViewState": "AgIAABwAAAAAAAAAAAAAAC4AAAA1AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-27T20:05:11.314Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "SupplyViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\SupplyViewModel.cs",
-              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\SupplyViewModel.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\SupplyViewModel.cs",
-              "RelativeToolTip": "GusWeb\\ViewModel\\SupplyViewModel.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAowC0AAAAnAAAAAAAAAA==",
+              "Title": "ReviewViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ReviewViewModel.cs",
+              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\ReviewViewModel.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ReviewViewModel.cs",
+              "RelativeToolTip": "GusWeb\\ViewModel\\ReviewViewModel.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwCcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T19:57:21.165Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ProductViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ProductViewModel.cs",
-              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\ProductViewModel.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ProductViewModel.cs",
-              "RelativeToolTip": "GusWeb\\ViewModel\\ProductViewModel.cs",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAmwC8AAACCAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T19:32:35.37Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ProductDto.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
-              "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
-              "RelativeToolTip": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAADwvyQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T19:30:07.283Z",
+              "WhenOpened": "2025-10-31T10:34:05.532Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "MyProducts.razor",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\MyProducts.razor",
-              "RelativeDocumentMoniker": "GusWeb\\Pages\\MyProducts.razor",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\MyProducts.razor",
-              "RelativeToolTip": "GusWeb\\Pages\\MyProducts.razor",
-              "ViewState": "AgIAACcAAAAAAAAAAAAswGMAAAAAAAAAAAAAAA==",
+              "Title": "DeliveryOrders.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\DeliveryOrders.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\DeliveryOrders.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\DeliveryOrders.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\DeliveryOrders.razor",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-27T19:27:44.98Z",
+              "WhenOpened": "2025-10-31T10:00:55.223Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "reset-password.css",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\reset-password.css",
-              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\reset-password.css",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\reset-password.css",
-              "RelativeToolTip": "GusWeb\\wwwroot\\css\\reset-password.css",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAAAIEAAAASAAAAAAAAAA==",
+              "DocumentIndex": 11,
+              "Title": "product-cards.css",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\product-cards.css",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\product-cards.css",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\product-cards.css",
+              "RelativeToolTip": "GusWeb\\wwwroot\\css\\product-cards.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-10-26T20:43:33.832Z"
+              "WhenOpened": "2025-10-31T09:13:51.366Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "ResetPassword.razor",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\ResetPassword.razor",
-              "RelativeDocumentMoniker": "GusWeb\\Pages\\ResetPassword.razor",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\ResetPassword.razor",
-              "RelativeToolTip": "GusWeb\\Pages\\ResetPassword.razor",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAADMAAAAGAAAAAAAAAA==",
+              "DocumentIndex": 10,
+              "Title": "FavoritesViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\FavoritesViewModel.cs",
+              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\FavoritesViewModel.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\FavoritesViewModel.cs",
+              "RelativeToolTip": "GusWeb\\ViewModel\\FavoritesViewModel.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-31T08:40:13.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "CharacteristicViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\CharacteristicViewModel.cs",
+              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\CharacteristicViewModel.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\CharacteristicViewModel.cs",
+              "RelativeToolTip": "GusWeb\\ViewModel\\CharacteristicViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-29T07:13:49.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Category.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Category.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\Category.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Category.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\Category.razor",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAAAAMAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-26T20:42:58.969Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-29T07:13:22.682Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 13,
-              "Title": "AuthViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\AuthViewModel.cs",
-              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\AuthViewModel.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\AuthViewModel.cs",
-              "RelativeToolTip": "GusWeb\\ViewModel\\AuthViewModel.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAwwC8AAAAUAAAAAAAAAA==",
+              "Title": "ProductCardDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
+              "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
+              "RelativeToolTip": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T20:39:02.177Z"
+              "WhenOpened": "2025-10-29T06:48:05.484Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "profile.css",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\profile.css",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\profile.css",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\profile.css",
+              "RelativeToolTip": "GusWeb\\wwwroot\\css\\profile.css",
+              "ViewState": "AgIAANYAAAAAAAAAAAAAAOYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-26T20:07:43.413Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "GusWeb\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-26T20:05:52.835Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "ProductDetail.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\ProductDetail.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\ProductDetail.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\ProductDetail.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\ProductDetail.razor",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAABwAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-31T08:39:30.913Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "my-products.css",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\my-products.css",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\my-products.css",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\my-products.css",
+              "RelativeToolTip": "GusWeb\\wwwroot\\css\\my-products.css",
+              "ViewState": "AgIAAMIAAAAAAAAAAADwv94AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-31T09:14:38.859Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProductDetailDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
+              "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
+              "RelativeToolTip": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-31T08:17:57.595Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "app.css",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\app.css",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\app.css",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\app.css",
+              "RelativeToolTip": "GusWeb\\wwwroot\\css\\app.css",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAAAKEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-31T09:21:36.378Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "Sidebar.razor",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\Sidebar.razor",
               "RelativeDocumentMoniker": "GusWeb\\Layout\\Sidebar.razor",
               "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\Sidebar.razor",
               "RelativeToolTip": "GusWeb\\Layout\\Sidebar.razor",
-              "ViewState": "AgIAACQAAAAAAAAAAAAAACwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-10-26T19:40:22.087Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Header.razor",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\Header.razor",
-              "RelativeDocumentMoniker": "GusWeb\\Layout\\Header.razor",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\Header.razor",
-              "RelativeToolTip": "GusWeb\\Layout\\Header.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-26T21:07:22.53Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "auth.css",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\auth.css",
-              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\auth.css",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\auth.css",
-              "RelativeToolTip": "GusWeb\\wwwroot\\css\\auth.css",
-              "ViewState": "AgIAAIcAAAAAAAAAAAAAwKEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-10-26T21:13:08.681Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "seller-profile.css",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\seller-profile.css",
-              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\seller-profile.css",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\seller-profile.css",
-              "RelativeToolTip": "GusWeb\\wwwroot\\css\\seller-profile.css",
-              "ViewState": "AgIAACIAAAAAAAAAAAAAwFQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-10-26T20:29:38.457Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "SellerProfile.razor",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\SellerProfile.razor",
-              "RelativeDocumentMoniker": "GusWeb\\Pages\\SellerProfile.razor",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\SellerProfile.razor",
-              "RelativeToolTip": "GusWeb\\Pages\\SellerProfile.razor",
-              "ViewState": "AgIAABgAAAAAAAAAAAAAADcAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-26T20:28:26.015Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "profile.css",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\profile.css",
-              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\profile.css",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\profile.css",
-              "RelativeToolTip": "GusWeb\\wwwroot\\css\\profile.css",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-10-26T20:07:43.413Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "AuthLayout.razor",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\AuthLayout.razor",
-              "RelativeDocumentMoniker": "GusWeb\\Layout\\AuthLayout.razor",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\AuthLayout.razor",
-              "RelativeToolTip": "GusWeb\\Layout\\AuthLayout.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-26T20:05:42.195Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Auth.razor",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Auth.razor",
-              "RelativeDocumentMoniker": "GusWeb\\Pages\\Auth.razor",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Auth.razor",
-              "RelativeToolTip": "GusWeb\\Pages\\Auth.razor",
-              "ViewState": "AgIAABUAAAAAAAAAAAAswFwAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-26T18:49:39.411Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 5,
               "Title": "Profile.razor",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Profile.razor",
               "RelativeDocumentMoniker": "GusWeb\\Pages\\Profile.razor",
               "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Profile.razor",
               "RelativeToolTip": "GusWeb\\Pages\\Profile.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAowKsAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-26T18:49:57.026Z"
+              "WhenOpened": "2025-10-26T18:49:57.026Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "ProfileViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ProfileViewModel.cs",
-              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\ProfileViewModel.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ProfileViewModel.cs",
-              "RelativeToolTip": "GusWeb\\ViewModel\\ProfileViewModel.cs",
-              "ViewState": "AgIAADoAAAAAAAAAAAAuwFgAAAAJAAAAAAAAAA==",
+              "DocumentIndex": 15,
+              "Title": "CategoriesViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\CategoriesViewModel.cs",
+              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\CategoriesViewModel.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\CategoriesViewModel.cs",
+              "RelativeToolTip": "GusWeb\\ViewModel\\CategoriesViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T18:41:49.335Z"
+              "WhenOpened": "2025-10-29T07:13:49.694Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "MainLayout.razor",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\MainLayout.razor",
-              "RelativeDocumentMoniker": "GusWeb\\Layout\\MainLayout.razor",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\MainLayout.razor",
-              "RelativeToolTip": "GusWeb\\Layout\\MainLayout.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-26T20:05:52.835Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 12,
               "Title": "EntrepreneurDto.cs",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\EntrepreneurDto.cs",
               "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\EntrepreneurDto.cs",
@@ -394,7 +429,307 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "CategoryDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\CategoryDto.cs",
+              "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\ProductDTOs\\CategoryDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\CategoryDto.cs",
+              "RelativeToolTip": "GusWeb\\Models\\DTOs\\ProductDTOs\\CategoryDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-29T07:14:14.661Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ProductCharacteristicViewDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCharacteristicViewDto.cs",
+              "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCharacteristicViewDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCharacteristicViewDto.cs",
+              "RelativeToolTip": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCharacteristicViewDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-29T07:30:16.819Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ProductCardEpDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
+              "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
+              "RelativeToolTip": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-29T07:32:36.917Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 22,
+              "Title": "hotkeys.js",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\js\\hotkeys.js",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\js\\hotkeys.js",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\js\\hotkeys.js",
+              "RelativeToolTip": "GusWeb\\wwwroot\\js\\hotkeys.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-10-29T07:13:00.523Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MyProducts.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\MyProducts.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\MyProducts.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\MyProducts.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\MyProducts.razor",
+              "ViewState": "AgIAAOMBAAAAAAAAAAAAAAICAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-27T19:27:44.98Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "infinite-scroll.js",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\js\\infinite-scroll.js",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\js\\infinite-scroll.js",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\js\\infinite-scroll.js",
+              "RelativeToolTip": "GusWeb\\wwwroot\\js\\infinite-scroll.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-10-29T07:13:03.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "downloadHelper.js",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\js\\downloadHelper.js",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\js\\downloadHelper.js",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\js\\downloadHelper.js",
+              "RelativeToolTip": "GusWeb\\wwwroot\\js\\downloadHelper.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-10-29T07:12:58.5Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Search.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Search.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\Search.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Search.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\Search.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-29T06:51:41.664Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\Home.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Home.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\Home.razor",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAAAF4AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-29T06:34:17.358Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "WarehouseSupplies.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\WarehouseSupplies.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\WarehouseSupplies.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\WarehouseSupplies.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\WarehouseSupplies.razor",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAAAL0AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-27T20:49:16.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "RoleEnum.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\Enums\\RoleEnum.cs",
+              "RelativeDocumentMoniker": "GusWeb\\Models\\Enums\\RoleEnum.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\Enums\\RoleEnum.cs",
+              "RelativeToolTip": "GusWeb\\Models\\Enums\\RoleEnum.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T20:16:40.076Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "MySupplies.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\MySupplies.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\MySupplies.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\MySupplies.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\MySupplies.razor",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAALUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-27T20:05:11.314Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "SupplyViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\SupplyViewModel.cs",
+              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\SupplyViewModel.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\SupplyViewModel.cs",
+              "RelativeToolTip": "GusWeb\\ViewModel\\SupplyViewModel.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAowC0AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T19:57:21.165Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "ProductViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ProductViewModel.cs",
+              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\ProductViewModel.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ProductViewModel.cs",
+              "RelativeToolTip": "GusWeb\\ViewModel\\ProductViewModel.cs",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAmwC8AAACCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T19:32:35.37Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ProductDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
+              "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
+              "RelativeToolTip": "GusWeb\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAUwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T19:30:07.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Header.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\Header.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Layout\\Header.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\Header.razor",
+              "RelativeToolTip": "GusWeb\\Layout\\Header.razor",
+              "ViewState": "AgIAADYAAAAAAAAAAAAswGcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-26T21:07:22.53Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "reset-password.css",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\reset-password.css",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\reset-password.css",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\reset-password.css",
+              "RelativeToolTip": "GusWeb\\wwwroot\\css\\reset-password.css",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAAIEAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-26T20:43:33.832Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "ResetPassword.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\ResetPassword.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\ResetPassword.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\ResetPassword.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\ResetPassword.razor",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAADMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-26T20:42:58.969Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "AuthViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\AuthViewModel.cs",
+              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\AuthViewModel.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\AuthViewModel.cs",
+              "RelativeToolTip": "GusWeb\\ViewModel\\AuthViewModel.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAwwC8AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T20:39:02.177Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "auth.css",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\auth.css",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\auth.css",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\auth.css",
+              "RelativeToolTip": "GusWeb\\wwwroot\\css\\auth.css",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAwKEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-26T21:13:08.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "seller-profile.css",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\seller-profile.css",
+              "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\seller-profile.css",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\seller-profile.css",
+              "RelativeToolTip": "GusWeb\\wwwroot\\css\\seller-profile.css",
+              "ViewState": "AgIAACIAAAAAAAAAAAAAwFQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-26T20:29:38.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "SellerProfile.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\SellerProfile.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\SellerProfile.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\SellerProfile.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\SellerProfile.razor",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAADcAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-26T20:28:26.015Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "AuthLayout.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\AuthLayout.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Layout\\AuthLayout.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Layout\\AuthLayout.razor",
+              "RelativeToolTip": "GusWeb\\Layout\\AuthLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-26T20:05:42.195Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Auth.razor",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Auth.razor",
+              "RelativeDocumentMoniker": "GusWeb\\Pages\\Auth.razor",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\Auth.razor",
+              "RelativeToolTip": "GusWeb\\Pages\\Auth.razor",
+              "ViewState": "AgIAABUAAAAAAAAAAAAswFwAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-26T18:49:39.411Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "ProfileViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ProfileViewModel.cs",
+              "RelativeDocumentMoniker": "GusWeb\\ViewModel\\ProfileViewModel.cs",
+              "ToolTip": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\ProfileViewModel.cs",
+              "RelativeToolTip": "GusWeb\\ViewModel\\ProfileViewModel.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAuwFgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T18:41:49.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
               "Title": "sidebar.css",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\sidebar.css",
               "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\sidebar.css",
@@ -406,7 +741,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 41,
               "Title": "SellerViewModel.cs",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\ViewModel\\SellerViewModel.cs",
               "RelativeDocumentMoniker": "GusWeb\\ViewModel\\SellerViewModel.cs",
@@ -418,7 +753,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 44,
               "Title": "_Imports.razor",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\_Imports.razor",
               "RelativeDocumentMoniker": "GusWeb\\_Imports.razor",
@@ -430,7 +765,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 45,
               "Title": "registerSeller.css",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\wwwroot\\css\\registerSeller.css",
               "RelativeDocumentMoniker": "GusWeb\\wwwroot\\css\\registerSeller.css",
@@ -442,7 +777,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 46,
               "Title": "UserDetailsDto.cs",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\UserDetailsDto.cs",
               "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\UserDetailsDto.cs",
@@ -454,7 +789,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 48,
               "Title": "LoginDto.cs",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\DTOs\\LoginDto.cs",
               "RelativeDocumentMoniker": "GusWeb\\Models\\DTOs\\LoginDto.cs",
@@ -466,7 +801,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 49,
               "Title": "StatusMessage.cs",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Models\\StatusMessage.cs",
               "RelativeDocumentMoniker": "GusWeb\\Models\\StatusMessage.cs",
@@ -478,7 +813,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 47,
               "Title": "RegisterSeller.razor",
               "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\Pages\\RegisterSeller.razor",
               "RelativeDocumentMoniker": "GusWeb\\Pages\\RegisterSeller.razor",

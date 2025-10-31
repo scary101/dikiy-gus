@@ -8,6 +8,7 @@
         public string? PhotoPath { get; set; }
         public int? Quantity { get; set; }
         public decimal FinalyPrice { get; set; }
+        public int? Stock { get; set; }
 
     }
 }

@@ -243,6 +243,7 @@
         supplyItems = new List<SupplyItemForCreate>();
         selectedProductId = 0;
         itemQuantity = 1;
+        StateHasChanged();
     }
 
     private void CloseCreateModal()
@@ -251,6 +252,7 @@
         supplyItems = new List<SupplyItemForCreate>();
         selectedProductId = 0;
         itemQuantity = 1;
+        StateHasChanged();
     }
 
     private void ProductSelected()
@@ -305,12 +307,14 @@
     {
         selectedSupply = supply;
         showViewModal = true;
+        StateHasChanged();
     }
 
     private void CloseViewModal()
     {
         showViewModal = false;
         selectedSupply = null;
+        StateHasChanged();
     }
 
     private async Task DownloadInvoice(int supplyId)

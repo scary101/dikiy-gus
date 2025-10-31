@@ -14,17 +14,23 @@
 
     <div class="center-section">
         <div class="search-bar">
-            <input type="text" placeholder="Поиск..." />
-            <Blazicon Svg="Lucide.Search" class="search-icon" />
+            <input type="text" 
+                   placeholder="Поиск..." 
+                   @bind="searchQuery"
+                   @bind:event="oninput"
+                   @onkeypress="HandleKeyPress" />
+            <button type="button" class="search-btn" @onclick="NavigateToSearch">
+                <Blazicon Svg="Lucide.Search" class="search-icon" />
+            </button>
         </div>
     </div>
 
     <div class="right-section">
-        <div class="icon-button">
+        <div class="icon-button" @onclick="NavigateToFavorites">
             <Blazicon Svg="Lucide.Heart" class="icon" />
             <span>Избранное</span>
         </div>
-        <div class="icon-button">
+        <div class="icon-button" @onclick="NavigateToCart">
             <Blazicon Svg="Lucide.ShoppingCart" class="icon" />
             <span>Корзина</span>
         </div>
@@ -50,6 +56,7 @@
 @code {
     private string displayName = "user";
     private bool isUserLoggedIn = false;
+    private string searchQuery = "";
 
     protected override async Task OnInitializedAsync()
     {
@@ -62,6 +69,7 @@
     {
         NavManager.NavigateTo("/catalog");
     }
+
     private void NavigateToProfile()
     {
         NavManager.NavigateTo("/profile");
@@ -71,8 +79,35 @@
     {
         NavManager.NavigateTo("/auth");
     }
+
+    private void NavigateToFavorites()
+    {
+        NavManager.NavigateTo("/favorites");
+    }
+
+    private void NavigateToCart()
+    {
+        NavManager.NavigateTo("/cart");
+    }
+
     private void NavigateHome()
     {
         NavManager.NavigateTo("/");
+    }
+
+    private void NavigateToSearch()
+    {
+        if (!string.IsNullOrWhiteSpace(searchQuery))
+        {
+            NavManager.NavigateTo($"/search?query={Uri.EscapeDataString(searchQuery)}");
+        }
+    }
+
+    private async Task HandleKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            NavigateToSearch();
+        }
     }
 }

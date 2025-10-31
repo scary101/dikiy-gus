@@ -1,0 +1,230 @@
+@page "/warehouse-orders"
+@inject GusWeb.Client.ViewModels.OrderViewModel OrderVM
+@inject NavigationManager NavManager
+@inject IJSRuntime JSRuntime
+@using GusWeb.Models.DTOs.OrderDTOs
+@using GusWeb.Models.Enums
+
+<link href="css/orders-management.css" rel="stylesheet" />
+
+<div class="page-container">
+    <Sidebar />
+
+    <div class="orders-page">
+        <div class="page-header">
+            <h2 class="page-title">Управление заказами (Склад)</h2>
+        </div>
+
+        @if (isLoading)
+        {
+            <div class="loading">Загрузка заказов...</div>
+        }
+        else if (orders == null || !orders.Any())
+        {
+            <div class="empty-state">
+                <p>Нет заказов для обработки</p>
+            </div>
+        }
+        else
+        {
+            <div class="orders-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Клиент</th>
+                            <th>Адрес</th>
+                            <th>Статус</th>
+                            <th>Сумма</th>
+                            <th>Дата создания</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in orders)
+                        {
+                            <tr>
+                                <td>#@order.Id</td>
+                                <td>@order.UserName</td>
+                                <td>@order.AddressFull</td>
+                                <td>
+                                    <span class="status-badge @GetStatusClass(order.StatusName)">@order.StatusName</span>
+                                </td>
+                                <td>@order.Total.ToString("N2") ₽</td>
+                                <td>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td class="actions-cell">
+                                    <button class="btn small view" @onclick="() => OpenViewModal(order)">👁️ Детали</button>
+                                    @if (order.StatusId == (int)OrderStatusEnum.Создан)
+                                    {
+                                        <button class="btn small update" @onclick="async () => await UpdateStatus(order.Id, OrderStatusEnum.ПринятНаСкладе)">
+                                            ✓ Принять на складе
+                                        </button>
+                                    }
+                                    @if (order.StatusId == (int)OrderStatusEnum.ПринятНаСкладе)
+                                    {
+                                        <button class="btn small update" @onclick="async () => await UpdateStatus(order.Id, OrderStatusEnum.Собран)">
+                                            📦 Собрать
+                                        </button>
+                                    }
+                                    @if (order.StatusId == (int)OrderStatusEnum.Собран)
+                                    {
+                                        <button class="btn small update" @onclick="async () => await UpdateStatus(order.Id, OrderStatusEnum.ПереданВДоставку)">
+                                            🚚 Передать в доставку
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Модальное окно просмотра заказа -->
+@if (showViewModal && selectedOrder != null)
+{
+    <div class="modal-backdrop" @onclick="CloseViewModal">
+        <div class="modal" @onclick:stopPropagation>
+            <h3>Заказ #@selectedOrder.Id</h3>
+            <div class="modal-body">
+                <p><strong>Клиент:</strong> @selectedOrder.UserName</p>
+                <p><strong>Адрес:</strong> @selectedOrder.AddressFull</p>
+                <p><strong>Статус:</strong> <span class="status-badge @GetStatusClass(selectedOrder.StatusName)">@selectedOrder.StatusName</span></p>
+                <p><strong>Дата создания:</strong> @selectedOrder.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+                <p><strong>Сумма:</strong> @selectedOrder.Total.ToString("N2") ₽</p>
+                
+                <div class="items-table">
+                    <h4>Товары:</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Количество</th>
+                                <th>Цена</th>
+                                <th>Сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in selectedOrder.Items)
+                            {
+                                <tr>
+                                    <td>@item.ProductName</td>
+                                    <td>@item.Quantity шт.</td>
+                                    <td>@item.Price.ToString("N2") ₽</td>
+                                    <td>@item.FinalPrice.ToString("N2") ₽</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn cancel" @onclick="CloseViewModal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<OrderDto>? orders;
+    private bool isLoading = true;
+    private bool showViewModal = false;
+    private OrderDto? selectedOrder;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadOrders();
+    }
+
+    private async Task LoadOrders()
+    {
+        isLoading = true;
+        try
+        {
+            // Загружаем заказы со статусами "Создан", "Принят на складе" и "Собран" (доступные для склада)
+            var createdOrders = await OrderVM.GetOrdersByStatusAsync(OrderStatusEnum.Создан);
+            var acceptedOrders = await OrderVM.GetOrdersByStatusAsync(OrderStatusEnum.ПринятНаСкладе);
+            var assembledOrders = await OrderVM.GetOrdersByStatusAsync(OrderStatusEnum.Собран);
+            
+            orders = createdOrders.Concat(acceptedOrders).Concat(assembledOrders).OrderBy(o => o.CreatedAt).ToList();
+        }
+        catch (Exception)
+        {
+            orders = new List<OrderDto>();
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private string GetStatusClass(string statusName)
+    {
+        return statusName switch
+        {
+            "Создан" => "created",
+            "Принят на складе" => "accepted",
+            "Собран" => "assembled",
+            "Передан в доставку" => "in-delivery",
+            _ => ""
+        };
+    }
+
+    private async Task UpdateStatus(int orderId, OrderStatusEnum newStatus)
+    {
+        var statusName = GetStatusDisplayName(newStatus);
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", $"Изменить статус заказа на '{statusName}'?");
+        if (confirmed)
+        {
+            try
+            {
+                var success = await OrderVM.UpdateOrderStatusAsync(orderId, newStatus);
+                if (success)
+                {
+                    await LoadOrders();
+                }
+                else
+                {
+                    await JSRuntime.InvokeVoidAsync("alert", "Не удалось изменить статус заказа");
+                }
+            }
+            catch (Exception ex)
+            {
+                await JSRuntime.InvokeVoidAsync("alert", $"Ошибка при изменении статуса: {ex.Message}");
+            }
+        }
+    }
+
+    private string GetStatusDisplayName(OrderStatusEnum status)
+    {
+        return status switch
+        {
+            OrderStatusEnum.Создан => "Создан",
+            OrderStatusEnum.ПринятНаСкладе => "Принят на складе",
+            OrderStatusEnum.Собран => "Собран",
+            OrderStatusEnum.ПереданВДоставку => "Передан в доставку",
+            OrderStatusEnum.Доставляется => "Доставляется",
+            OrderStatusEnum.Завершен => "Завершен",
+            OrderStatusEnum.Отменен => "Отменен",
+            _ => ""
+        };
+    }
+
+    private void OpenViewModal(OrderDto order)
+    {
+        selectedOrder = order;
+        showViewModal = true;
+        StateHasChanged();
+    }
+
+    private void CloseViewModal()
+    {
+        showViewModal = false;
+        selectedOrder = null;
+        StateHasChanged();
+    }
+}
+

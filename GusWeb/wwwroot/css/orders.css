@@ -1,0 +1,298 @@
+.profile-page {
+    display: flex;
+}
+
+.profile-content {
+    flex: 1;
+    padding: 40px 60px;
+    background: #f5f5f5;
+}
+
+.profile-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #0b8a47;
+}
+
+.loading {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+    padding: 40px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+/* Список заказов */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Карточка заказа */
+.order-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.order-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.order-date {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.order-status {
+    display: flex;
+    align-items: center;
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.status-badge.created {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.status-badge.accepted {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.status-badge.assembled {
+    background: #e8f5e9;
+    color: #388e3c;
+}
+
+.status-badge.in-delivery {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.status-badge.delivering {
+    background: #e1f5fe;
+    color: #0288d1;
+}
+
+.status-badge.completed {
+    background: #e8f5e9;
+    color: #388e3c;
+}
+
+.status-badge.cancelled {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+.order-details {
+    margin-bottom: 20px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.detail-row strong {
+    color: #333;
+    font-weight: 600;
+}
+
+.detail-row span {
+    color: #666;
+}
+
+.order-total {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0b8a47 !important;
+}
+
+.order-items h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.item-name {
+    flex: 1;
+    font-weight: 500;
+    color: #333;
+}
+
+.item-quantity {
+    margin: 0 20px;
+    color: #666;
+    min-width: 60px;
+    text-align: center;
+}
+
+.item-price {
+    font-weight: 600;
+    color: #0b8a47;
+    min-width: 80px;
+    text-align: right;
+}
+
+.order-actions {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Кнопки */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    font-size: 0.95rem;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .profile-content {
+        padding: 30px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-content {
+        padding: 20px;
+    }
+
+    .profile-title {
+        font-size: 1.5rem;
+    }
+
+    .order-card {
+        padding: 20px;
+    }
+
+    .order-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .order-info h3 {
+        font-size: 1.2rem;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .item-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .item-quantity {
+        margin: 0;
+    }
+
+    .order-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .order-card {
+        padding: 15px;
+    }
+
+    .profile-title {
+        font-size: 1.2rem;
+    }
+
+    .order-info h3 {
+        font-size: 1.1rem;
+    }
+
+    .item-name,
+    .item-quantity,
+    .item-price {
+        font-size: 0.9rem;
+    }
+}
+

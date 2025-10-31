@@ -2,8 +2,10 @@
 {
     public class ProductCardEpDto
     {
-        public List<ProductCardDto> products { get; set; }
-        public string MagazineName { get; set; }
-        public string EpName { get; set; }
+        public List<ProductCardDto> Products { get; set; } = new();
+        public string MagazineName { get; set; } = string.Empty;
+        public string EpName { get; set; } = string.Empty;
+        public decimal AverageRating { get; set; }
+        public int TotalReviews { get; set; }
     }
 }

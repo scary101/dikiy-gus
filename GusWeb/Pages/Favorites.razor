@@ -1,0 +1,195 @@
+@page "/favorites"
+@using GusWeb.Client.ViewModels
+@using GusWeb.Models.DTOs.ProductDTOs.ProductCardDTOs
+@inject FavoritesViewModel FavoritesViewModel
+@inject NavigationManager NavManager
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Избранное - GusWeb</PageTitle>
+<link href="css/favorites.css" rel="stylesheet" />
+
+<div class="favorites-container">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="favorites-header">
+                    <h1 class="favorites-title">Избранное</h1>
+                    @if (!isLoading && favoriteItems != null && favoriteItems.Any())
+                    {
+                        <button class="btn-clear-favorites" @onclick="ClearFavorites">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            Очистить избранное
+                        </button>
+                    }
+                </div>
+                
+                @if (isLoading)
+                {
+                    <div class="loading-indicator">
+                        <div class="loading-spinner"></div>
+                        <div>Загрузка избранного...</div>
+                    </div>
+                }
+                else if (favoriteItems != null && favoriteItems.Any())
+                {
+                    <div class="favorites-grid">
+                        @foreach (var item in favoriteItems)
+                        {
+                            <div class="favorite-item">
+                                <div class="favorite-item-image" @onclick="() => NavigateToProduct(item.Id)">
+                                    <img src="@GetImageUrl(item.PhotoPath)" alt="@item.Name" />
+                                    @if (item.Rating.HasValue && item.Rating > 0)
+                                    {
+                                        <div class="item-rating">
+                                            <svg width="16" height="16" fill="#ffc107" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                            </svg>
+                                            <span>@item.Rating.Value.ToString("F1")</span>
+                                        </div>
+                                    }
+                                </div>
+                                
+                                <div class="favorite-item-info">
+                                    <h3 class="favorite-item-title" @onclick="() => NavigateToProduct(item.Id)">@item.Name</h3>
+                                    
+                                    @if (!string.IsNullOrEmpty(item.MagazinName))
+                                    {
+                                        <div class="item-seller">
+                                            <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                                            </svg>
+                                            @item.MagazinName
+                                        </div>
+                                    }
+                                    
+                                    <div class="favorite-item-price">
+                                        @item.Price.ToString("N0") ₽
+                                    </div>
+                                    
+                                    @if (item.Stock.HasValue)
+                                    {
+                                        <div class="item-stock">
+                                            @if (item.Stock.Value > 0)
+                                            {
+                                                <span class="badge bg-success">В наличии</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">Нет в наличии</span>
+                                            }
+                                        </div>
+                                    }
+                                    
+                                    <div class="favorite-item-actions">
+                                        <button class="btn btn-primary" @onclick="() => NavigateToProduct(item.Id)">
+                                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20" class="me-2">
+                                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                                            </svg>
+                                            Подробнее
+                                        </button>
+                                        <button class="btn-remove-favorite" @onclick="() => RemoveFromFavorites(item.Id)">
+                                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else if (!isLoading)
+                {
+                    <div class="empty-favorites">
+                        <div class="empty-favorites-icon">
+                            <svg width="120" height="120" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h2 class="empty-favorites-title">Избранное пусто</h2>
+                        <p class="empty-favorites-description">
+                            Добавьте понравившиеся товары в избранное, чтобы легко найти их позже
+                        </p>
+                        <button class="btn-continue-shopping-large" @onclick="ContinueShopping">
+                            Перейти в каталог
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<ProductCardDto>? favoriteItems = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadFavorites();
+    }
+
+    private async Task LoadFavorites()
+    {
+        isLoading = true;
+        try
+        {
+            favoriteItems = await FavoritesViewModel.GetFavoritesAsync();
+        }
+        catch (Exception)
+        {
+            favoriteItems = new List<ProductCardDto>();
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task RemoveFromFavorites(int productId)
+    {
+        var success = await FavoritesViewModel.ToggleFavoriteAsync(productId);
+        if (success)
+        {
+            await LoadFavorites();
+        }
+    }
+
+    private async Task ClearFavorites()
+    {
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", "Вы действительно хотите очистить избранное?");
+        if (confirmed)
+        {
+            var success = await FavoritesViewModel.ClearFavoritesAsync();
+            if (success)
+            {
+                await LoadFavorites();
+            }
+        }
+    }
+
+    private void ContinueShopping()
+    {
+        NavManager.NavigateTo("/catalog");
+    }
+
+    private void NavigateToProduct(int productId)
+    {
+        NavManager.NavigateTo($"/product/{productId}");
+    }
+
+    private string GetImageUrl(string? photoPath)
+    {
+        if (string.IsNullOrEmpty(photoPath))
+            return "/goose-logo.png";
+        
+        if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
+            return photoPath;
+        
+        return $"https://localhost:7027{photoPath}";
+    }
+}
+

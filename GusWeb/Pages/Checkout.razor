@@ -1,0 +1,303 @@
+@page "/checkout"
+@using GusWeb.Client.ViewModels
+@using GusWeb.Client.ViewModel
+@using GusWeb.Models.DTOs.ProductDTOs.ProductCardDTOs
+@using GusWeb.Models.DTOs
+@using GusWeb.Models.DTOs.OrderDTOs
+@inject CartViewModel CartViewModel
+@inject OrderViewModel OrderViewModel
+@inject ProfileViewModel ProfileViewModel
+@inject NavigationManager NavManager
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Оформление заказа - GusWeb</PageTitle>
+<link href="css/checkout.css" rel="stylesheet" />
+
+<div class="checkout-container">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="checkout-title">Оформление заказа</h1>
+                
+                @if (isLoading)
+                {
+                    <div class="loading-indicator">
+                        <div class="loading-spinner"></div>
+                        <div>Загрузка...</div>
+                    </div>
+                }
+                else if (cartItems != null && cartItems.Any() && userProfile != null)
+                {
+                    <div class="row">
+                        <!-- Список товаров -->
+                        <div class="col-lg-7 mb-4">
+                            <div class="checkout-section">
+                                <h2 class="section-title">Товары в заказе</h2>
+                                <div class="checkout-items">
+                                    @foreach (var item in cartItems)
+                                    {
+                                        <div class="checkout-item">
+                                            <div class="checkout-item-image">
+                                                <img src="@GetImageUrl(item.PhotoPath)" alt="@item.Name" />
+                                            </div>
+                                            <div class="checkout-item-info">
+                                                <h3 class="checkout-item-title">@item.Name</h3>
+                                                <div class="checkout-item-details">
+                                                    <span class="quantity-badge">x@item.Quantity</span>
+                                                    <span class="item-price">@item.Price.ToString("N2") ₽ за шт.</span>
+                                                </div>
+                                            </div>
+                                            <div class="checkout-item-total">
+                                                @item.FinalyPrice.ToString("N2") ₽
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- Выбор адреса доставки -->
+                            <div class="checkout-section">
+                                <h2 class="section-title">Адрес доставки</h2>
+                                <div class="address-selector">
+                                    <button class="btn-address-selector @(selectedAddressId == 0 ? "empty" : "")" @onclick="ToggleAddressDropdown">
+                                        @if (selectedAddressId == 0)
+                                        {
+                                            <span>Выберите адрес доставки</span>
+                                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                            </svg>
+                                        }
+                                        else
+                                        {
+                                            var selectedAddr = userProfile.Adress?.FirstOrDefault(a => a.Id == selectedAddressId);
+                                            if (selectedAddr != null)
+                                            {
+                                                <div class="selected-address">
+                                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" class="address-icon">
+                                                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                                    </svg>
+                                                    <span>@selectedAddr.City, @selectedAddr.Street, д.@selectedAddr.House@(selectedAddr.Apartment != null ? $", кв.{selectedAddr.Apartment}" : "")</span>
+                                                </div>
+                                            }
+                                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                            </svg>
+                                        }
+                                    </button>
+                                    
+                                    @if (showAddressDropdown && userProfile.Adress != null && userProfile.Adress.Any())
+                                    {
+                                        <div class="address-dropdown">
+                                            @foreach (var address in userProfile.Adress)
+                                            {
+                                                <div class="address-option @(address.Id == selectedAddressId ? "selected" : "")" @onclick="() => SelectAddress(address.Id)">
+                                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" class="address-icon">
+                                                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                                    </svg>
+                                                    <div>
+                                                        <strong>@address.City</strong>
+                                                        <div class="address-details">@address.Street, д.@address.House@(address.Apartment != null ? $", кв.{address.Apartment}" : "")</div>
+                                                    </div>
+                                                    @if (address.Id == selectedAddressId)
+                                                    {
+                                                        <svg width="20" height="20" fill="#0b8a47" viewBox="0 0 20 20" class="check-icon">
+                                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                                        </svg>
+                                                    }
+                                                </div>
+                                            }
+                                            <div class="address-option add-new" @onclick="NavigateToProfile">
+                                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" class="address-icon">
+                                                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                                                </svg>
+                                                <span>Добавить новый адрес</span>
+                                            </div>
+                                        </div>
+                                    }
+                                    
+                                    @if (userProfile.Adress == null || !userProfile.Adress.Any())
+                                    {
+                                        <div class="no-addresses-message">
+                                            <p>У вас пока нет сохраненных адресов. Добавьте адрес в профиле.</p>
+                                            <button class="btn btn-primary" @onclick="NavigateToProfile">
+                                                Перейти в профиль
+                                            </button>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Итоги и оформление -->
+                        <div class="col-lg-5">
+                            <div class="checkout-summary">
+                                <h2 class="section-title">Итоги заказа</h2>
+                                
+                                <div class="summary-row">
+                                    <span>Товаров на сумму:</span>
+                                    <span>@cartItems.Sum(x => x.FinalyPrice).ToString("N2") ₽</span>
+                                </div>
+                                
+                                <div class="summary-divider"></div>
+                                
+                                <div class="summary-row summary-total">
+                                    <span>К оплате:</span>
+                                    <strong>@cartItems.Sum(x => x.FinalyPrice).ToString("N2") ₽</strong>
+                                </div>
+                                
+                                <button class="btn-place-order" @onclick="PlaceOrder" disabled="@(selectedAddressId == 0 || isSubmitting)">
+                                    @if (isSubmitting)
+                                    {
+                                        <span>Оформление...</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Оформить заказ</span>
+                                    }
+                                </button>
+                                
+                                <button class="btn-back-to-cart" @onclick="NavigateToCart">
+                                    Вернуться в корзину
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else if (cartItems == null || !cartItems.Any())
+                {
+                    <div class="empty-cart-message">
+                        <div class="empty-cart-icon">
+                            <svg width="120" height="120" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                            </svg>
+                        </div>
+                        <h2>Корзина пуста</h2>
+                        <p>Добавьте товары в корзину перед оформлением заказа</p>
+                        <button class="btn btn-primary" @onclick="NavigateToCatalog">
+                            Перейти в каталог
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<CartCardDto>? cartItems = new();
+    private UserDetailsDto? userProfile;
+    private bool isLoading = true;
+    private bool isSubmitting = false;
+    private bool showAddressDropdown = false;
+    private int selectedAddressId = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        isLoading = true;
+        try
+        {
+            cartItems = await CartViewModel.GetCartAsync();
+            userProfile = await ProfileViewModel.GetProfileAsync();
+            
+            // Автоматически выбираем первый адрес если есть
+            if (userProfile?.Adress != null && userProfile.Adress.Any() && selectedAddressId == 0)
+            {
+                selectedAddressId = userProfile.Adress.First().Id;
+            }
+        }
+        catch (Exception)
+        {
+            cartItems = new List<CartCardDto>();
+            userProfile = null;
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void ToggleAddressDropdown()
+    {
+        showAddressDropdown = !showAddressDropdown;
+    }
+
+    private void SelectAddress(int addressId)
+    {
+        selectedAddressId = addressId;
+        showAddressDropdown = false;
+        StateHasChanged();
+    }
+
+    private async Task PlaceOrder()
+    {
+        if (selectedAddressId == 0)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Пожалуйста, выберите адрес доставки");
+            return;
+        }
+
+        isSubmitting = true;
+        StateHasChanged();
+
+        try
+        {
+            var orderDto = new CreateOrderDto
+            {
+                AddressId = selectedAddressId
+            };
+
+            var orderId = await OrderViewModel.CreateOrderAsync(orderDto);
+
+            if (orderId.HasValue)
+            {
+                await JSRuntime.InvokeVoidAsync("alert", $"Заказ #{orderId.Value} успешно оформлен!");
+                NavManager.NavigateTo("/profile");
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Ошибка при оформлении заказа. Попробуйте еще раз.");
+            }
+        }
+        catch (Exception)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Произошла ошибка при оформлении заказа.");
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    private void NavigateToCart()
+    {
+        NavManager.NavigateTo("/cart");
+    }
+
+    private void NavigateToCatalog()
+    {
+        NavManager.NavigateTo("/catalog");
+    }
+
+    private void NavigateToProfile()
+    {
+        NavManager.NavigateTo("/profile");
+    }
+
+    private string GetImageUrl(string? photoPath)
+    {
+        if (string.IsNullOrEmpty(photoPath))
+            return "/goose-logo.png";
+        
+        if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
+            return photoPath;
+        
+        return $"https://localhost:7027{photoPath}";
+    }
+}
+

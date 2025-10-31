@@ -163,6 +163,7 @@
         editingAddress = null;
         addressForm = new();
         showAddressModal = true;
+        StateHasChanged();
     }
 
     private void OpenEditAddress(AdressResponseDto addr)
@@ -176,6 +177,7 @@
             Apartment = addr.Apartment
         };
         showAddressModal = true;
+        StateHasChanged();
     }
 
     private void CloseModal()
@@ -183,6 +185,7 @@
         showAddressModal = false;
         editingAddress = null;
         addressForm = new();
+        StateHasChanged();
     }
 
     private async Task SaveAddress()
@@ -220,6 +223,7 @@
     {
         addressToDelete = id;
         showDeleteConfirm = true;
+        StateHasChanged();
     }
 
     private async Task DeleteConfirmed()
@@ -228,5 +232,6 @@
         var ok = await ProfileVM.DeleteAdress(addressToDelete);
         if (ok)
             user!.Adress = user.Adress!.Where(a => a.Id != addressToDelete).ToList();
+        StateHasChanged();
     }
 }

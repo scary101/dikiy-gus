@@ -1,0 +1,148 @@
+@page "/my-reviews"
+@inject GusWeb.Client.ViewModels.ReviewViewModel ReviewVM
+@inject NavigationManager NavManager
+@inject IJSRuntime JSRuntime
+@using GusWeb.Models.DTOs.ReviewDTOs
+
+<link href="css/my-reviews.css" rel="stylesheet" />
+
+<div class="profile-page">
+    <Sidebar />
+
+    <main class="profile-content">
+        <h2 class="profile-title">Мои отзывы</h2>
+
+        @if (isLoading)
+        {
+            <div class="loading">Загрузка отзывов...</div>
+        }
+        else if (reviews == null || !reviews.Any())
+        {
+            <div class="empty-state">
+                <p>У вас пока нет отзывов</p>
+            </div>
+        }
+        else
+        {
+            <div class="reviews-list">
+                @foreach (var review in reviews)
+                {
+                    <div class="review-card">
+                        <div class="review-product-info">
+                            <div class="product-image">
+                                @if (!string.IsNullOrEmpty(review.ProductPhotoPath))
+                                {
+                                    <img src="@GetImageUrl(review.ProductPhotoPath)" alt="@review.ProductName" />
+                                }
+                                else
+                                {
+                                    <div class="no-image">📦</div>
+                                }
+                            </div>
+                            <div class="product-details">
+                                <h3 class="product-name" @onclick="() => NavigateToProduct(review.ProductId)">
+                                    @review.ProductName
+                                </h3>
+                                <div class="review-meta">
+                                    @if (review.CreatedAt.HasValue)
+                                    {
+                                        <span class="review-date">@review.CreatedAt.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-content">
+                            <div class="review-rating-display">
+                                @if (review.Rating.HasValue)
+                                {
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <span class="star @(i <= review.Rating.Value ? "filled" : "")">★</span>
+                                    }
+                                }
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(review.Text))
+                            {
+                                <p class="review-text">@review.Text</p>
+                            }
+                        </div>
+
+                        <div class="review-actions">
+                            <button class="btn btn-primary" @onclick="() => NavigateToProduct(review.ProductId)">
+                                Перейти к товару
+                            </button>
+                            <button class="btn btn-danger" @onclick="() => DeleteReview(review.Id)">
+                                Удалить отзыв
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </main>
+</div>
+
+@code {
+    private List<UserReviewDto>? reviews;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadReviews();
+    }
+
+    private async Task LoadReviews()
+    {
+        isLoading = true;
+        try
+        {
+            reviews = await ReviewVM.GetUserReviewsAsync();
+        }
+        catch (Exception)
+        {
+            reviews = new List<UserReviewDto>();
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void NavigateToProduct(int productId)
+    {
+        NavManager.NavigateTo($"/product/{productId}");
+    }
+
+    private async Task DeleteReview(int reviewId)
+    {
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", "Вы действительно хотите удалить этот отзыв?");
+        if (confirmed)
+        {
+            var success = await ReviewVM.DeleteReviewAsync(reviewId);
+            if (success)
+            {
+                await LoadReviews();
+                await JSRuntime.InvokeVoidAsync("alert", "Отзыв успешно удален");
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Не удалось удалить отзыв");
+            }
+        }
+    }
+
+    private string GetImageUrl(string? photoPath)
+    {
+        if (string.IsNullOrEmpty(photoPath))
+            return "/goose-logo.png";
+        
+        if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
+            return photoPath;
+        
+        return $"https://localhost:7027{photoPath}";
+    }
+}
+

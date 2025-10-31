@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "jfOutwmvTfA=",
+  "dgSpecHash": "QjDNzUJn4zY=",
   "success": true,
   "projectFilePath": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\GusWeb.csproj",
   "expectedPackageFiles": [
@@ -17,6 +17,7 @@
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.aspnetcore.components.webassembly.devserver\\9.0.9\\microsoft.aspnetcore.components.webassembly.devserver.9.0.9.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.aspnetcore.http.features\\5.0.17\\microsoft.aspnetcore.http.features.5.0.17.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.aspnetcore.metadata\\9.0.9\\microsoft.aspnetcore.metadata.9.0.9.nupkg.sha512",
+    "C:\\Users\\meloc\\.nuget\\packages\\microsoft.aspnetcore.webutilities\\9.0.10\\microsoft.aspnetcore.webutilities.9.0.10.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.extensions.configuration\\9.0.10\\microsoft.extensions.configuration.9.0.10.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\9.0.10\\microsoft.extensions.configuration.abstractions.9.0.10.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.extensions.configuration.binder\\9.0.10\\microsoft.extensions.configuration.binder.9.0.10.nupkg.sha512",
@@ -37,6 +38,7 @@
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.extensions.primitives\\9.0.10\\microsoft.extensions.primitives.9.0.10.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.jsinterop\\9.0.9\\microsoft.jsinterop.9.0.9.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.jsinterop.webassembly\\9.0.9\\microsoft.jsinterop.webassembly.9.0.9.nupkg.sha512",
+    "C:\\Users\\meloc\\.nuget\\packages\\microsoft.net.http.headers\\9.0.10\\microsoft.net.http.headers.9.0.10.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.net.illink.tasks\\9.0.9\\microsoft.net.illink.tasks.9.0.9.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.net.sdk.webassembly.pack\\9.0.9\\microsoft.net.sdk.webassembly.pack.9.0.9.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\system.io.pipelines\\5.0.2\\system.io.pipelines.5.0.2.nupkg.sha512",

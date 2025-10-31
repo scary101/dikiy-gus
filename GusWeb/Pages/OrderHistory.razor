@@ -1,0 +1,111 @@
+@page "/order-history"
+@inject GusWeb.Client.ViewModels.OrderViewModel OrderVM
+@inject NavigationManager NavManager
+@using GusWeb.Models.DTOs.OrderDTOs
+@using GusWeb.Models.Enums
+
+<link href="css/orders.css" rel="stylesheet" />
+
+<div class="profile-page">
+    <Sidebar />
+
+    <main class="profile-content">
+        <h2 class="profile-title">История заказов</h2>
+
+        @if (isLoading)
+        {
+            <div class="loading">Загрузка заказов...</div>
+        }
+        else if (orders == null || !orders.Any())
+        {
+            <div class="empty-state">
+                <p>У вас нет завершенных заказов</p>
+            </div>
+        }
+        else
+        {
+            <div class="orders-list">
+                @foreach (var order in orders)
+                {
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3>Заказ #@order.Id</h3>
+                                <span class="order-date">@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge @GetStatusClass(order.StatusName)">@order.StatusName</span>
+                            </div>
+                        </div>
+
+                        <div class="order-details">
+                            <div class="detail-row">
+                                <strong>Адрес доставки:</strong>
+                                <span>@order.AddressFull</span>
+                            </div>
+                            <div class="detail-row">
+                                <strong>Сумма заказа:</strong>
+                                <span class="order-total">@order.Total.ToString("N2") ₽</span>
+                            </div>
+                        </div>
+
+                        <div class="order-items">
+                            <h4>Товары:</h4>
+                            <div class="items-list">
+                                @foreach (var item in order.Items)
+                                {
+                                    <div class="item-row">
+                                        <span class="item-name">@item.ProductName</span>
+                                        <span class="item-quantity">@item.Quantity шт.</span>
+                                        <span class="item-price">@item.FinalPrice.ToString("N2") ₽</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </main>
+</div>
+
+@code {
+    private List<OrderDto>? orders;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadOrders();
+    }
+
+    private async Task LoadOrders()
+    {
+        isLoading = true;
+        try
+        {
+            var allOrders = await OrderVM.GetClientOrdersAsync();
+            // Фильтруем только завершенные и отмененные заказы
+            orders = allOrders.Where(o => o.StatusId == (int)OrderStatusEnum.Завершен || o.StatusId == (int)OrderStatusEnum.Отменен).ToList();
+        }
+        catch (Exception)
+        {
+            orders = new List<OrderDto>();
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private string GetStatusClass(string statusName)
+    {
+        return statusName switch
+        {
+            "Завершен" => "completed",
+            "Отменен" => "cancelled",
+            _ => ""
+        };
+    }
+}
+

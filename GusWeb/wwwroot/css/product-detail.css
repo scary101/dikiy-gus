@@ -1,0 +1,311 @@
+/* Стили для страницы детальной информации о товаре */
+.product-detail-image {
+    width: 100%;
+    max-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+}
+
+.product-detail-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.product-detail-image-placeholder {
+    width: 100%;
+    min-height: 400px;
+    color: #6c757d;
+}
+
+.product-detail-info {
+    padding: 20px;
+}
+
+.product-detail-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #212529;
+    line-height: 1.2;
+}
+
+.product-rating-section {
+    padding: 16px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.rating-display {
+    display: flex;
+    gap: 4px;
+}
+
+.rating-value-large {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+.reviews-count-large {
+    font-size: 1rem;
+}
+
+.product-price-section {
+    padding: 20px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.product-price-large {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0b8a47;
+}
+
+.product-stock {
+    margin-top: 8px;
+}
+
+.product-meta {
+    padding: 16px 0;
+    border-bottom: 1px solid #e0e0e0;
+    color: #495057;
+}
+
+.product-meta a {
+    color: #0b8a47;
+    transition: color 0.2s ease;
+}
+
+.product-meta a:hover {
+    color: #0f7039;
+}
+
+.product-actions {
+    padding: 20px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.product-actions .btn {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.product-actions .btn-primary {
+    background: #0b8a47;
+    border-color: #0b8a47;
+}
+
+.product-actions .btn-primary:hover {
+    background: #0f7039;
+    border-color: #0f7039;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(11, 138, 71, 0.3);
+}
+
+.product-actions .btn-outline-secondary.active {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+
+.product-actions .btn-outline-secondary:hover {
+    background: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+.product-actions .btn-outline-secondary.active:hover {
+    background: #c82333;
+    border-color: #bd2130;
+}
+
+/* Управление корзиной */
+.product-cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.quantity-control .btn {
+    border: none;
+    background: white;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    margin: 0;
+}
+
+.quantity-control .btn:hover:not(:disabled) {
+    background: #e9ecef;
+}
+
+.quantity-control .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.quantity-display {
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #212529;
+    background: white;
+    border-left: 1px solid #dee2e6;
+    border-right: 1px solid #dee2e6;
+    min-width: 60px;
+    text-align: center;
+}
+
+.product-description-section {
+    padding: 20px 0;
+}
+
+.product-characteristics-section {
+    padding: 30px 0;
+    border-top: 2px solid #e0e0e0;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.product-characteristics-section table {
+    margin: 0;
+}
+
+.product-characteristics-section th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+    padding: 12px;
+}
+
+.product-characteristics-section td {
+    padding: 12px;
+    color: #212529;
+}
+
+.product-reviews-section {
+    padding: 30px 0;
+}
+
+.review-card {
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    transition: box-shadow 0.2s ease;
+}
+
+.review-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.review-header {
+    margin-bottom: 12px;
+}
+
+.review-rating {
+    display: flex;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+.empty-reviews {
+    padding: 20px 0;
+}
+
+/* Форма отзыва */
+.review-form-section {
+    padding: 30px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background: #f8f9fa;
+}
+
+.rating-input {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.rating-input .star {
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.rating-input .star:hover {
+    transform: scale(1.2);
+}
+
+.rating-input .star.active {
+    color: #ffc107 !important;
+}
+
+.rating-input .star:not(.active):hover {
+    color: #ffc107 !important;
+}
+
+/* Хлебные крошки */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumb-item a {
+    color: #0b8a47;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: #0f7039;
+    text-decoration: underline;
+}
+
+.breadcrumb-item.active {
+    color: #6c757d;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .product-detail-title {
+        font-size: 1.5rem;
+    }
+    
+    .product-price-large {
+        font-size: 2rem;
+    }
+    
+    .product-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .product-actions .btn {
+        width: 100%;
+    }
+    
+    .product-detail-info {
+        padding: 10px;
+    }
+}

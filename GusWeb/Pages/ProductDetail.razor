@@ -1,0 +1,465 @@
+@page "/product/{ProductId:int}"
+@using GusWeb.Client.ViewModels
+@using GusWeb.Client.ViewModel
+@using GusWeb.Models.DTOs.ProductDTOs
+@using GusWeb.Models.DTOs.ReviewDTOs
+@inject CatalogViewModel CatalogViewModel
+@inject CartViewModel CartViewModel
+@inject FavoritesViewModel FavoritesViewModel
+@inject ReviewViewModel ReviewViewModel
+@inject NavigationManager NavManager
+@inject IJSRuntime JSRuntime
+
+<PageTitle>@(product?.Name ?? "Товар") - GusWeb</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            @if (isLoading)
+            {
+                <div class="loading-indicator">
+                    <div class="loading-spinner"></div>
+                    <div>Загрузка товара...</div>
+                </div>
+            }
+            else if (product != null)
+            {
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Главная</a></li>
+                        @if (product.Category != null)
+                        {
+                            <li class="breadcrumb-item">
+                                <a href="/catalog">Каталог</a>
+                            </li>
+                            <li class="breadcrumb-item active">
+                                <a href="/category/@product.Category.Id">@product.Category.Name</a>
+                            </li>
+                        }
+                        <li class="breadcrumb-item active" aria-current="page">@product.Name</li>
+                    </ol>
+                </nav>
+
+                <!-- Основная информация о товаре -->
+                <div class="row mb-4">
+                    <!-- Изображение товара -->
+                    <div class="col-md-6 mb-4">
+                        <div class="product-detail-image">
+                            @if (!string.IsNullOrEmpty(product.PhotoPath))
+                            {
+                                <img src="@GetImageUrl(product.PhotoPath)" alt="@product.Name" class="img-fluid rounded" />
+                            }
+                            else
+                            {
+                                <div class="product-detail-image-placeholder d-flex align-items-center justify-content-center bg-light rounded">
+                                    <svg width="120" height="120" fill="currentColor" class="text-muted">
+                                        <path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h16V5H4zm2 2h12v2H6V7zm0 4h12v2H6v-2zm0 4h8v2H6v-2z"/>
+                                    </svg>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Информация о товаре -->
+                    <div class="col-md-6">
+                        <div class="product-detail-info">
+                            <h1 class="product-detail-title mb-3">@product.Name</h1>
+                            
+                            <!-- Рейтинг и отзывы -->
+                            <div class="product-rating-section mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rating-display">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <span class="@(i <= Math.Round(product.Rating) ? "text-warning" : "text-muted")" style="font-size: 1.5rem;">★</span>
+                                        }
+                                    </div>
+                                    <span class="rating-value-large">@product.Rating.ToString("F1")</span>
+                                    <span class="reviews-count-large text-muted">(@product.ReviewsCount отзывов)</span>
+                                </div>
+                            </div>
+
+                            <!-- Цена -->
+                            <div class="product-price-section mb-4">
+                                <div class="product-price-large">@product.Price.ToString("N0") ₽</div>
+                                @if (product.Stock.HasValue)
+                                {
+                                    <div class="product-stock mt-2">
+                                        @if (product.Stock.Value > 0)
+                                        {
+                                            <span class="badge bg-success">В наличии (@product.Stock.Value шт.)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Нет в наличии</span>
+                                        }
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Категория и магазин -->
+                            <div class="product-meta mb-4">
+                                @if (product.Category != null)
+                                {
+                                    <div class="mb-2">
+                                        <strong>Категория:</strong>
+                                        <a href="/category/@product.Category.Id" class="text-decoration-none ms-2">@product.Category.Name</a>
+                                    </div>
+                                }
+                                @if (product.Entrepreneur != null)
+                                {
+                                    <div>
+                                        <strong>Магазин:</strong>
+                                        <a href="/shop/@product.Entrepreneur.Id" class="magazine-name-link ms-2">@product.Entrepreneur.MagazinName</a>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Кнопки действий -->
+                            <div class="product-actions mb-4">
+                                @if (product.isCart == true)
+                                {
+                                    <div class="product-cart-controls">
+                                        <div class="quantity-control">
+                                            <button class="btn btn-outline-primary btn-lg" @onclick="DecreaseQuantity" disabled="@(product.Quantity <= 1)">
+                                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+                                                </svg>
+                                            </button>
+                                            <span class="quantity-display">@product.Quantity</span>
+                                            <button class="btn btn-outline-primary btn-lg" @onclick="IncreaseQuantity" disabled="@(product.Quantity >= product.Stock)">
+                                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <button class="btn btn-danger btn-lg" @onclick="RemoveFromCart">
+                                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" class="me-2">
+                                                <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                                            </svg>
+                                            Удалить
+                                        </button>
+                                    </div>
+                                }
+                                else if (product.Stock == null || product.Stock.Value > 0)
+                                {
+                                    <button class="btn btn-primary btn-lg me-2" @onclick="AddToCart">
+                                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" class="me-2">
+                                            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                                        </svg>
+                                        В корзину
+                                    </button>
+                                }
+                                <button class="btn btn-outline-secondary btn-lg @(product.IsFavorite == true ? "active" : "")" @onclick="ToggleFavorite">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" class="me-2">
+                                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                    </svg>
+                                    @(product.IsFavorite == true ? "В избранном" : "В избранное")
+                                </button>
+                            </div>
+
+                            <!-- Описание -->
+                            @if (!string.IsNullOrEmpty(product.Description))
+                            {
+                                <div class="product-description-section">
+                                    <h3 class="h5 mb-3">Описание</h3>
+                                    <p class="text-muted">@product.Description</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Характеристики -->
+                @if (product.Characteristics != null && product.Characteristics.Any())
+                {
+                    <div class="product-characteristics-section mb-4">
+                        <h2 class="h4 mb-3">Характеристики</h2>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <tbody>
+                                    @foreach (var characteristic in product.Characteristics)
+                                    {
+                                        <tr>
+                                            <th scope="row" style="width: 30%;">@characteristic.Name</th>
+                                            <td>
+                                                @characteristic.Value
+                                                @if (!string.IsNullOrEmpty(characteristic.Unit))
+                                                {
+                                                    <span class="text-muted"> @characteristic.Unit</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+
+                <!-- Отзывы -->
+                <div class="product-reviews-section">
+                    <h2 class="h4 mb-4">Отзывы (@(product.Reviews?.Count ?? 0))</h2>
+                    
+                    @if (product.Reviews != null && product.Reviews.Any())
+                    {
+                        <div class="reviews-list">
+                            @foreach (var review in product.Reviews)
+                            {
+                                <div class="review-card mb-4">
+                                    <div class="review-header d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <strong>@review.UserName</strong>
+                                            @if (review.Rating.HasValue)
+                                            {
+                                                <div class="review-rating mt-1">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <span class="@(i <= review.Rating.Value ? "text-warning" : "text-muted")">★</span>
+                                                    }
+                                                </div>
+                                            }
+                                        </div>
+                                        @if (review.CreatedAt.HasValue)
+                                        {
+                                            <small class="text-muted">@review.CreatedAt.Value.ToString("dd.MM.yyyy")</small>
+                                        }
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(review.Text))
+                                    {
+                                        <p class="mb-0">@review.Text</p>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="empty-reviews text-center py-4">
+                            <p class="text-muted">Пока нет отзывов. Будьте первым!</p>
+                        </div>
+                    }
+
+                    <!-- Форма добавления отзыва -->
+                    @if (canUserReview)
+                    {
+                        <div class="review-form-section mt-5">
+                            <h3 class="h5 mb-4">Оставить отзыв</h3>
+                            <EditForm Model="@reviewForm" OnValidSubmit="SubmitReview">
+                                <div class="mb-3">
+                                    <label class="form-label">Оценка <span class="text-danger">*</span></label>
+                                    <div class="rating-input">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            int starValue = i;
+                                            <span class="star @(reviewForm.Rating >= starValue ? "active" : "")" 
+                                                  @onclick="() => SetRating(starValue)" 
+                                                  style="cursor: pointer; font-size: 2rem; color: #ddd;">
+                                                ★
+                                            </span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="review-text" class="form-label">Комментарий</label>
+                                    <InputTextArea id="review-text" 
+                                                 @bind-Value="reviewForm.Text" 
+                                                 class="form-control" 
+                                                 rows="4" 
+                                                 placeholder="Напишите ваш отзыв о товаре..." />
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" disabled="@isSubmitting">
+                                    @if (isSubmitting)
+                                    {
+                                        <span>Отправка...</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Отправить отзыв</span>
+                                    }
+                                </button>
+                            </EditForm>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="review-form-section mt-5">
+                            <div class="alert alert-info">
+                                Вы уже оставили отзыв на этот товар или еще не приобрели его.
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-state-icon">❌</div>
+                    <div class="empty-state-title">Товар не найден</div>
+                    <div class="empty-state-description">
+                        Товар с указанным ID не найден или был удален.
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int ProductId { get; set; }
+
+    private ProductDetailDto? product;
+    private bool isLoading = true;
+    private bool isSubmitting = false;
+    private CreateReviewDto reviewForm = new();
+    private bool canUserReview = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProduct();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await LoadProduct();
+    }
+
+    private async Task LoadProduct()
+    {
+        isLoading = true;
+        try
+        {
+            product = await CatalogViewModel.GetProductDetailsAsync(ProductId);
+            if (product != null)
+            {
+                try
+                {
+                    canUserReview = await ReviewViewModel.GetCanUserReview(ProductId);
+                }
+                catch (Exception)
+                {
+                    // Если не удалось проверить, предполагаем что нельзя
+                    canUserReview = false;
+                }
+            }
+        }
+        catch (Exception)
+        {
+            product = null;
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private string GetImageUrl(string? photoPath)
+    {
+        if (string.IsNullOrEmpty(photoPath))
+            return string.Empty;
+        
+        if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
+            return photoPath;
+        
+        return $"https://localhost:7027{photoPath}";
+    }
+
+    private async Task AddToCart()
+    {
+        if (product == null) return;
+        
+        var success = await CartViewModel.AddToCartAsync(product.Id);
+        if (success)
+        {
+            await LoadProduct();
+        }
+    }
+
+    private async Task IncreaseQuantity()
+    {
+        if (product == null) return;
+        
+        var success = await CartViewModel.AddToCartAsync(product.Id);
+        if (success)
+        {
+            await LoadProduct();
+        }
+    }
+
+    private async Task DecreaseQuantity()
+    {
+        if (product == null) return;
+        
+        var success = await CartViewModel.MinusCartAsync(product.Id);
+        if (success)
+        {
+            await LoadProduct();
+        }
+    }
+
+    private async Task RemoveFromCart()
+    {
+        if (product == null) return;
+        
+        var success = await CartViewModel.RemoveCartItemAsync(product.Id);
+        if (success)
+        {
+            await LoadProduct();
+        }
+    }
+
+    private async Task ToggleFavorite()
+    {
+        if (product == null) return;
+        
+        var success = await FavoritesViewModel.ToggleFavoriteAsync(product.Id);
+        if (success)
+        {
+            await LoadProduct();
+        }
+    }
+
+    private void SetRating(int rating)
+    {
+        reviewForm.Rating = rating;
+        StateHasChanged();
+    }
+
+    private async Task SubmitReview()
+    {
+        if (product == null || reviewForm.Rating == null) return;
+
+        isSubmitting = true;
+        StateHasChanged();
+
+        try
+        {
+            reviewForm.productId = product.Id;
+            var success = await ReviewViewModel.CreateReviewAsync(reviewForm);
+            
+            if (success)
+            {
+                await LoadProduct();
+                reviewForm = new CreateReviewDto();
+                await JSRuntime.InvokeVoidAsync("alert", "Спасибо за ваш отзыв!");
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Не удалось отправить отзыв. Попробуйте позже.");
+            }
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", $"Ошибка при отправке отзыва: {ex.Message}");
+        }
+        finally
+        {
+            isSubmitting = false;
+            StateHasChanged();
+        }
+    }
+}

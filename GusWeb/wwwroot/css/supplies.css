@@ -255,28 +255,33 @@
 
 /* Модальные окна */
 .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0,0,0,0.4) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 10000 !important;
 }
 
 .modal {
-    background: white;
-    border-radius: 16px;
-    padding: 30px;
-    width: 500px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-    animation: fadeIn 0.25s ease;
-    max-height: 90vh;
-    overflow-y: auto;
+    background: white !important;
+    border-radius: 16px !important;
+    padding: 30px !important;
+    width: 500px !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2) !important;
+    animation: fadeIn 0.25s ease !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    display: block !important;
+    position: relative !important;
 }
 
 .modal.large {
-    width: 700px;
+    width: 700px !important;
 }
 
 .modal h3 {

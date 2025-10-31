@@ -32,6 +32,17 @@ namespace GusWeb.Client.ViewModels
             var response = await _httpClient.PostAsJsonAsync("api/review", model);
             return response.IsSuccessStatusCode;
         }
+        public async Task<bool> GetCanUserReview(int productId)
+        {
+            await AddAuthHeaderAsync();
+            var response = await _httpClient.GetAsync($"api/review/check/{productId}");
+            if (response.IsSuccessStatusCode)
+            {
+                var result = await response.Content.ReadFromJsonAsync<bool>();
+                return result;
+            }
+            return false;
+        }
 
         public async Task<List<UserReviewDto>> GetUserReviewsAsync()
         {

@@ -27,6 +27,7 @@ builder.Services.AddScoped<ReviewViewModel>();
 builder.Services.AddScoped<SellerViewModel>();
 builder.Services.AddScoped<SupplyViewModel>();
 builder.Services.AddScoped<WalletViewModel>();
+builder.Services.AddScoped<CatalogViewModel>();
 
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddScoped<IAuthService, AuthService>();

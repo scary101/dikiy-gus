@@ -447,6 +447,7 @@
         editingProduct = null;
         productForm = new ProductCreateDto();
         selectedFile = null;
+        StateHasChanged();
     }
 
     private void HandleFileSelected(InputFileChangeEventArgs e)
@@ -511,12 +512,14 @@
         productIdToDelete = id;
         productToDelete = name;
         showDeleteConfirm = true;
+        StateHasChanged();
     }
 
     private async Task DeleteConfirmed()
     {
         showDeleteConfirm = false;
         await LoadData();
+        StateHasChanged();
     }
 }
 

@@ -1,0 +1,120 @@
+/* Стили для страницы каталога */
+.catalog-header {
+    padding: 20px 0;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.category-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0,无声.1);
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: #0b8a47;
+}
+
+.category-content {
+    padding: 24px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.category-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0b8a47, #0f7039);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.category-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #212529;
+    margin: 0;
+}
+
+.category-arrow {
+    font-size: 1.5rem;
+    color: #0b8a47;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.category-card:hover .category-arrow {
+    opacity: 1;
+}
+
+.subcategories {
+    border-top: 1px solid #e0e0e0;
+    padding: 12px 0;
+    background: #f8f9fa;
+}
+
+.subcategory-item {
+    padding: 10px 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s ease;
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+.subcategory-item:hover {
+    background: #e9ecef;
+    color: #0b8a47;
+}
+
+.subcategory-arrow {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    color: #0b8a47;
+}
+
+.subcategory-item:hover .subcategory-arrow {
+    opacity: 1;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .categories-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 16px;
+        padding: 16px 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px 0;
+    }
+    
+    .category-content {
+        padding: 20px;
+    }
+}

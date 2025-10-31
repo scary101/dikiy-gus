@@ -1,0 +1,98 @@
+/* Стили для страницы магазина */
+.shop-header {
+    margin-bottom: 30px;
+}
+
+.shop-info-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.shop-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #212529;
+    margin: 0;
+}
+
+.shop-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+
+.stat-item {
+    flex: 0 0 auto;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+.rating-number {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+.shop-owner {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+/* Кликабельное название магазина */
+.magazine-name-link {
+    color: #0b8a47;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    font-weight: 500;
+}
+
+.magazine-name-link:hover {
+    color: #0f7039;
+    text-decoration: underline;
+}
+
+.magazine-name-link:focus {
+    outline: 2px solid #0b8a47;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .shop-name {
+        font-size: 1.8rem;
+    }
+    
+    .shop-stats {
+        gap: 1.5rem;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .shop-name {
+        font-size: 1.5rem;
+    }
+    
+    .shop-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
