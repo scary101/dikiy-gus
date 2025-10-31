@@ -438,7 +438,16 @@
         ],
         "parameters": [
           {
-            "name": "count",
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -449,7 +458,33 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductCardDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductCardDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductCardDto"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -1510,6 +1545,29 @@
         }
       }
     },
+    "/api/Review/check/{productId}": {
+      "get": {
+        "tags": [
+          "Review"
+        ],
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Seller/register": {
       "post": {
         "tags": [
@@ -2219,6 +2277,10 @@
           "reviewsCount": {
             "type": "integer",
             "format": "int32",
+            "nullable": true
+          },
+          "magazinName": {
+            "type": "string",
             "nullable": true
           },
           "photoPath": {

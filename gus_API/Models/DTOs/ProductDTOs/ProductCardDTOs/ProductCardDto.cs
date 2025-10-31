@@ -13,7 +13,7 @@
         public decimal? Rating { get; set; }
 
         public int? ReviewsCount { get; set; }
-
+        public string MagazinName { get; set; }
         public string? PhotoPath { get; set; }
         public bool IsFavorite { get; set; }
 

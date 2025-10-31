@@ -1,5 +1,6 @@
 ﻿using gus_API.Models;
 using gus_API.Models.DTOs.ReviewDTOs;
+using gus_API.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace gus_API.Service
@@ -78,6 +79,27 @@ namespace gus_API.Service
             _context.Reviews.Remove(review);
             await _context.SaveChangesAsync();
         }
+        public async Task<bool> CanUserReviewAsync(int productId)
+        {
+            var user = await _userService.GetCurrentUserAsync();
+
+            var existingReview = await _context.Reviews
+                .FirstOrDefaultAsync(r => r.UserId == user.Id && r.ProductId == productId);
+
+            if (existingReview != null)
+            {
+                return false;
+            }
+
+            var completedOrder = await _context.Orders
+                .Include(o => o.OrderItems) 
+                .FirstOrDefaultAsync(o => o.UserId == user.Id
+                                          && o.StatusId == (int)OrderStatusEnum.Завершен
+                                          && o.OrderItems.Any(oi => oi.ProductId == productId));
+
+            return completedOrder != null;
+        }
+
 
 
 

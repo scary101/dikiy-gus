@@ -14,6 +14,9 @@
         public decimal Rating { get; set; }
         public int ReviewsCount { get; set; }
         public string? PhotoPath { get; set; }
+        public bool? isCart {  get; set; }
+        public bool? isFavorite { get; set; }
+        public int? Quantity { get; set; }
         public DateTime? CreatedAt { get; set; }
         public ProductDetailCategoryDto? Category { get; set; }
         public ProductDetailEntrepreneurDto Entrepreneur { get; set; } = null!;

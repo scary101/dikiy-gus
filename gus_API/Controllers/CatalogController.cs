@@ -15,11 +15,22 @@ namespace gus_API.Controllers
             _catalogService = catalogService;
         }
         [HttpGet("main")]
-        public async Task<IActionResult> GetMainPageCards([FromQuery] int count = 20)
+        public async Task<ActionResult<List<ProductCardDto>>> GetMainPageCards(
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 20)
         {
-            var products = await _catalogService.GetMainPageCards(count);
-            return Ok(products);
+            try
+            {
+                var products = await _catalogService.GetMainPageCards(pageNumber, pageSize);
+                return Ok(products);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest("Товаров большне нет");
+            }
+           
         }
+
         [HttpGet("category/{categoryId}")]
         public async Task<IActionResult> GetByCategory(
             int categoryId,

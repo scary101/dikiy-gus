@@ -1,1 +1,2 @@
 wwwroot\images\products\151a5f7d-d831-4566-9cd2-e8ef5bb99b50.png
+wwwroot\images\products\30cc5707-2fa3-4723-8e68-804de426d7e5.png

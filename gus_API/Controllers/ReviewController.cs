@@ -59,5 +59,18 @@ namespace gus_API.Controllers
                 return BadRequest(new { error = ex.Message });
             }
         }
+        [HttpGet("check/{productId}")]
+        public async Task<IActionResult> CheckReview(int productId)
+        {
+            try
+            {
+                 var check = await _reviewService.CanUserReviewAsync(productId);
+                return Ok(check);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+        }
     }
 }

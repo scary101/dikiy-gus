@@ -48,6 +48,7 @@ namespace gus_API.Service
                     Stock = card.Stock,
                     Rating = card.Rating,
                     ReviewsCount = card.ReviewsCount,
+                    MagazinName = card.Entrepreneur.MagazinName,
                     PhotoPath = card.PhotoPath,
                     IsFavorite = user != null && favoriteProductIds.Contains(card.Id)
                 });
@@ -67,24 +68,37 @@ namespace gus_API.Service
             if (!string.IsNullOrEmpty(filter))
                 query = query.Where(p => EF.Functions.Like(p.Name, $"%{filter}%"));
 
-            query = sortBy.ToLower() switch
+            var key = (sortBy ?? "id").Trim().ToLowerInvariant();
+
+            query = key switch
             {
-                "price_asc" => query.OrderBy(p => p.Price),
-                "price_desc" => query.OrderByDescending(p => p.Price),
-                "rating_asc" => query.OrderBy(p => p.Rating),
-                "rating_desc" => query.OrderByDescending(p => p.Rating),
+                "price" or "price_asc" or "priceasc" => query.OrderBy(p => p.Price),
+                "pricedesc" or "price_desc" or "price_descending" or "price-desc" => query.OrderByDescending(p => p.Price),
+
+                "rating" or "rating_desc" or "ratingdesc" => query.OrderByDescending(p => p.Rating),
+                "rating_asc" or "ratingasc" => query.OrderBy(p => p.Rating),
+
+                "name" or "name_asc" or "nameasc" => query.OrderBy(p => p.Name),
+                "namedesc" or "name_desc" or "name_desc" => query.OrderByDescending(p => p.Name),
+
                 _ => query.OrderBy(p => p.Id)
             };
 
             return query;
         }
 
-        public async Task<List<ProductCardDto>> GetMainPageCards(int count = 20)
+
+        public async Task<List<ProductCardDto>> GetMainPageCards(int pageNumber = 1, int pageSize = 20)
         {
+            if (pageNumber < 1) pageNumber = 1;
+            if (pageSize < 1) pageSize = 20;
+
             var products = await _context.Products
                 .Where(p => p.IsActive == true && p.Stock > 0)
-                .OrderBy(p => Guid.NewGuid())
-                .Take(count)
+                .OrderByDescending(p => p.CreatedAt) 
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Include(p => p.Entrepreneur)
                 .ToListAsync();
 
             if (!products.Any())
@@ -92,6 +106,7 @@ namespace gus_API.Service
 
             return await GetCards(products);
         }
+
 
         public async Task<List<ProductCardDto>> GetByCategory(
             int categoryId,
@@ -113,6 +128,7 @@ namespace gus_API.Service
             var products = await query
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
+                .Include(i => i.Entrepreneur)
                 .ToListAsync();
 
             if (!products.Any())
@@ -134,6 +150,7 @@ namespace gus_API.Service
 
             var products = await q
                 .Skip((page - 1) * pageSize)
+                .Include(p => p.Entrepreneur)
                 .Take(pageSize)
                 .ToListAsync();
 
@@ -145,26 +162,46 @@ namespace gus_API.Service
 
         public async Task<ProductCardEpDto> GetByEp(int id)
         {
-            var product = await _context.Products
+            var products = await _context.Products
                 .Where(p => p.IsActive == true && p.Stock > 0 && p.EntrepreneurId == id)
+                .Include(p => p.Entrepreneur)
                 .ToListAsync();
 
             var ep = await _context.Entrepreneurs.FirstOrDefaultAsync(i => i.Id == id);
 
-            if (product == null || ep == null)
+            if (ep == null)
+                throw new InvalidOperationException("Предприниматель не найден");
+
+            if (products == null || !products.Any())
                 throw new InvalidOperationException("Товары не найдены");
 
-            var cards = await GetCards(product);
+            decimal averageRating = products
+                .Where(p => p.Rating.HasValue)
+                .Select(p => p.Rating.Value)
+                .DefaultIfEmpty(0)
+                .Average();
+
+            int totalReviews = products
+                .Where(p => p.ReviewsCount.HasValue)
+                .Sum(p => p.ReviewsCount.Value);
+
+            var cards = await GetCards(products);
 
             return new ProductCardEpDto
             {
-                products = cards,
+                Products = cards,
                 MagazineName = ep.MagazinName,
-                EpName = ep.ShortName
+                EpName = ep.ShortName,
+                AverageRating = Math.Round(averageRating, 2),
+                TotalReviews = totalReviews
             };
         }
+
         public async Task<ProductDetailDto> GetProductDetailsAsync(int productId)
         {
+            bool? isCart = false;
+            bool? isFavorite = false;
+            int count = 0;
             var product = await _context.Products
                 .Include(p => p.Category)
                 .Include(p => p.Entrepreneur)
@@ -176,6 +213,23 @@ namespace gus_API.Service
             if (product == null)
                 throw new InvalidOperationException("Товар не найден");
 
+            try
+            {
+                var user = await _userService.GetCurrentUserAsync();
+                var cart = await _context.Carts.FirstOrDefaultAsync(i => i.UserId == user.Id && i.ProductId == productId);
+                if (cart != null)
+                {
+                    isCart = true;
+                    count = cart.Quantity;
+                }
+                var fav = await _context.Favorites.FirstOrDefaultAsync(i => i.UserId == user.Id && i.ProductId == productId);
+                if (fav != null)
+                {
+                    isFavorite = true;
+                }
+            }
+            catch (Exception ex) { }
+
             return new ProductDetailDto
             {
                 Id = product.Id,
@@ -185,6 +239,9 @@ namespace gus_API.Service
                 Stock = product.Stock,
                 IsActive = product.IsActive,
                 Rating = product.Rating ?? 0,
+                isCart = isCart,
+                isFavorite = isFavorite,
+                Quantity = count,
                 ReviewsCount = product.ReviewsCount ?? 0,
                 PhotoPath = product.PhotoPath,
                 CreatedAt = product.CreatedAt,
