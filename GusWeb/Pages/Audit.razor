@@ -1,0 +1,213 @@
+@page "/audit"
+@using GusWeb.Client.ViewModels
+@inject AuditViewModel AuditVM
+
+<PageTitle>Аудит логов</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-12 col-md-3 col-lg-2 bg-light p-0 border-end">
+            <Sidebar />
+        </div>
+
+        <!-- Main content -->
+        <div class="col-12 col-md-9 col-lg-10 py-4">
+            <div class="container-fluid">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                            <div>
+                                <label class="form-label mb-1">Таблица</label>
+                                <InputSelect class="form-select" @bind-Value="selectedTable">
+                                    <option value="">Все таблицы</option>
+                                    @foreach (var t in tableNames)
+                                    {
+                                        <option value="@t">@t</option>
+                                    }
+                                </InputSelect>
+                            </div>
+                            <div class="ms-auto d-flex gap-2">
+                                <button class="btn btn-primary" @onclick="LoadLogs">Загрузить</button>
+                            </div>
+                        </div>
+
+                        @if (isLoading)
+                        {
+                            <div class="text-muted">Загрузка...</div>
+                        }
+                        else if (logs == null || logs.Count == 0)
+                        {
+                            <div class="text-muted">Записей не найдено</div>
+                        }
+                        else
+                        {
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <button class="btn btn-link p-0 text-decoration-none" @onclick="() => SetSort(nameof(AuditLog.Id))">
+                                                    ID @GetArrow(nameof(AuditLog.Id))
+                                                </button>
+                                            </th>
+                                            <th>
+                                                <button class="btn btn-link p-0 text-decoration-none" @onclick="() => SetSort(nameof(AuditLog.TableName))">
+                                                    Таблица @GetArrow(nameof(AuditLog.TableName))
+                                                </button>
+                                            </th>
+                                            <th>
+                                                <button class="btn btn-link p-0 text-decoration-none" @onclick="() => SetSort(nameof(AuditLog.Action))">
+                                                    Действие @GetArrow(nameof(AuditLog.Action))
+                                                </button>
+                                            </th>
+                                            <th>
+                                                <button class="btn btn-link p-0 text-decoration-none" @onclick="() => SetSort(nameof(AuditLog.RecordId))">
+                                                    Запись @GetArrow(nameof(AuditLog.RecordId))
+                                                </button>
+                                            </th>
+                                            <th>
+                                                <button class="btn btn-link p-0 text-decoration-none" @onclick="() => SetSort(nameof(AuditLog.CreatedAt))">
+                                                    Создано @GetArrow(nameof(AuditLog.CreatedAt))
+                                                </button>
+                                            </th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var l in GetSortedLogs())
+                                        {
+                                            <tr>
+                                                <td>@l.Id</td>
+                                                <td>@l.TableName</td>
+                                                <td>@l.Action</td>
+                                                <td>@(l.RecordId?.ToString() ?? "—")</td>
+                                                <td>@(l.CreatedAt?.ToString("yyyy-MM-dd HH:mm") ?? "—")</td>
+                                                <td class="text-end">
+                                                    <button class="btn btn-sm btn-outline-secondary" @onclick="() => ToggleDetails(l.Id)">
+                                                        @(expanded.Contains(l.Id) ? "Скрыть" : "Показать")
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            @if (expanded.Contains(l.Id))
+                                            {
+                                                <tr>
+                                                    <td colspan="6">
+                                                        <div class="row g-3">
+                                                            <div class="col-12 col-lg-6">
+                                                                <h6 class="mb-2">Старые значения</h6>
+                                                                <pre class="bg-light p-2 rounded" style="white-space:pre-wrap;">@FormatJson(l.OldValues)</pre>
+                                                            </div>
+                                                            <div class="col-12 col-lg-6">
+                                                                <h6 class="mb-2">Новые значения</h6>
+                                                                <pre class="bg-light p-2 rounded" style="white-space:pre-wrap;">@FormatJson(l.NewValues)</pre>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<AuditLog>? logs;
+    private bool isLoading = true;
+    private string? selectedTable;
+    private HashSet<int> expanded = new();
+    private string sortColumn = nameof(AuditLog.CreatedAt);
+    private bool sortAsc = false;
+
+    // Таблицы из скрина
+    private readonly List<string> tableNames = new()
+    {
+        "accruals","addresses","audit_log","carts","categories","category_characteristic","characteristics","confirmation_codes","entrepreneurs","favorites","order_items","order_statuses","orders","password_resets","payouts","product_characteristics","products","reviews","roles","supplies","supply_items","supply_status","telegrams","user_bans","users","wallets"
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadLogs();
+    }
+
+    private async Task LoadLogs()
+    {
+        isLoading = true;
+        try
+        {
+            logs = await AuditVM.GetAuditLogsAsync(selectedTable);
+        }
+        catch
+        {
+            logs = new();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void ToggleDetails(int id)
+    {
+        if (!expanded.Add(id)) expanded.Remove(id);
+    }
+
+    private string FormatJson(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return "—";
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            return System.Text.Json.JsonSerializer.Serialize(doc.RootElement, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true });
+        }
+        catch
+        {
+            return json;
+        }
+    }
+
+    private IEnumerable<AuditLog> GetSortedLogs()
+    {
+        if (logs == null) return Enumerable.Empty<AuditLog>();
+        IEnumerable<AuditLog> query = logs;
+        query = sortColumn switch
+        {
+            nameof(AuditLog.Id) => sortAsc ? query.OrderBy(l => l.Id) : query.OrderByDescending(l => l.Id),
+            nameof(AuditLog.TableName) => sortAsc ? query.OrderBy(l => l.TableName) : query.OrderByDescending(l => l.TableName),
+            nameof(AuditLog.Action) => sortAsc ? query.OrderBy(l => l.Action) : query.OrderByDescending(l => l.Action),
+            nameof(AuditLog.RecordId) => sortAsc ? query.OrderBy(l => l.RecordId) : query.OrderByDescending(l => l.RecordId),
+            nameof(AuditLog.CreatedAt) => sortAsc ? query.OrderBy(l => l.CreatedAt) : query.OrderByDescending(l => l.CreatedAt),
+            _ => query
+        };
+        return query;
+    }
+
+    private void SetSort(string column)
+    {
+        if (sortColumn == column)
+        {
+            sortAsc = !sortAsc;
+        }
+        else
+        {
+            sortColumn = column;
+            sortAsc = true;
+        }
+    }
+
+    private MarkupString GetArrow(string column)
+    {
+        if (sortColumn != column) return new MarkupString("<span class=\"text-muted\">▲▼</span>");
+        var arrow = sortAsc ? "▲" : "▼";
+        return new MarkupString($"<span>{arrow}</span>");
+    }
+}
+
+

@@ -1,14 +1,4 @@
-.page-container {
-    display: flex;
-    min-height: 100vh;
-    background: #f5f5f5;
-}
-
-.orders-page {
-    flex: 1;
-    padding: 40px 60px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+/* Общие стили вынесены в common.css */
 
 .page-header {
     display: flex;
@@ -17,33 +7,12 @@
     margin-bottom: 30px;
 }
 
-.page-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #0b8a47;
-}
+/* .page-title вынесен в common.css */
 
-.loading {
-    text-align: center;
-    font-size: 1.2rem;
-    color: #555;
-    padding: 40px;
-}
-
-.empty-state {
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.empty-state p {
-    font-size: 1.3rem;
-    color: #777;
-    margin-bottom: 30px;
-}
 
 /* Таблица заказов */
 .orders-table {
-    background: #fff;
+    background: var(--card-bg);
     border-radius: 16px;
     padding: 30px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
@@ -56,25 +25,30 @@ table {
 }
 
 thead {
-    background: #f8f9fa;
+    background: var(--table-header-bg);
 }
 
 th {
     padding: 15px;
     text-align: left;
     font-weight: 600;
-    color: #333;
-    border-bottom: 2px solid #e9ecef;
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--border-color);
 }
 
 td {
     padding: 15px;
-    border-bottom: 1px solid #e9ecef;
-    color: #555;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    background: var(--card-bg);
 }
 
 tbody tr:hover {
-    background: #f8f9fa;
+    background: var(--hover-bg);
+}
+
+tbody tr:nth-child(even) td {
+    background: var(--hover-bg);
 }
 
 .actions-cell {
@@ -125,11 +99,6 @@ tbody tr:hover {
     margin-right: 8px;
 }
 
-.btn.small {
-    padding: 6px 12px;
-    font-size: 0.85rem;
-}
-
 .btn.view {
     background: #0d6efd;
     color: #fff;
@@ -150,16 +119,6 @@ tbody tr:hover {
     transform: translateY(-2px);
 }
 
-.btn.cancel {
-    background: #6c757d;
-    color: #fff;
-}
-
-.btn.cancel:hover {
-    background: #5c636a;
-    transform: translateY(-2px);
-}
-
 .btn.download {
     background: #198754;
     color: #fff;
@@ -170,46 +129,9 @@ tbody tr:hover {
     transform: translateY(-2px);
 }
 
-/* Модальные окна */
-.modal-backdrop {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    background: rgba(0,0,0,0.4) !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    z-index: 10000 !important;
-}
-
 .modal {
-    background: white !important;
-    border-radius: 16px !important;
-    padding: 30px !important;
     width: 600px !important;
     max-width: 90vw !important;
-    max-height: 90vh !important;
-    overflow-y: auto !important;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.2) !important;
-    animation: fadeIn 0.25s ease !important;
-    display: block !important;
-    position: relative !important;
-}
-
-.modal h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #0b8a47;
-    margin-bottom: 20px;
-}
-
-.modal-body {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-bottom: 20px;
 }
 
 .modal-body p {
@@ -224,7 +146,7 @@ tbody tr:hover {
 .items-table h4 {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #333;
+    color: var(--text-primary);
     margin-bottom: 10px;
 }
 
@@ -234,18 +156,24 @@ tbody tr:hover {
 }
 
 .items-table th {
-    background: #f8f9fa;
+    background: var(--table-header-bg);
     padding: 10px;
     text-align: left;
     font-weight: 600;
     font-size: 0.9rem;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .items-table td {
     padding: 10px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--border-color);
     font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--card-bg);
+}
+
+.items-table tbody tr:nth-child(even) td {
+    background: var(--hover-bg);
 }
 
 .btn-group {
@@ -254,7 +182,7 @@ tbody tr:hover {
     gap: 10px;
     margin-top: 20px;
     padding-top: 20px;
-    border-top: 2px solid #f0f0f0;
+    border-top: 2px solid var(--border-color);
 }
 
 @keyframes fadeIn {

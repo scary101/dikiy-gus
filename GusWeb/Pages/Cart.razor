@@ -137,6 +137,7 @@
         await LoadCart();
     }
 
+    /// <summary>Загружает товары корзины</summary>
     private async Task LoadCart()
     {
         isLoading = true;
@@ -155,6 +156,7 @@
         }
     }
 
+    /// <summary>Увеличивает количество товара в корзине</summary>
     private async Task IncreaseQuantity(int productId)
     {
         var success = await CartViewModel.AddToCartAsync(productId);
@@ -164,6 +166,7 @@
         }
     }
 
+    /// <summary>Уменьшает количество товара в корзине</summary>
     private async Task DecreaseQuantity(int productId)
     {
         var success = await CartViewModel.MinusCartAsync(productId);
@@ -173,6 +176,7 @@
         }
     }
 
+    /// <summary>Удаляет товар из корзины</summary>
     private async Task RemoveItem(int productId)
     {
         var success = await CartViewModel.RemoveCartItemAsync(productId);
@@ -182,6 +186,7 @@
         }
     }
 
+    /// <summary>Очищает всю корзину после подтверждения</summary>
     private async Task ClearCart()
     {
         var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", "Вы действительно хотите очистить корзину?");
@@ -195,16 +200,19 @@
         }
     }
 
+    /// <summary>Переходит на страницу каталога</summary>
     private void ContinueShopping()
     {
         NavManager.NavigateTo("/catalog");
     }
 
+    /// <summary>Переходит на страницу оформления заказа</summary>
     private void Checkout()
     {
         NavManager.NavigateTo("/checkout");
     }
 
+    /// <summary>Формирует URL изображения товара</summary>
     private string GetImageUrl(string? photoPath)
     {
         if (string.IsNullOrEmpty(photoPath))

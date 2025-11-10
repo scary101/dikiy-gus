@@ -9,6 +9,7 @@
 @inject ReviewViewModel ReviewViewModel
 @inject NavigationManager NavManager
 @inject IJSRuntime JSRuntime
+@inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
 
 <PageTitle>@(product?.Name ?? "Товар") - GusWeb</PageTitle>
 
@@ -254,7 +255,7 @@
                                             int starValue = i;
                                             <span class="star @(reviewForm.Rating >= starValue ? "active" : "")" 
                                                   @onclick="() => SetRating(starValue)" 
-                                                  style="cursor: pointer; font-size: 2rem; color: #ddd;">
+                                                  style="cursor: pointer; font-size: 2rem;">
                                                 ★
                                             </span>
                                         }
@@ -372,6 +373,13 @@
     {
         if (product == null) return;
         
+        var user = await ProfileVM.GetProfileAsync();
+        if (user == null)
+        {
+            NavManager.NavigateTo("/auth");
+            return;
+        }
+        
         var success = await CartViewModel.AddToCartAsync(product.Id);
         if (success)
         {
@@ -415,6 +423,13 @@
     private async Task ToggleFavorite()
     {
         if (product == null) return;
+        
+        var user = await ProfileVM.GetProfileAsync();
+        if (user == null)
+        {
+            NavManager.NavigateTo("/auth");
+            return;
+        }
         
         var success = await FavoritesViewModel.ToggleFavoriteAsync(product.Id);
         if (success)

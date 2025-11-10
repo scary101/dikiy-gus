@@ -173,7 +173,6 @@
     protected override async Task OnInitializedAsync()
     {
         await LoadData();
-        await RegisterHotkeys();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -183,16 +182,7 @@
         }
     }
 
-    private async Task RegisterHotkeys()
-    {
-        var dotNetRef = DotNetObjectReference.Create(this);
-        await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Alt+N", dotNetRef, "HandleAltN");
-        await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Ctrl+S", dotNetRef, "HandleCtrlS");
-        await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Escape", dotNetRef, "HandleEscape");
-    }
-
-    [JSInvokable]
-    public void HandleAltN()
+    private void HandleAltN()
     {
         if (!showCreateModal && !showViewModal)
         {
@@ -201,7 +191,7 @@
     }
 
     [JSInvokable]
-    public void HandleCtrlS()
+    public void HandleAltS()
     {
         if (showCreateModal && supplyItems.Any())
         {

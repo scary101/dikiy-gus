@@ -16,6 +16,7 @@ namespace GusWeb.Client.ViewModels
             _authService = authService;
         }
 
+        /// <summary>Добавляет токен авторизации в заголовки HTTP-запроса</summary>
         private async Task AddAuthHeaderAsync()
         {
             var token = await _authService.GetTokenAsync();
@@ -26,6 +27,7 @@ namespace GusWeb.Client.ViewModels
             }
         }
 
+        /// <summary>Добавляет новый товар</summary>
         public async Task<int?> AddProductAsync(ProductCreateDto model)
         {
             await AddAuthHeaderAsync();
@@ -59,6 +61,7 @@ namespace GusWeb.Client.ViewModels
             return null;
         }
 
+        /// <summary>Обновляет существующий товар</summary>
         public async Task<bool> UpdateProductAsync(int id, ProductCreateDto model)
         {
             await AddAuthHeaderAsync();
@@ -87,6 +90,7 @@ namespace GusWeb.Client.ViewModels
             return response.IsSuccessStatusCode;
         }
 
+        /// <summary>Получает список всех товаров</summary>
         public async Task<List<ProductListDto>> GetAllProductsAsync()
         {
             await AddAuthHeaderAsync();
@@ -95,6 +99,7 @@ namespace GusWeb.Client.ViewModels
             return await response.Content.ReadFromJsonAsync<List<ProductListDto>>() ?? new List<ProductListDto>();
         }
 
+        /// <summary>Получает товар по идентификатору</summary>
         public async Task<ProductListDto?> GetProductByIdAsync(int id)
         {
             await AddAuthHeaderAsync();
@@ -105,6 +110,7 @@ namespace GusWeb.Client.ViewModels
             return await response.Content.ReadFromJsonAsync<ProductListDto>();
         }
 
+        /// <summary>Получает список товаров текущего предпринимателя</summary>
         public async Task<List<ProductListDto>> GetProductsByEntrepreneurAsync()
         {
             await AddAuthHeaderAsync();

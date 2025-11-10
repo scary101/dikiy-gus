@@ -1,0 +1,607 @@
+@page "/accounts"
+@using GusWeb.Client.ViewModels
+@using GusWeb.Models.DTOs.AccountDTOs
+@using GusWeb.Models.DTOs.AdminDTOs
+@using GusWeb.Models.Enums
+@inject AccountViewModel AccountVM
+@inject ProfileViewModel ProfileVM
+@inject SellerViewModel SellerVM
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Аккаунты</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-12 col-md-3 col-lg-2 bg-light p-0 border-end">
+            <Sidebar />
+        </div>
+
+        <!-- Main content -->
+        <div class="col-12 col-md-9 col-lg-10 py-4">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0">Управление аккаунтами</h4>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" @onclick="OpenCreateUserModal">
+                            <i class="bi bi-plus-circle"></i> Создать пользователя
+                        </button>
+                        <button class="btn btn-outline-secondary" @onclick="RefreshAll">
+                            <i class="bi bi-arrow-clockwise"></i> Обновить
+                        </button>
+                    </div>
+                </div>
+
+                <!-- График регистраций -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">График регистраций аккаунтов</h5>
+                            <button class="btn btn-sm btn-outline-primary" @onclick="ExportRegistrationsChartPdf">
+                                <i class="bi bi-download"></i> Скачать PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @if (isLoadingStats)
+                        {
+                            <div class="text-muted text-center py-4">Загрузка данных графика...</div>
+                        }
+                        else if (accountStats == null || accountStats.Count == 0)
+                        {
+                            <div class="text-muted text-center py-4">Нет данных для отображения</div>
+                        }
+                        else
+                        {
+                            <!-- Фильтры дат -->
+                            <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                                <div>
+                                    <label class="form-label mb-1">С даты</label>
+                                    <input class="form-control" type="date" @bind-value="chartDateFrom" @bind-value:event="oninput" />
+                                </div>
+                                <div>
+                                    <label class="form-label mb-1">По дату</label>
+                                    <input class="form-control" type="date" @bind-value="chartDateTo" @bind-value:event="oninput" />
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <button class="btn btn-sm btn-outline-secondary" @onclick="SetChartLast7Days">За 7 дней</button>
+                                    <button class="btn btn-sm btn-outline-secondary" @onclick="SetChartLast30Days">За 30 дней</button>
+                                    <button class="btn btn-sm btn-outline-secondary" @onclick="SetChartLast90Days">За 90 дней</button>
+                                    <button class="btn btn-sm btn-outline-secondary" @onclick="SetChartLastYear">За год</button>
+                                    <button class="btn btn-sm btn-outline-secondary" @onclick="SetChartAllTime">Все время</button>
+                                    <button class="btn btn-sm btn-primary" @onclick="ApplyChartFilter">Применить</button>
+                                </div>
+                            </div>
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="registrationsChart"></canvas>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Таблица всех пользователей -->
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="mb-0">Все пользователи</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (isLoading)
+                        {
+                            <div class="text-muted text-center py-4">Загрузка...</div>
+                        }
+                        else if (accounts == null || accounts.Count == 0)
+                        {
+                            <div class="text-muted text-center py-4">Пользователей не найдено</div>
+                        }
+                        else
+                        {
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Email</th>
+                                            <th>Роль</th>
+                                            <th>Статус пользователя</th>
+                                            <th>Статус продавца</th>
+                                            <th>Создан</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var a in accounts)
+                                        {
+                                            var sellerInfo = GetSellerInfo(a.Id);
+                                            <tr>
+                                                <td>@a.Id</td>
+                                                <td>@a.Email</td>
+                                                <td>@GetUserRoleDisplay(a)</td>
+                                                <td>
+                                                    <span class="badge @(a.IsActive == true ? "bg-success" : "bg-danger")">
+                                                        @(a.IsActive == true ? "Активен" : "Забанен")
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    @if (a.Isep && sellerInfo != null)
+                                                    {
+                                                        <span class="badge @(sellerInfo.IsActive ? "bg-success" : "bg-danger")">
+                                                            @(sellerInfo.IsActive ? "Активен" : "Забанен")
+                                                        </span>
+                                                    }
+                                                    else if (a.Isep)
+                                                    {
+                                                        <span class="badge bg-secondary">Неизвестно</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="text-muted">—</span>
+                                                    }
+                                                </td>
+                                                <td>@(a.CreatedAt?.ToString("yyyy-MM-dd") ?? "—")</td>
+                                                <td>
+                                                    <div class="d-flex gap-1 flex-wrap">
+                                                        <button class="btn btn-sm @(a.IsActive == false ? "btn-outline-success" : "btn-outline-danger")"
+                                                                @onclick="() => ToggleUserBanAsync(a.Id)"
+                                                                title="@(a.IsActive == false ? "Разбанить пользователя" : "Забанить пользователя")">
+                                                            @(a.IsActive == false ? "Разбанить пользователя" : "Забанить пользователя")
+                                                        </button>
+                                                        @if (a.Isep && sellerInfo != null)
+                                                        {
+                                                            var isSellerBanned = !sellerInfo.IsActive;
+                                                            var isUserBanned = a.IsActive == false;
+                                                            var isUnbanButtonDisabled = isSellerBanned && isUserBanned;
+                                                            <button class="btn btn-sm @(isSellerBanned ? "btn-outline-success" : "btn-outline-danger")"
+                                                                    @onclick="() => ToggleSellerBanAsync(sellerInfo.Id)"
+                                                                    disabled="@isUnbanButtonDisabled"
+                                                                    title="@(isSellerBanned ? (isUserBanned ? "Разбанить продавца (недоступно: пользователь забанен)" : "Разбанить продавца") : "Забанить продавца")">
+                                                                @(isSellerBanned ? "Разбанить продавца" : "Забанить продавца")
+                                                            </button>
+                                                        }
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для создания пользователя -->
+@if (showCreateUserModal)
+{
+    <div class="modal-backdrop" @onclick="CloseCreateUserModal">
+        <div class="modal" @onclick:stopPropagation>
+            <h3>Создать пользователя</h3>
+            <EditForm Model="@newUser" OnValidSubmit="CreateUserAsync">
+                <DataAnnotationsValidator />
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Email *</label>
+                        <InputText class="form-control" @bind-Value="newUser.Email" />
+                        <ValidationMessage For="@(() => newUser.Email)" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль *</label>
+                        <InputText class="form-control" @bind-Value="newUser.Password" type="password" />
+                        <ValidationMessage For="@(() => newUser.Password)" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Роль *</label>
+                        <InputSelect class="form-select" @bind-Value="newUser.RoleId">
+                            @foreach (var r in roles)
+                            {
+                                <option value="@((int)r.Value)">@r.Key</option>
+                            }
+                        </InputSelect>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-4 mb-3">
+                            <label class="form-label">Фамилия</label>
+                            <InputText class="form-control" @bind-Value="newUser.LastName" />
+                        </div>
+                        <div class="col-12 col-md-4 mb-3">
+                            <label class="form-label">Имя</label>
+                            <InputText class="form-control" @bind-Value="newUser.FirstName" />
+                        </div>
+                        <div class="col-12 col-md-4 mb-3">
+                            <label class="form-label">Отчество</label>
+                            <InputText class="form-control" @bind-Value="newUser.MiddleName" />
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(createMessage))
+                    {
+                        <div class="alert alert-@((createSuccess ? "success" : "danger"))" role="alert">
+                            @createMessage
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" @onclick="CloseCreateUserModal" disabled="@isCreating">Отмена</button>
+                    <button class="btn btn-primary" type="submit" disabled="@isCreating">
+                        @(isCreating ? "Создание..." : "Создать")
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<style>
+    .modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1050;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal {
+        background: var(--modal-bg);
+        color: var(--text-color);
+        border-radius: 8px;
+        padding: 24px;
+        max-width: 600px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+        .modal h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+    .modal-body {
+        margin-bottom: 20px;
+    }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .card-header {
+        background-color: var(--table-header-bg);
+        border-bottom: 1px solid var(--border-color);
+        padding: 15px 20px;
+        color: var(--text-color);
+    }
+
+        .card-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+</style>
+
+@code {
+    private List<AccountInfoDto>? accounts;
+    private List<AdminEpDto>? sellers;
+    private List<AccountStatDto>? accountStats;
+    private bool isLoading = true;
+    private bool isLoadingStats = true;
+    private bool isCreating = false;
+    private bool createSuccess = false;
+    private string? createMessage;
+    private bool showCreateUserModal = false;
+    private bool chartNeedsRender = false;
+    private AdminRegisterDto newUser = new AdminRegisterDto { RoleId = (int)RoleEnum.Клиент };
+    private DateTime? chartDateFrom;
+    private DateTime? chartDateTo;
+    private Dictionary<string, RoleEnum> roles = new()
+    {
+        { nameof(RoleEnum.Клиент), RoleEnum.Клиент },
+        { nameof(RoleEnum.Админ), RoleEnum.Админ },
+        { nameof(RoleEnum.Склад), RoleEnum.Склад },
+        { nameof(RoleEnum.Доставка), RoleEnum.Доставка },
+    };
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (chartNeedsRender)
+        {
+            chartNeedsRender = false; 
+
+            await Task.Yield();
+
+            if (accountStats != null && accountStats.Any())
+            {
+                // Фильтрация данных по выбранному периоду
+                var filteredStats = accountStats
+                    .Where(s => s.RegisterDate.HasValue);
+
+                if (chartDateFrom.HasValue)
+                {
+                    filteredStats = filteredStats.Where(s => s.RegisterDate!.Value.Date >= chartDateFrom.Value.Date);
+                }
+
+                if (chartDateTo.HasValue)
+                {
+                    filteredStats = filteredStats.Where(s => s.RegisterDate!.Value.Date <= chartDateTo.Value.Date);
+                }
+
+                var groupedByDate = filteredStats
+                    .GroupBy(s => s.RegisterDate!.Value.Date)
+                    .Select(g => new { Date = g.Key, Count = g.Count() })
+                    .OrderBy(x => x.Date)
+                    .ToList();
+
+                if (groupedByDate.Count > 0)
+                {
+                    var minDate = chartDateFrom ?? groupedByDate.Min(x => x.Date);
+                    var maxDate = chartDateTo ?? groupedByDate.Max(x => x.Date);
+                    var allDates = new List<DateTime>();
+                    for (var date = minDate.Date; date <= maxDate.Date; date = date.AddDays(1))
+                        allDates.Add(date);
+
+                    var labels = allDates.Select(d => d.ToString("dd.MM")).ToArray();
+                    var data = allDates.Select(date => 
+                        groupedByDate.FirstOrDefault(g => g.Date == date.Date)?.Count ?? 0
+                    ).ToArray();
+
+                    try
+                    {
+                        await JSRuntime.InvokeVoidAsync("walletChart.renderRegistrationsChart", "registrationsChart", labels, data);
+                    }
+                    catch (JSException jsEx)
+                    {
+                        Console.WriteLine("JSException during chart render: " + jsEx.Message);
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Error during chart render: " + ex.Message);
+                    }
+                }
+                else
+                {
+                    // Если нет данных в выбранном периоде, показываем пустой график
+                    try
+                    {
+                        await JSRuntime.InvokeVoidAsync("walletChart.renderRegistrationsChart", "registrationsChart", new string[] { }, new int[] { });
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Error during chart render: " + ex.Message);
+                    }
+                }
+            }
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RefreshAll();
+        SetChartLast30Days();
+    }
+
+    private async Task RefreshAll()
+    {
+        await LoadAccounts();
+        await LoadChartData();
+    }
+
+    private async Task LoadAccounts()
+    {
+        isLoading = true;
+        try
+        {
+            accounts = await AccountVM.GetAllAccountsAsync();
+            sellers = await SellerVM.GetAllEntrepreneursAsync();
+        }
+        catch
+        {
+            accounts = new();
+            sellers = new();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+
+    private async Task LoadChartData()
+    {
+        isLoadingStats = true;
+        try
+        {
+            accountStats = await AccountVM.GetAccountStatsAsync();
+            chartNeedsRender = true;
+            StateHasChanged();
+        }
+        catch
+        {
+            accountStats = new();
+        }
+        finally
+        {
+            isLoadingStats = false;
+        }
+    }
+
+    private void SetChartLast7Days()
+    {
+        chartDateTo = DateTime.UtcNow.Date;
+        chartDateFrom = chartDateTo.Value.AddDays(-7);
+        ApplyChartFilter();
+    }
+
+    private void SetChartLast30Days()
+    {
+        chartDateTo = DateTime.UtcNow.Date;
+        chartDateFrom = chartDateTo.Value.AddDays(-30);
+        ApplyChartFilter();
+    }
+
+    private void SetChartLast90Days()
+    {
+        chartDateTo = DateTime.UtcNow.Date;
+        chartDateFrom = chartDateTo.Value.AddDays(-90);
+        ApplyChartFilter();
+    }
+
+    private void SetChartLastYear()
+    {
+        chartDateTo = DateTime.UtcNow.Date;
+        chartDateFrom = chartDateTo.Value.AddYears(-1);
+        ApplyChartFilter();
+    }
+
+    private void SetChartAllTime()
+    {
+        chartDateFrom = null;
+        chartDateTo = null;
+        ApplyChartFilter();
+    }
+
+    private async Task ApplyChartFilter()
+    {
+        chartNeedsRender = true;
+        await Task.Delay(50);
+        StateHasChanged();
+    }
+
+    private async Task RenderChart()
+    {
+        if (accountStats == null || accountStats.Count == 0)
+        {
+            return;
+        }
+
+        // Фильтрация данных по выбранному периоду
+        var filteredStats = accountStats
+            .Where(s => s.RegisterDate.HasValue);
+
+        if (chartDateFrom.HasValue)
+        {
+            filteredStats = filteredStats.Where(s => s.RegisterDate!.Value.Date >= chartDateFrom.Value.Date);
+        }
+
+        if (chartDateTo.HasValue)
+        {
+            filteredStats = filteredStats.Where(s => s.RegisterDate!.Value.Date <= chartDateTo.Value.Date);
+        }
+
+        var groupedByDate = filteredStats
+            .GroupBy(s => s.RegisterDate!.Value.Date)
+            .Select(g => new { Date = g.Key, Count = g.Count() })
+            .OrderBy(x => x.Date)
+            .ToList();
+
+        if (groupedByDate.Count == 0)
+        {
+            // Если нет данных в выбранном периоде, показываем пустой график
+            await JSRuntime.InvokeVoidAsync("walletChart.renderRegistrationsChart", "registrationsChart", new string[] { }, new int[] { });
+            return;
+        }
+       
+        var minDate = chartDateFrom ?? groupedByDate.Min(x => x.Date);
+        var maxDate = chartDateTo ?? groupedByDate.Max(x => x.Date);
+        var allDates = new List<DateTime>();
+
+        for (var date = minDate.Date; date <= maxDate.Date; date = date.AddDays(1))
+        {
+            allDates.Add(date);
+        }
+        
+        var labels = allDates.Select(d => d.ToString("dd.MM")).ToList();
+        var data = allDates.Select(date =>
+            groupedByDate.FirstOrDefault(g => g.Date == date.Date)?.Count ?? 0
+        ).ToList();
+        await Task.Delay(300);
+        await JSRuntime.InvokeVoidAsync("walletChart.renderRegistrationsChart", "registrationsChart", labels, data);
+    }
+
+    private async Task ExportRegistrationsChartPdf()
+    {
+        await JSRuntime.InvokeVoidAsync("walletChart.exportChartPdf", "registrationsChart", $"registrations_{DateTime.UtcNow:yyyyMMdd}.pdf", "График регистраций аккаунтов");
+    }
+
+    private AdminEpDto? GetSellerInfo(int userId)
+    {
+        return sellers?.FirstOrDefault(s => s.UserId == userId);
+    }
+
+    private string GetUserRoleDisplay(AccountInfoDto a)
+    {
+        var role = a.Role?.Trim() ?? string.Empty;
+        return role switch
+        {
+            "User" or "Client" or "Клиент" => "Клиент",
+            "Admin" or "Админ" => "Админ",
+            "Storage" or "Склад" => "Склад",
+            "Delivery" or "Доставка" => "Доставка",
+            _ => string.IsNullOrEmpty(role) ? "—" : role
+        };
+    }
+
+    private void OpenCreateUserModal()
+    {
+        showCreateUserModal = true;
+        createMessage = null;
+        ResetForm();
+    }
+
+    private void CloseCreateUserModal()
+    {
+        showCreateUserModal = false;
+        createMessage = null;
+        ResetForm();
+    }
+
+    private async Task CreateUserAsync()
+    {
+        isCreating = true;
+        createMessage = null;
+        createSuccess = false;
+        var ok = await AccountVM.CreateNewUserAsync(newUser);
+        createSuccess = ok;
+        createMessage = ok ? "Пользователь создан" : "Не удалось создать пользователя";
+        isCreating = false;
+        if (ok)
+        {
+            ResetForm();
+            await RefreshAll();
+            await Task.Delay(500);
+            CloseCreateUserModal();
+        }
+    }
+
+    private void ResetForm()
+    {
+        newUser = new AdminRegisterDto { RoleId = (int)RoleEnum.Клиент };
+    }
+
+    private async Task ToggleUserBanAsync(int id)
+    {
+        var ok = await AccountVM.BanUserAsync(id);
+        if (ok)
+        {
+            await LoadAccounts();
+        }
+    }
+
+    private async Task ToggleSellerBanAsync(int sellerId)
+    {
+        var ok = await SellerVM.ToggleEntrepreneurAsync(sellerId);
+        if (ok)
+        {
+            await LoadAccounts();
+        }
+    }
+}

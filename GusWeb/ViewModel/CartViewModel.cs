@@ -16,6 +16,7 @@ namespace GusWeb.Client.ViewModel
             _authService = authService;
         }
 
+        /// <summary>Добавляет токен авторизации в заголовки HTTP-запроса</summary>
         private async Task AddAuthHeaderAsync()
         {
             var token = await _authService.GetTokenAsync();
@@ -26,6 +27,7 @@ namespace GusWeb.Client.ViewModel
             }
         }
 
+        /// <summary>Добавляет товар в корзину</summary>
         public async Task<bool> AddToCartAsync(int productId)
         {
             await AddAuthHeaderAsync();
@@ -33,6 +35,7 @@ namespace GusWeb.Client.ViewModel
             return response.IsSuccessStatusCode;
         }
 
+        /// <summary>Уменьшает количество товара в корзине на 1</summary>
         public async Task<bool> MinusCartAsync(int productId)
         {
             await AddAuthHeaderAsync();
@@ -40,6 +43,7 @@ namespace GusWeb.Client.ViewModel
             return response.IsSuccessStatusCode;
         }
 
+        /// <summary>Получает список товаров в корзине</summary>
         public async Task<List<CartCardDto>> GetCartAsync()
         {
             await AddAuthHeaderAsync();
@@ -48,6 +52,7 @@ namespace GusWeb.Client.ViewModel
             return await response.Content.ReadFromJsonAsync<List<CartCardDto>>() ?? new List<CartCardDto>();
         }
 
+        /// <summary>Получает итоговую сумму корзины</summary>
         public async Task<decimal> GetCartTotalAsync()
         {
             await AddAuthHeaderAsync();
@@ -56,6 +61,7 @@ namespace GusWeb.Client.ViewModel
             return await response.Content.ReadFromJsonAsync<decimal>();
         }
 
+        /// <summary>Удаляет товар из корзины</summary>
         public async Task<bool> RemoveCartItemAsync(int productId)
         {
             await AddAuthHeaderAsync();
@@ -63,6 +69,7 @@ namespace GusWeb.Client.ViewModel
             return response.IsSuccessStatusCode;
         }
 
+        /// <summary>Очищает всю корзину</summary>
         public async Task<bool> ClearCartAsync()
         {
             await AddAuthHeaderAsync();

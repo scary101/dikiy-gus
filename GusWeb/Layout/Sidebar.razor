@@ -6,6 +6,9 @@
         <li @onclick="GoToActiveOrders">Активные заказы</li>
         <li @onclick="GoToOrderHistory">История заказов</li>
         <li @onclick="GoToMyReviews">Мои отзывы</li>
+        <li @onclick="GoToAccountList">Аккаунты пользователей</li>
+        <li @onclick="GoToAudit">Аудит</li>
+        <li @onclick="GoToDataTools">Работа с данными</li>
         @if (userRole == "User")
         {
             <li @onclick="GoToBecomeSeller">Стать продавцом</li>
@@ -16,6 +19,7 @@
             <li @onclick="GoToSellerProfile">Профиль продавца</li>
             <li @onclick="GoToMyProducts">Мои товары</li>
             <li @onclick="GoToMyShipments">Мои поставки</li>
+            <li @onclick="GoToWallet">Кошелек</li>
         }
 
         @if (userRole == "Storage")
@@ -27,6 +31,12 @@
         @if (userRole == "Delivery")
         {
             <li @onclick="GoToDeliveryOrders">Управление заказами</li>
+        }
+        @if (userRole == "Admin")
+        {
+            <li @onclick="GoToAccountList">Аккаунты пользователей</li>
+            <li @onclick="GoToAudit">Аудит</li>
+            <li @onclick="GoToDataTools">Работа с данными</li>
         }
     </ul>
 
@@ -66,4 +76,8 @@
     private void GoToWarehouseOrders() => NavManager.NavigateTo("/warehouse-orders");
     private void GoToWarehouseSupplies() => NavManager.NavigateTo("/warehouse-supplies");
     private void GoToDeliveryOrders() => NavManager.NavigateTo("/delivery-orders");
+    private void GoToWallet() => NavManager.NavigateTo("/wallet");
+    private void GoToAccountList() => NavManager.NavigateTo("/accounts");
+    private void GoToAudit() => NavManager.NavigateTo("/audit");
+    private void GoToDataTools() => NavManager.NavigateTo("/data-tools");
 }

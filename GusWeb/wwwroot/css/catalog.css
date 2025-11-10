@@ -11,11 +11,11 @@
 }
 
 .category-card {
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--card-border);
     border-radius: 12px;
     overflow: hidden;
-    background: white;
-    box-shadow: 0 2px 8px rgba(0, 0, 0,无声.1);
+    background: var(--card-bg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
 }
 
@@ -50,7 +50,7 @@
 .category-name {
     font-size: 1.25rem;
     font-weight: 600;
-    color: #212529;
+    color: var(--text-primary);
     margin: 0;
 }
 
@@ -67,9 +67,9 @@
 }
 
 .subcategories {
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--border-color);
     padding: 12px 0;
-    background: #f8f9fa;
+    background: var(--hover-bg);
 }
 
 .subcategory-item {
@@ -79,12 +79,12 @@
     justify-content: space-between;
     align-items: center;
     transition: background 0.2s ease;
-    color: #495057;
+    color: var(--text-secondary);
     font-size: 0.95rem;
 }
 
 .subcategory-item:hover {
-    background: #e9ecef;
+    background: var(--border-color);
     color: #0b8a47;
 }
 

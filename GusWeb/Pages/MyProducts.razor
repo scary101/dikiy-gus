@@ -226,18 +226,6 @@
         await LoadData();
     }
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            var dotNetRef = DotNetObjectReference.Create(this);
-            await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Ctrl+Q", dotNetRef, "HandleCtrlQ");
-            await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Alt+N", dotNetRef, "HandleAltN");
-            await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Ctrl+S", dotNetRef, "HandleCtrlS");
-            await JSRuntime.InvokeVoidAsync("hotkeys.registerCallback", "Escape", dotNetRef, "HandleEscape");
-        }
-    }
-
     [JSInvokable]
     public void HandleAltN()
     {

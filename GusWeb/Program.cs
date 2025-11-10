@@ -28,9 +28,11 @@ builder.Services.AddScoped<SellerViewModel>();
 builder.Services.AddScoped<SupplyViewModel>();
 builder.Services.AddScoped<WalletViewModel>();
 builder.Services.AddScoped<CatalogViewModel>();
+builder.Services.AddScoped<DataViewModel>();
 
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<GusWeb.Service.ThemeService>();
 
 builder.Services.AddScoped<AuthorizationMessageHandler>();
 

@@ -5,6 +5,7 @@
 @inject CatalogViewModel CatalogViewModel
 @inject IJSRuntime JSRuntime
 @inject NavigationManager NavManager
+@inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
 @implements IDisposable
 @using Microsoft.AspNetCore.WebUtilities;
 
@@ -226,6 +227,13 @@
 
     private async Task ToggleFavorite(ProductCardDto product)
     {
+        var user = await ProfileVM.GetProfileAsync();
+        if (user == null)
+        {
+            NavManager.NavigateTo("/auth");
+            return;
+        }
+        
         product.IsFavorite = !product.IsFavorite;
         StateHasChanged();
     }

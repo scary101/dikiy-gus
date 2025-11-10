@@ -1,14 +1,7 @@
-.page-container {
-    display: flex;
-    min-height: 100vh;
-    background: #f5f5f5;
-    position: relative;
-}
+/* Общие стили вынесены в common.css */
 
-.products-page {
-    flex: 1;
-    padding: 40px 60px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.page-container {
+    position: relative;
 }
 
 .page-header {
@@ -18,11 +11,7 @@
     margin-bottom: 30px;
 }
 
-.page-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #0b8a47;
-}
+/* .page-title вынесен в common.css */
 
 .add-product {
     background: #0b8a47;
@@ -41,32 +30,13 @@
     transform: translateY(-2px);
 }
 
-.loading {
-    text-align: center;
-    font-size: 1.2rem;
-    color: #555;
-    padding: 40px;
-}
-
-.empty-state {
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.empty-state p {
-    font-size: 1.3rem;
-    color: #777;
-    margin-bottom: 30px;
-}
-
 .products-grid {
-    display: grid;
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
     gap: 30px;
 }
 
 .product-card {
-    background: #fff;
+    background: var(--card-bg);
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
@@ -81,7 +51,7 @@
 .product-image {
     width: 100%;
     height: 200px;
-    background: #f8f9fa;
+    background: var(--hover-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -106,12 +76,12 @@
 .product-info h3 {
     font-size: 1.3rem;
     font-weight: 700;
-    color: #333;
+    color: var(--text-primary);
     margin-bottom: 10px;
 }
 
 .product-description {
-    color: #666;
+    color: var(--text-secondary);
     font-size: 0.95rem;
     margin-bottom: 15px;
     line-height: 1.4;
@@ -136,12 +106,12 @@
 }
 
 .category {
-    color: #666;
+    color: var(--text-secondary);
     font-size: 0.9rem;
 }
 
 .stock {
-    color: #888;
+    color: var(--text-secondary);
     font-size: 0.85rem;
 }
 
@@ -209,79 +179,10 @@
     background: #c0392b;
 }
 
-/* Modal */
-.modal-backdrop {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    background: rgba(0,0,0,0.4) !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    z-index: 10000 !important;
-}
-
 .modal {
-    background: white !important;
-    border-radius: 16px !important;
-    padding: 30px !important;
     width: 500px !important;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.2) !important;
-    animation: fadeIn 0.25s ease !important;
-    max-height: 90vh !important;
-    overflow-y: auto !important;
-    display: block !important;
-    position: relative !important;
 }
 
-.modal.large {
-    width: 600px !important;
-}
-
-.modal.small {
-    width: 400px !important;
-    text-align: center !important;
-}
-
-.modal h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #0b8a47;
-    margin-bottom: 20px;
-}
-
-.modal-body {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-group label {
-    font-weight: 600;
-    color: #333;
-}
-
-.input {
-    padding: 10px 14px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.input:focus {
-    outline: none;
-    border-color: #0b8a47;
-    box-shadow: 0 0 0 3px rgba(11,138,71,0.1);
-}
 
 .input-file {
     padding: 10px;
@@ -294,7 +195,7 @@
 .file-info {
     margin-top: 8px;
     font-size: 0.9rem;
-    color: #666;
+    color: var(--text-secondary);
 }
 
 .checkbox-group {
@@ -314,41 +215,6 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.btn-group {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.btn.save {
-    background: #0b8a47;
-    color: #fff;
-    padding: 12px 24px;
-    border-radius: 8px;
-    border: none;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.btn.save:hover {
-    background: #0f7039;
-}
-
-.btn.cancel {
-    background: #ccc;
-    color: #333;
-    padding: 12px 24px;
-    border-radius: 8px;
-    border: none;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.btn.cancel:hover {
-    background: #bbb;
-}
 
 .validation-message {
     color: #e74c3c;
@@ -363,19 +229,9 @@
     display: block;
     font-weight: 600;
     margin-bottom: 5px;
-    color: #333;
+    color: var(--text-primary);
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
 /* Responsive */
 @media (max-width: 1200px) {

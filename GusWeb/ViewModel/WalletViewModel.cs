@@ -34,12 +34,23 @@ namespace GusWeb.Client.ViewModels
             return await response.Content.ReadFromJsonAsync<WalletDto>();
         }
 
-        public async Task<List<AccrualDto>> GetTransactionsAsync()
+        public async Task<List<AccrualDto>> GetTransactionsAsync(DateTime? dateFrom = null, DateTime? dateTo = null)
         {
             await AddAuthHeaderAsync();
-            var response = await _httpClient.GetAsync("api/wallet/transactions");
+
+            var query = new List<string>();
+            if (dateFrom.HasValue)
+                query.Add($"dateFrom={dateFrom.Value:yyyy-MM-dd}");
+            if (dateTo.HasValue)
+                query.Add($"dateTo={dateTo.Value:yyyy-MM-dd}");
+
+            var queryString = query.Count > 0 ? "?" + string.Join("&", query) : string.Empty;
+
+            var response = await _httpClient.GetAsync($"api/wallet/transactions{queryString}");
             response.EnsureSuccessStatusCode();
+
             return await response.Content.ReadFromJsonAsync<List<AccrualDto>>() ?? new List<AccrualDto>();
         }
+
     }
 }

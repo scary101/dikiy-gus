@@ -1,5 +1,6 @@
 ﻿@inject NavigationManager NavManager
 @inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
+@inject GusWeb.Service.ThemeService ThemeService
 
 <header class="main-header">
     <div class="left-section">
@@ -26,6 +27,16 @@
     </div>
 
     <div class="right-section">
+        <button class="theme-toggle" @onclick="ToggleTheme" title="@(ThemeService.IsDarkMode ? "Светлая тема" : "Темная тема")">
+            @if (ThemeService.IsDarkMode)
+            {
+                <Blazicon Svg="Lucide.Sun" class="icon" />
+            }
+            else
+            {
+                <Blazicon Svg="Lucide.Moon" class="icon" />
+            }
+        </button>
         <div class="icon-button" @onclick="NavigateToFavorites">
             <Blazicon Svg="Lucide.Heart" class="icon" />
             <span>Избранное</span>
@@ -60,9 +71,21 @@
 
     protected override async Task OnInitializedAsync()
     {
+        ThemeService.ThemeChanged += OnThemeChanged;
+        
         var user = await ProfileVM.GetProfileAsync();
         isUserLoggedIn = user != null;
         displayName = isUserLoggedIn ? user.FirstName.Split(' ').First() : "user";
+    }
+
+    private async Task ToggleTheme()
+    {
+        await ThemeService.ToggleThemeAsync();
+    }
+
+    private void OnThemeChanged(bool isDark)
+    {
+        StateHasChanged();
     }
 
     private void NavigateToCatalog()

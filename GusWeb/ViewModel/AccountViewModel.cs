@@ -47,5 +47,11 @@ namespace GusWeb.Client.ViewModels
             var response = await _httpClient.PutAsync($"api/account/ban/{id}", null);
             return response.IsSuccessStatusCode;
         }
+        public async Task<List<AccountStatDto>> GetAccountStatsAsync()
+        {
+            await AddAuthHeaderAsync();
+            var response = await _httpClient.GetAsync($"api/account/register-stat");
+            return await response.Content.ReadFromJsonAsync<List<AccountStatDto>>() ?? new List<AccountStatDto>();
+        }
     }
 }

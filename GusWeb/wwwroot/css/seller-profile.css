@@ -11,23 +11,22 @@
     max-width: 900px;
     margin: 0 auto;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #f5f5f5;
+    background: var(--bg-color);
+    color: var(--text-color);
     display: flex;
     flex-direction: column;
     justify-content: flex-start; /* чтобы контент был сверху */
 }
 
 
+/* .page-title вынесен в common.css */
 .page-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #0b8a47;
     margin-bottom: 30px;
     text-align: center;
 }
 
 .info-card {
-    background: #fff;
+    background: var(--card-bg);
     border-radius: 16px;
     padding: 30px 40px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
@@ -40,7 +39,7 @@
     display: flex;
     justify-content: space-between;
     padding: 10px 15px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-color);
 }
 
     .info-row:last-child {
@@ -49,7 +48,7 @@
 
 .label {
     font-weight: 600;
-    color: #555;
+    color: var(--text-secondary);
 }
 
 .value {
@@ -57,21 +56,14 @@
     font-weight: 500;
 }
 
-.loading, .error {
+/* .loading вынесен в common.css */
+.error {
     text-align: center;
     font-size: 1.2rem;
     margin-top: 50px;
-    color: #555;
-}
-
-.error {
     color: #e74c3c;
 }
-.page-container {
-    display: flex; /* Sidebar слева, контент справа */
-    min-height: 100vh;
-    background: #f5f5f5;
-}
+/* Общие стили вынесены в common.css */
 
 .entrepreneur-page {
     flex: 1; /* Занимает оставшееся место справа от sidebar */
@@ -79,6 +71,7 @@
     max-width: 900px;
     margin: 0 auto;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;

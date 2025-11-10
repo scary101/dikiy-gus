@@ -16,6 +16,7 @@ namespace GusWeb.Client.ViewModel
             _authService = authService;
         }
 
+        /// <summary>Регистрирует нового пользователя</summary>
         public async Task<string> RegisterUserAsync(RegisterDto model)
         {
             var response = await _httpClient.PostAsJsonAsync("api/auth/register", model);
@@ -23,6 +24,7 @@ namespace GusWeb.Client.ViewModel
             return await response.Content.ReadAsStringAsync();
         }
 
+        /// <summary>Выполняет вход пользователя</summary>
         public async Task<string?> LoginUserAsync(LoginDto model)
         {
             var response = await _httpClient.PostAsJsonAsync("api/auth/login", model);
@@ -30,6 +32,7 @@ namespace GusWeb.Client.ViewModel
             return await response.Content.ReadAsStringAsync();
         }
 
+        /// <summary>Проверяет код верификации и сохраняет токен</summary>
         public async Task<string?> VerifyCodeAsync(VerifyCodeDto model)
         {
             var response = await _httpClient.PostAsJsonAsync("api/auth/verifycode", model);
@@ -53,6 +56,7 @@ namespace GusWeb.Client.ViewModel
             return message;
         }
 
+        /// <summary>Отправляет ссылку для сброса пароля на email</summary>
         public async Task<bool> SendResetLinkAsync(EmailDto model)
         {
             var response = await _httpClient.PostAsJsonAsync("api/auth/resetlink", model);
@@ -60,12 +64,15 @@ namespace GusWeb.Client.ViewModel
             return response.IsSuccessStatusCode;
         }
 
+        /// <summary>Сбрасывает пароль пользователя</summary>
         public async Task<bool> ResetPasswordAsync(ResetPasswordDto model)
         {
             var response = await _httpClient.PostAsJsonAsync("api/auth/resetpassword", model);
             LastResponseSuccess = response.IsSuccessStatusCode;
             return response.IsSuccessStatusCode;
         }
+
+        /// <summary>Проверяет валидность токена для сброса пароля</summary>
         public async Task<bool> CheckToken(string token)
         {
             var response = await _httpClient.GetAsync($"api/auth/check-reset-token?token={token}");

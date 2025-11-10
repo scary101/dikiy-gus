@@ -1,8 +1,10 @@
 ﻿/* Основной контейнер sidebar */
 .sidebar {
-    position: relative;
+    position: sticky;
+    top: 80px; /* Высота хедера (20px padding + 60px logo + 15px padding) */
     width: 220px;
-    min-height: 100vh;
+    height: calc(100vh - 80px);
+    max-height: calc(100vh - 80px);
     background-color: #0b8a47;
     display: flex;
     flex-direction: column;
@@ -11,6 +13,9 @@
     margin: 0;
     box-shadow: 2px 0 8px rgba(0,0,0,0.1);
     border-radius: 16px; /* закругляем углы */
+    overflow-y: auto;
+    align-self: flex-start;
+    z-index: 40;
 }
 
 /* Список меню */
@@ -61,17 +66,32 @@
     height: 20px;
 }
 
-/* Адаптивность */
-@media (max-width: 992px) {
-    .sidebar {
-        width: 200px;
-        border-radius: 12px;
-    }
+/* Стили для Bootstrap контейнеров */
+.col-12.col-md-3.col-lg-2,
+.col-12.col-md-3.col-lg-2.bg-light {
+    display: flex;
+    flex-direction: column;
+    padding: 0 !important;
+    align-items: flex-start;
 }
 
+.col-12.col-md-3.col-lg-2 .sidebar {
+    border-radius: 0;
+    position: sticky;
+    top: 80px;
+    height: calc(100vh - 80px);
+    max-height: calc(100vh - 80px);
+}
+
+/* Адаптивность */
 @media (max-width: 768px) {
     .sidebar {
         width: 180px;
+        position: relative;
+        top: 0;
+        height: auto;
+        max-height: none;
+        min-height: auto;
     }
 
     .menu-list li {
@@ -83,31 +103,15 @@
         padding: 8px 12px;
         font-size: 0.95rem;
     }
-}
-
-@media (max-width: 576px) {
-    .sidebar {
-        width: 70px;
-        border-radius: 0 16px 16px 0;
+    
+    .col-12.col-md-3.col-lg-2 {
+        min-height: auto;
     }
-
-    .menu-list li {
-        padding: 12px 5px;
-        text-align: center;
-        font-size: 0;
-    }
-
-    .logout-btn {
-        padding: 8px 5px;
-    }
-
-    .logout-btn span {
-        display: none;
-    }
-
-    .menu-list li::after {
-        content: attr(title);
-        font-size: 0.85rem;
-        display: block;
+    
+    .col-12.col-md-3.col-lg-2 .sidebar {
+        position: relative;
+        top: 0;
+        height: auto;
+        max-height: none;
     }
 }

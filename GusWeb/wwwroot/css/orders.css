@@ -1,39 +1,10 @@
-.profile-page {
-    display: flex;
-}
-
-.profile-content {
-    flex: 1;
-    padding: 40px 60px;
-    background: #f5f5f5;
-}
+/* Общие стили вынесены в common.css */
 
 .profile-title {
-    font-size: 1.8rem;
-    font-weight: 700;
     margin-bottom: 30px;
     color: #0b8a47;
 }
 
-.loading {
-    text-align: center;
-    font-size: 1.2rem;
-    color: #555;
-    padding: 40px;
-}
-
-.empty-state {
-    text-align: center;
-    padding: 60px 20px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-.empty-state p {
-    font-size: 1.1rem;
-    color: #666;
-}
 
 /* Список заказов */
 .orders-list {
@@ -44,7 +15,7 @@
 
 /* Карточка заказа */
 .order-card {
-    background: #fff;
+    background: var(--card-bg);
     border-radius: 16px;
     padding: 25px 30px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
@@ -62,19 +33,19 @@
     align-items: flex-start;
     margin-bottom: 20px;
     padding-bottom: 15px;
-    border-bottom: 2px solid #f0f0f0;
+    border-bottom: 2px solid var(--border-color);
 }
 
 .order-info h3 {
     margin: 0 0 5px 0;
     font-size: 1.4rem;
     font-weight: 700;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .order-date {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--text-secondary);
 }
 
 .order-status {
@@ -136,12 +107,12 @@
 }
 
 .detail-row strong {
-    color: #333;
+    color: var(--text-primary);
     font-weight: 600;
 }
 
 .detail-row span {
-    color: #666;
+    color: var(--text-secondary);
 }
 
 .order-total {
@@ -153,7 +124,7 @@
 .order-items h4 {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #333;
+    color: var(--text-primary);
     margin-bottom: 10px;
 }
 
@@ -168,19 +139,19 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 15px;
-    background: #f9f9f9;
+    background: var(--hover-bg);
     border-radius: 8px;
 }
 
 .item-name {
     flex: 1;
     font-weight: 500;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .item-quantity {
     margin: 0 20px;
-    color: #666;
+    color: var(--text-secondary);
     min-width: 60px;
     text-align: center;
 }
@@ -195,7 +166,7 @@
 .order-actions {
     margin-top: 20px;
     padding-top: 20px;
-    border-top: 2px solid #f0f0f0;
+    border-top: 2px solid var(--border-color);
     display: flex;
     justify-content: flex-end;
     gap: 10px;

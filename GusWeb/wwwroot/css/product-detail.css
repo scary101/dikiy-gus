@@ -5,10 +5,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f8f9fa;
+    background: var(--hover-bg);
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--border-color);
 }
 
 .product-detail-image img {
@@ -20,7 +20,7 @@
 .product-detail-image-placeholder {
     width: 100%;
     min-height: 400px;
-    color: #6c757d;
+    color: var(--text-secondary);
 }
 
 .product-detail-info {
@@ -30,13 +30,13 @@
 .product-detail-title {
     font-size: 2rem;
     font-weight: 700;
-    color: #212529;
+    color: var(--text-primary);
     line-height: 1.2;
 }
 
 .product-rating-section {
     padding: 16px 0;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .rating-display {
@@ -47,16 +47,46 @@
 .rating-value-large {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #212529;
+    color: var(--text-primary);
 }
 
 .reviews-count-large {
     font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+/* Стили для звездочек рейтинга на странице товара */
+.product-detail-info .text-warning {
+    color: var(--rating-active) !important;
+}
+
+.product-detail-info .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.product-description-section p {
+    color: var(--text-secondary);
+}
+
+.product-meta strong {
+    color: var(--text-primary);
+}
+
+.product-meta a {
+    color: #0b8a47;
+}
+
+.review-card .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.review-card .text-warning {
+    color: var(--rating-active) !important;
 }
 
 .product-price-section {
     padding: 20px 0;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .product-price-large {
@@ -71,8 +101,8 @@
 
 .product-meta {
     padding: 16px 0;
-    border-bottom: 1px solid #e0e0e0;
-    color: #495057;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
 }
 
 .product-meta a {
@@ -86,7 +116,7 @@
 
 .product-actions {
     padding: 20px 0;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .product-actions .btn {
@@ -136,15 +166,16 @@
 .quantity-control {
     display: flex;
     align-items: center;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;
-    background: white;
+    background: var(--input-bg);
 }
 
 .quantity-control .btn {
     border: none;
-    background: white;
+    background: var(--input-bg);
+    color: var(--text-color);
     padding: 12px;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -156,7 +187,7 @@
 }
 
 .quantity-control .btn:hover:not(:disabled) {
-    background: #e9ecef;
+    background: var(--hover-bg);
 }
 
 .quantity-control .btn:disabled {
@@ -168,10 +199,10 @@
     padding: 12px 20px;
     font-weight: 700;
     font-size: 1.2rem;
-    color: #212529;
-    background: white;
-    border-left: 1px solid #dee2e6;
-    border-right: 1px solid #dee2e6;
+    color: var(--text-primary);
+    background: var(--input-bg);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
     min-width: 60px;
     text-align: center;
 }
@@ -182,8 +213,8 @@
 
 .product-characteristics-section {
     padding: 30px 0;
-    border-top: 2px solid #e0e0e0;
-    border-bottom: 2px solid #e0e0e0;
+    border-top: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
 }
 
 .product-characteristics-section table {
@@ -191,15 +222,29 @@
 }
 
 .product-characteristics-section th {
-    background: #f8f9fa;
+    background: var(--table-header-bg);
     font-weight: 600;
-    color: #495057;
+    color: var(--text-secondary);
     padding: 12px;
 }
 
 .product-characteristics-section td {
     padding: 12px;
-    color: #212529;
+    color: var(--text-primary);
+    background: var(--card-bg);
+}
+
+.product-characteristics-section .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.product-characteristics-section table {
+    background: var(--card-bg);
+    border-collapse: collapse;
+}
+
+.product-characteristics-section table tr:nth-child(even) td {
+    background: var(--hover-bg);
 }
 
 .product-reviews-section {
@@ -208,9 +253,9 @@
 
 .review-card {
     padding: 20px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
-    background: white;
+    background: var(--card-bg);
     transition: box-shadow 0.2s ease;
 }
 
@@ -232,12 +277,28 @@
     padding: 20px 0;
 }
 
+.empty-reviews .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.product-detail-image-placeholder {
+    color: var(--text-secondary) !important;
+}
+
 /* Форма отзыва */
 .review-form-section {
     padding: 30px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
-    background: #f8f9fa;
+    background: var(--hover-bg);
+}
+
+.review-form-section .rating-input .star {
+    color: var(--rating-inactive) !important;
+}
+
+.review-form-section .rating-input .star.active {
+    color: var(--rating-active) !important;
 }
 
 .rating-input {
@@ -249,6 +310,7 @@
 .rating-input .star {
     transition: all 0.2s ease;
     user-select: none;
+    color: var(--rating-inactive);
 }
 
 .rating-input .star:hover {
@@ -256,11 +318,11 @@
 }
 
 .rating-input .star.active {
-    color: #ffc107 !important;
+    color: var(--rating-active) !important;
 }
 
 .rating-input .star:not(.active):hover {
-    color: #ffc107 !important;
+    color: var(--rating-active) !important;
 }
 
 /* Хлебные крошки */
@@ -282,7 +344,7 @@
 }
 
 .breadcrumb-item.active {
-    color: #6c757d;
+    color: var(--text-secondary);
 }
 
 /* Адаптивность */

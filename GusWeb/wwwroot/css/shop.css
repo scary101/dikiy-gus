@@ -4,15 +4,15 @@
 }
 
 .shop-info-card {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border: 1px solid #dee2e6;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .shop-name {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #212529;
+    color: var(--text-primary);
     margin: 0;
 }
 
@@ -29,7 +29,7 @@
 
 .stat-label {
     font-size: 0.9rem;
-    color: #6c757d;
+    color: var(--text-secondary);
     margin-bottom: 0.5rem;
     font-weight: 500;
 }
@@ -37,18 +37,18 @@
 .stat-value {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #212529;
+    color: var(--text-primary);
 }
 
 .rating-number {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #212529;
+    color: var(--text-primary);
 }
 
 .shop-owner {
     font-size: 1rem;
-    color: #6c757d;
+    color: var(--text-secondary);
 }
 
 /* Кликабельное название магазина */

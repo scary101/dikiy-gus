@@ -8,35 +8,12 @@
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 2rem;
-    color: #212529;
-}
-
-/* Загрузка */
-.loading-indicator {
-    text-align: center;
-    padding: 60px 20px;
-    color: #6c757d;
-}
-
-.loading-spinner {
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #0b8a47;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-bottom: 16px;
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    color: var(--text-primary);
 }
 
 /* Список товаров в корзине */
 .cart-items {
-    background: white;
+    background: var(--card-bg);
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     overflow: hidden;
@@ -47,7 +24,7 @@
     display: flex;
     align-items: center;
     padding: 20px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--border-color);
     transition: background-color 0.2s ease;
 }
 
@@ -56,7 +33,7 @@
 }
 
 .cart-item:hover {
-    background-color: #f8f9fa;
+    background-color: var(--hover-bg);
 }
 
 .cart-item-image {
@@ -66,7 +43,7 @@
     overflow: hidden;
     margin-right: 20px;
     flex-shrink: 0;
-    background: #f8f9fa;
+    background: var(--hover-bg);
 }
 
 .cart-item-image img {
@@ -83,13 +60,13 @@
 .cart-item-title {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #212529;
+    color: var(--text-primary);
     margin-bottom: 8px;
 }
 
 .cart-item-price {
     font-size: 0.95rem;
-    color: #6c757d;
+    color: var(--text-secondary);
 }
 
 .cart-item-actions {
@@ -103,25 +80,25 @@
 .quantity-control {
     display: flex;
     align-items: center;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;
 }
 
 .btn-quantity {
     border: none;
-    background: white;
+    background: var(--input-bg);
+    color: var(--text-color);
     padding: 8px 12px;
     cursor: pointer;
     transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #495057;
 }
 
 .btn-quantity:hover:not(:disabled) {
-    background: #e9ecef;
+    background: var(--hover-bg);
 }
 
 .btn-quantity:disabled {
@@ -132,17 +109,17 @@
 .quantity-value {
     padding: 8px 16px;
     font-weight: 600;
-    color: #212529;
-    background: white;
-    border-left: 1px solid #dee2e6;
-    border-right: 1px solid #dee2e6;
+    color: var(--text-primary);
+    background: var(--input-bg);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
     min-width: 50px;
     text-align: center;
 }
 
 .cart-item-total {
     font-size: 1.1rem;
-    color: #212529;
+    color: var(--text-primary);
     white-space: nowrap;
 }
 
@@ -169,7 +146,7 @@
     width: 100%;
     padding: 12px 24px;
     border: 1px solid #dc3545;
-    background: white;
+    background: var(--card-bg);
     color: #dc3545;
     border-radius: 8px;
     font-weight: 600;
@@ -188,7 +165,7 @@
 
 /* Итоговая сумма */
 .cart-summary {
-    background: white;
+    background: var(--card-bg);
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     padding: 24px;
@@ -200,7 +177,7 @@
     font-size: 1.5rem;
     font-weight: 700;
     margin-bottom: 20px;
-    color: #212529;
+    color: var(--text-primary);
 }
 
 .summary-row {
@@ -213,7 +190,7 @@
 
 .summary-divider {
     height: 1px;
-    background: #dee2e6;
+    background: var(--border-color);
     margin: 16px 0;
 }
 
@@ -246,7 +223,7 @@
 .btn-continue-shopping {
     width: 100%;
     padding: 12px 24px;
-    background: white;
+    background: var(--card-bg);
     color: #0b8a47;
     border: 2px solid #0b8a47;
     border-radius: 8px;
@@ -265,13 +242,13 @@
 .empty-cart {
     text-align: center;
     padding: 80px 20px;
-    background: white;
+    background: var(--card-bg);
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .empty-cart-icon {
-    color: #6c757d;
+    color: var(--text-secondary);
     opacity: 0.5;
     margin-bottom: 24px;
 }
@@ -280,12 +257,12 @@
     font-size: 1.75rem;
     font-weight: 700;
     margin-bottom: 12px;
-    color: #495057;
+    color: var(--text-primary);
 }
 
 .empty-cart-description {
     font-size: 1.1rem;
-    color: #6c757d;
+    color: var(--text-secondary);
     margin-bottom: 32px;
     max-width: 500px;
     margin-left: auto;

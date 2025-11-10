@@ -1,14 +1,4 @@
-.page-container {
-    display: flex;
-    min-height: 100vh;
-    background: #f5f5f5;
-}
-
-.supplies-page {
-    flex: 1;
-    padding: 40px 60px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+/* Общие стили вынесены в common.css */
 
 .page-header {
     display: flex;
@@ -17,11 +7,7 @@
     margin-bottom: 30px;
 }
 
-.page-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #0b8a47;
-}
+/* .page-title вынесен в common.css */
 
 .add-supply {
     background: #0b8a47;
@@ -40,23 +26,6 @@
     transform: translateY(-2px);
 }
 
-.loading {
-    text-align: center;
-    font-size: 1.2rem;
-    color: #555;
-    padding: 40px;
-}
-
-.empty-state {
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.empty-state p {
-    font-size: 1.3rem;
-    color: #777;
-    margin-bottom: 30px;
-}
 
 /* Список поставок в виде строк */
 .supplies-list {
@@ -66,7 +35,7 @@
 }
 
 .supply-row {
-    background: #fff;
+    background: var(--card-bg);
     border-radius: 8px;
     padding: 20px;
     display: flex;
@@ -88,13 +57,13 @@
 
 .supply-id {
     font-weight: 700;
-    color: #333;
+    color: var(--text-primary);
     font-size: 1.1rem;
 }
 
 .supply-date {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--text-secondary);
 }
 
 .supply-actions {
@@ -104,7 +73,7 @@
 
 /* Таблица для менеджера */
 .supplies-table {
-    background: #fff;
+    background: var(--card-bg);
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
@@ -128,11 +97,17 @@
 
 .supplies-table td {
     padding: 15px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    background: var(--card-bg);
 }
 
 .supplies-table tbody tr:hover {
-    background: #f8f9fa;
+    background: var(--hover-bg);
+}
+
+.supplies-table tbody tr:nth-child(even) td {
+    background: var(--hover-bg);
 }
 
 .actions-cell {
@@ -169,40 +144,6 @@
     font-style: italic;
 }
 
-/* Кнопки */
-.btn {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: all 0.2s;
-}
-
-.btn.save {
-    background: #0b8a47;
-    color: #fff;
-}
-
-.btn.save:hover:not(:disabled) {
-    background: #0f7039;
-}
-
-.btn.save:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-}
-
-.btn.cancel {
-    background: #6c757d;
-    color: #fff;
-}
-
-.btn.cancel:hover {
-    background: #5a6268;
-}
-
 .btn.view {
     background: #17a2b8;
     color: #fff;
@@ -221,15 +162,6 @@
     background: #218838;
 }
 
-.btn.add {
-    background: #0b8a47;
-    color: #fff;
-}
-
-.btn.add:hover {
-    background: #0f7039;
-}
-
 .btn.update {
     background: #007bff;
     color: #fff;
@@ -239,45 +171,8 @@
     background: #0056b3;
 }
 
-.btn.delete {
-    background: #dc3545;
-    color: #fff;
-}
-
-.btn.delete:hover {
-    background: #c82333;
-}
-
-.btn.small {
-    padding: 5px 10px;
-    font-size: 0.85rem;
-}
-
-/* Модальные окна */
-.modal-backdrop {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    background: rgba(0,0,0,0.4) !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    z-index: 10000 !important;
-}
-
 .modal {
-    background: white !important;
-    border-radius: 16px !important;
-    padding: 30px !important;
     width: 500px !important;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.2) !important;
-    animation: fadeIn 0.25s ease !important;
-    max-height: 90vh !important;
-    overflow-y: auto !important;
-    display: block !important;
-    position: relative !important;
 }
 
 .modal.large {
@@ -305,13 +200,15 @@
 
 .form-group label {
     font-weight: 600;
-    color: #333;
+    color: var(--text-primary);
 }
 
 .input {
     padding: 10px 14px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text-color);
     font-size: 1rem;
 }
 
@@ -378,21 +275,7 @@
 }
 
 .btn-group {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
     justify-content: flex-end;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 /* Responsive */

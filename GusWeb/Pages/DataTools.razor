@@ -1,0 +1,367 @@
+@page "/data-tools"
+@using GusWeb.Client.ViewModels
+@inject DataViewModel DataVM
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Импорт/Экспорт таблиц</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-12 col-md-3 col-lg-2 bg-light p-0 border-end">
+            <Sidebar />
+        </div>
+
+        <!-- Main content -->
+        <div class="col-12 col-md-9 col-lg-10 py-4">
+            <div class="container-fluid">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                            <div>
+                                <label class="form-label mb-1">Таблица</label>
+                                <InputSelect class="form-select" @bind-Value="selectedTable">
+                                    @foreach (var t in tableNames)
+                                    {
+                                        <option value="@t">@t</option>
+                                    }
+                                </InputSelect>
+                            </div>
+                            <div>
+                                <label class="form-label mb-1">Файл CSV</label>
+                                <InputFile OnChange="OnFileSelected" accept=".csv,text/csv" />
+                                @if (selectedFile != null)
+                                {
+                                    <div class="form-text">Выбран файл: @selectedFile.Name (@selectedFile.Size bytes)</div>
+                                }
+                            </div>
+                            <div class="ms-auto d-flex gap-2">
+                                <button class="btn btn-outline-primary" @onclick="ExportCsv" disabled="@isBusy">Экспорт CSV</button>
+                                <button class="btn btn-primary" @onclick="ImportCsv" disabled="@isBusy">Импорт CSV</button>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(statusMessage))
+                        {
+                            <div class="mt-2 text-@((statusSuccess ? "success" : "danger"))">@statusMessage</div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Бэкап и восстановление БД -->
+                <div class="card shadow-sm mt-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Бэкап и восстановление базы данных</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                            <div>
+                                <label class="form-label mb-1">Файл бэкапа (.backup)</label>
+                                <InputFile OnChange="OnBackupFileSelected" accept=".backup,application/octet-stream" />
+                                @if (selectedBackupFile != null)
+                                {
+                                    <div class="form-text">Выбран файл: @selectedBackupFile.Name (@selectedBackupFile.Size bytes)</div>
+                                }
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-success" @onclick="DownloadBackup" disabled="@isBusy">
+                                    <i class="bi bi-download"></i> Скачать бэкап
+                                </button>
+                                <button class="btn btn-danger" @onclick="RestoreBackup" disabled="@(isBusy || selectedBackupFile == null)">
+                                    <i class="bi bi-upload"></i> Восстановить из бэкапа
+                                </button>
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrEmpty(backupMessage))
+                        {
+                            <div class="mt-2 text-@((backupSuccess ? "success" : "danger"))">@backupMessage</div>
+                        }
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mt-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="mb-0">Выполнить SQL</h5>
+                            <button class="btn btn-outline-primary btn-sm" @onclick="ExecuteSql" disabled="@isBusy">Выполнить</button>
+                        </div>
+                        <textarea class="form-control" style="min-height: 160px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;" @bind="sqlText" placeholder="Введите SQL..."></textarea>
+                        @if (sqlRenderState == SqlRenderState.Table && sqlTableColumns?.Count > 0)
+                        {
+                            <div class="table-responsive mt-3">
+                                <table class="table table-sm align-middle">
+                                    <thead>
+                                        <tr>
+                                            @foreach (var c in sqlTableColumns)
+                                            {
+                                                <th>@c</th>
+                                            }
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var row in sqlTableRows!)
+                                        {
+                                            <tr>
+                                                @foreach (var c in sqlTableColumns)
+                                                {
+                                                    <td>@(row.TryGetValue(c, out var v) ? v : "")</td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else if (sqlRenderState == SqlRenderState.Json)
+                        {
+                            <div class="mt-3">
+                                <div class="text-muted mb-1">JSON:</div>
+                                <pre class="bg-light p-2 rounded" style="white-space:pre-wrap;">@sqlPrettyJson</pre>
+                            </div>
+                        }
+                        else if (!string.IsNullOrWhiteSpace(sqlResult))
+                        {
+                            <div class="mt-3">
+                                <div class="text-muted mb-1">Ответ:</div>
+                                <pre class="bg-light p-2 rounded" style="white-space:pre-wrap;">@sqlResult</pre>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string selectedTable = "accruals";
+    private IBrowserFile? selectedFile;
+    private IBrowserFile? selectedBackupFile;
+    private bool isBusy = false;
+    private string? statusMessage;
+    private bool statusSuccess;
+    private string? backupMessage;
+    private bool backupSuccess;
+    private string? sqlText;
+    private string? sqlResult;
+    private string? sqlPrettyJson;
+    private List<string>? sqlTableColumns;
+    private List<Dictionary<string,string>>? sqlTableRows;
+    private SqlRenderState sqlRenderState = SqlRenderState.Raw;
+
+    // Список таблиц как на странице аудита
+    private readonly List<string> tableNames = new()
+    {
+        "accruals","addresses","audit_log","carts","categories","category_characteristic","characteristics","confirmation_codes","entrepreneurs","favorites","order_items","order_statuses","orders","password_resets","payouts","product_characteristics","products","reviews","roles","supplies","supply_items","supply_status","telegrams","user_bans","users","wallets"
+    };
+
+    private void OnFileSelected(InputFileChangeEventArgs e)
+    {
+        selectedFile = e.File;
+        statusMessage = null;
+    }
+
+    private void OnBackupFileSelected(InputFileChangeEventArgs e)
+    {
+        selectedBackupFile = e.File;
+        backupMessage = null;
+    }
+
+    private async Task ExportCsv()
+    {
+        isBusy = true;
+        statusMessage = null;
+        try
+        {
+            var bytes = await DataVM.ExportTableCsvAsync(selectedTable);
+            if (bytes == null || bytes.Length == 0)
+            {
+                statusSuccess = false;
+                statusMessage = "Не удалось экспортировать CSV.";
+                return;
+            }
+            // Добавляем BOM для корректного открытия в Excel
+            var bom = new byte[] { 0xEF, 0xBB, 0xBF };
+            var withBom = new byte[bom.Length + bytes.Length];
+            System.Buffer.BlockCopy(bom, 0, withBom, 0, bom.Length);
+            System.Buffer.BlockCopy(bytes, 0, withBom, bom.Length, bytes.Length);
+            var fileName = $"{selectedTable}_{DateTime.UtcNow:yyyyMMddHHmmss}.csv";
+            await JSRuntime.InvokeVoidAsync("downloadFile", fileName, withBom, "text/csv;charset=utf-8");
+            statusSuccess = true;
+            statusMessage = "Экспорт завершен.";
+        }
+        catch (Exception ex)
+        {
+            statusSuccess = false;
+            statusMessage = $"Ошибка экспорта: {ex.Message}";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task ImportCsv()
+    {
+        if (selectedFile == null) return;
+        isBusy = true;
+        statusMessage = null;
+        try
+        {
+            var ok = await DataVM.ImportTableCsvAsync(selectedTable, selectedFile);
+            statusSuccess = ok;
+            statusMessage = ok ? "Импорт выполнен успешно." : "Импорт завершился ошибкой.";
+            if (ok)
+            {
+                selectedFile = null;
+            }
+        }
+        catch (Exception ex)
+        {
+            statusSuccess = false;
+            statusMessage = $"Ошибка импорта: {ex.Message}";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task ExecuteSql()
+    {
+        if (string.IsNullOrWhiteSpace(sqlText)) return;
+        isBusy = true;
+        sqlResult = null;
+        sqlPrettyJson = null;
+        sqlTableColumns = null;
+        sqlTableRows = null;
+        sqlRenderState = SqlRenderState.Raw;
+        try
+        {
+            var result = await DataVM.ExecuteSqlAsync(sqlText);
+            sqlResult = result ?? "(пустой ответ)";
+            TryBuildSqlPresentation(sqlResult);
+        }
+        catch (Exception ex)
+        {
+            sqlResult = $"Ошибка: {ex.Message}";
+            sqlRenderState = SqlRenderState.Raw;
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private void TryBuildSqlPresentation(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            sqlRenderState = SqlRenderState.Raw;
+            return;
+        }
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(text);
+            // Если это массив объектов — строим таблицу
+            if (doc.RootElement.ValueKind == System.Text.Json.JsonValueKind.Array)
+            {
+                var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var rows = new List<Dictionary<string,string>>();
+                foreach (var item in doc.RootElement.EnumerateArray())
+                {
+                    if (item.ValueKind == System.Text.Json.JsonValueKind.Object)
+                    {
+                        var row = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+                        foreach (var prop in item.EnumerateObject())
+                        {
+                            columns.Add(prop.Name);
+                            row[prop.Name] = prop.Value.ToString();
+                        }
+                        rows.Add(row);
+                    }
+                }
+                if (rows.Count > 0)
+                {
+                    sqlTableColumns = columns.OrderBy(c => c).ToList();
+                    sqlTableRows = rows;
+                    sqlRenderState = SqlRenderState.Table;
+                    return;
+                }
+            }
+            // Иначе красиво печатаем JSON
+            sqlPrettyJson = System.Text.Json.JsonSerializer.Serialize(doc.RootElement, new System.Text.Json.JsonSerializerOptions{ WriteIndented = true });
+            sqlRenderState = SqlRenderState.Json;
+        }
+        catch
+        {
+            sqlRenderState = SqlRenderState.Raw;
+        }
+    }
+
+    private async Task DownloadBackup()
+    {
+        isBusy = true;
+        backupMessage = null;
+        try
+        {
+            var bytes = await DataVM.DownloadBackupAsync();
+            if (bytes == null || bytes.Length == 0)
+            {
+                backupSuccess = false;
+                backupMessage = "Не удалось скачать бэкап.";
+                return;
+            }
+            var fileName = $"backup_{DateTime.UtcNow:yyyyMMddHHmmss}.backup";
+            await JSRuntime.InvokeVoidAsync("downloadFile", fileName, bytes, "application/octet-stream");
+            backupSuccess = true;
+            backupMessage = "Бэкап успешно скачан.";
+        }
+        catch (Exception ex)
+        {
+            backupSuccess = false;
+            backupMessage = $"Ошибка при скачивании бэкапа: {ex.Message}";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task RestoreBackup()
+    {
+        if (selectedBackupFile == null) return;
+        
+        // Подтверждение перед восстановлением
+        var confirmed = await JSRuntime.InvokeAsync<bool>("eval", 
+            $"window.confirm('ВНИМАНИЕ! Восстановление из бэкапа заменит все текущие данные в базе. Продолжить?')");
+        
+        if (!confirmed) return;
+
+        isBusy = true;
+        backupMessage = null;
+        try
+        {
+            var ok = await DataVM.RestoreBackupAsync(selectedBackupFile);
+            backupSuccess = ok;
+            backupMessage = ok ? "База данных успешно восстановлена из бэкапа." : "Ошибка при восстановлении бэкапа.";
+            if (ok)
+            {
+                selectedBackupFile = null;
+            }
+        }
+        catch (Exception ex)
+        {
+            backupSuccess = false;
+            backupMessage = $"Ошибка при восстановлении бэкапа: {ex.Message}";
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private enum SqlRenderState { Raw, Json, Table }
+}
+
+

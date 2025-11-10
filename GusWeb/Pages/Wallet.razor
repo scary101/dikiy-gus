@@ -1,0 +1,182 @@
+ @page "/wallet"
+ @using GusWeb.Client.ViewModels
+ @using GusWeb.Models.DTOs.WalletDTOs
+ @inject WalletViewModel WalletViewModel
+ @inject IJSRuntime JSRuntime
+
+
+<PageTitle>Кошелёк</PageTitle>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-12 col-md-3 col-lg-2 bg-light p-0 border-end">
+            <Sidebar />
+        </div>
+
+        <!-- Main content -->
+        <div class="col-12 col-md-9 col-lg-10 py-4">
+            <div class="container-fluid">
+                <!-- Всё твоё содержимое -->
+                <div class="row g-4">
+                    <!-- Баланс и график -->
+                    <div class="col-12 col-lg-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body d-flex flex-column justify-content-center">
+                                <div class="text-muted mb-2">Баланс кошелька</div>
+                                <div class="display-5 fw-semibold">@balanceDisplay</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <!-- Фильтры -->
+                                <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+                                    <div>
+                                        <label class="form-label mb-1">С даты</label>
+                                        <input class="form-control" type="date" @bind-value="dateFrom" @bind-value:event="oninput" />
+                                    </div>
+                                    <div>
+                                        <label class="form-label mb-1">По дату</label>
+                                        <input class="form-control" type="date" @bind-value="dateTo" @bind-value:event="oninput" />
+                                    </div>
+                                    <div class="ms-auto d-flex gap-2 mt-2">
+                                        <button class="btn btn-outline-secondary" @onclick="SetLast30Days">За 30 дней</button>
+                                        <button class="btn btn-primary" @onclick="ApplyFilter">Применить</button>
+                                        <button class="btn btn-outline-primary" @onclick="ExportChartPdf">Скачать PDF</button>
+                                        <button class="btn btn-outline-success" @onclick="ExportCsv">Скачать CSV</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <canvas id="earningsChart" height="120"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Таблица -->
+                <div class="row g-4 mt-1">
+                    <div class="col-12">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div class="h6 mb-0 text-muted">Начисления</div>
+                                    <small class="text-muted">Всего: @transactions.Count</small>
+                                </div>
+                                @if (transactions.Count == 0)
+                                {
+                                    <div class="text-muted">Нет данных для выбранного периода</div>
+                                }
+                                else
+                                {
+                                    <div class="table-responsive">
+                                        <table class="table align-middle">
+                                            <thead>
+                                                <tr>
+                                                    <th>Заказ</th>
+                                                    <th class="text-end">Начисление</th>
+                                                    <th class="text-end">Комиссия</th>
+                                                    <th class="text-end">Выплата</th>
+                                                    <th class="text-nowrap">Дата</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var t in transactions)
+                                                {
+                                                    <tr>
+                                                        <td>#@t.OrderId</td>
+                                                        <td class="text-end">@t.Amount.ToString("N2") ₽</td>
+                                                        <td class="text-end text-danger">-@t.Commission.ToString("N2") ₽</td>
+                                                        <td class="text-end fw-semibold">@t.Payout.ToString("N2") ₽</td>
+                                                        <td class="text-nowrap">@t.CreatedAt</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@code {
+    private string balanceDisplay = "0 ₽";
+    private List<AccrualDto> transactions = new();
+    private DateTime? dateFrom;
+    private DateTime? dateTo;
+
+    private string? dateFromString
+    {
+        get => dateFrom?.ToString("yyyy-MM-dd");
+        set => dateFrom = string.IsNullOrWhiteSpace(value) ? null : DateTime.Parse(value!);
+    }
+
+    private string? dateToString
+    {
+        get => dateTo?.ToString("yyyy-MM-dd");
+        set => dateTo = string.IsNullOrWhiteSpace(value) ? null : DateTime.Parse(value!);
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        SetLast30Days();
+        await LoadData();
+    }
+
+    private async Task ApplyFilter()
+    {
+        await LoadData();
+    }
+
+    private void SetLast30Days()
+    {
+        dateTo = DateTime.UtcNow.Date;
+        dateFrom = dateTo.Value.AddDays(-30);
+    }
+
+    private async Task LoadData()
+    {
+        var balance = await WalletViewModel.GetBalanceAsync();
+        balanceDisplay = balance != null ? $"{balance.Balance:N2} ₽" : "0 ₽";
+
+        transactions = await WalletViewModel.GetTransactionsAsync(dateFrom, dateTo);
+        await RenderChart();
+        StateHasChanged();
+    }
+
+    private async Task RenderChart()
+    {
+        var ordered = transactions
+            .OrderBy(t => t.CreatedAt == default ? DateTime.MaxValue : t.CreatedAt)
+            .ThenBy(t => t.OrderId)
+            .ToList();
+
+        var labels = ordered
+            .Select(t => t.CreatedAt == default ? $"#{t.OrderId}" : t.CreatedAt.ToString("MM-dd"))
+            .ToList();
+
+        var data = ordered.Select(t => t.Payout).ToList();
+
+        await JSRuntime.InvokeVoidAsync("walletChart.render", "earningsChart", labels, data);
+    }
+
+    private async Task ExportChartPdf()
+    {
+        await JSRuntime.InvokeVoidAsync("walletChart.exportChartPdf", "earningsChart", $"earnings_{DateTime.UtcNow:yyyyMMdd}.pdf", "Доходы по дням");
+    }
+
+    private async Task ExportCsv()
+    {
+        await JSRuntime.InvokeVoidAsync("walletChart.exportTransactionsCsv", transactions, $"transactions_{DateTime.UtcNow:yyyyMMdd}.csv");
+    }
+}
+
+
