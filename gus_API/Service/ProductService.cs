@@ -110,7 +110,7 @@ namespace gus_API.Service
             var user = await _userService.GetCurrentEntrepreneurAsync();
             if (user == null)
                 throw new InvalidOperationException("Пользователь не найден.");
-            var products = await _context.Products.Where(i => i.EntrepreneurId == user.Id)
+            var products = await _context.Products.Where(i => i.EntrepreneurId == user.Id  && i.IsDeleted != true)
                 .Include(p => p.Category)
                 .Include(p => p.ProductCharacteristics)
                     .ThenInclude(pc => pc.Characteristic)
@@ -151,11 +151,6 @@ namespace gus_API.Service
             if (product == null)
                 throw new InvalidOperationException("Продукт не найден или не принадлежит текущему предпринимателю.");
 
-            if (model.IsActive.HasValue && model.IsActive.Value == false)
-            {
-                await DeleteProduct(product);
-                return;
-            }
 
             product.Name = model.Name;
             product.Description = model.Description;
@@ -205,8 +200,9 @@ namespace gus_API.Service
             await _context.SaveChangesAsync();
         }
 
-        public async Task DeleteProduct(Product product)
+        public async Task DeleteProduct(int id)
         {
+            var product = await _context.Products.FirstOrDefaultAsync(i => i.Id == id);
 
             var activeOrdersWithProduct = await _context.Orders
                 .Include(o => o.OrderItems)
@@ -243,6 +239,7 @@ namespace gus_API.Service
                     }
                 }
 
+                product.IsDeleted = true;
                 product.IsActive = false;
 
                 await _context.SaveChangesAsync();

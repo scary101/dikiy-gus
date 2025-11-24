@@ -9,6 +9,7 @@ using System.Security.Claims;
 
 namespace gus_API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class ProfileController : ControllerBase

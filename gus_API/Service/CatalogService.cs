@@ -2,6 +2,7 @@
 using gus_API.Models.DTOs.ProductDTOs;
 using gus_API.Models.DTOs.ProductDTOs.ProductCardDTOs;
 using Microsoft.EntityFrameworkCore;
+using MoreLinq;
 
 namespace gus_API.Service
 {
@@ -75,8 +76,13 @@ namespace gus_API.Service
                 "price" or "price_asc" or "priceasc" => query.OrderBy(p => p.Price),
                 "pricedesc" or "price_desc" or "price_descending" or "price-desc" => query.OrderByDescending(p => p.Price),
 
-                "rating" or "rating_desc" or "ratingdesc" => query.OrderByDescending(p => p.Rating),
-                "rating_asc" or "ratingasc" => query.OrderBy(p => p.Rating),
+                "rating" or "rating_desc" or "ratingdesc" =>
+                    query.OrderByDescending(p => p.Rating.HasValue) 
+                         .ThenByDescending(p => p.Rating),           
+
+                "rating_asc" or "ratingasc" =>
+                    query.OrderBy(p => p.Rating.HasValue)         
+                         .ThenBy(p => p.Rating),                  
 
                 "name" or "name_asc" or "nameasc" => query.OrderBy(p => p.Name),
                 "namedesc" or "name_desc" or "name_desc" => query.OrderByDescending(p => p.Name),
@@ -84,17 +90,18 @@ namespace gus_API.Service
                 _ => query.OrderBy(p => p.Id)
             };
 
+
             return query;
         }
 
 
-        public async Task<List<ProductCardDto>> GetMainPageCards(int pageNumber = 1, int pageSize = 20)
+        public async Task<List<ProductCardDto>> GetMainPageCards(int pageNumber = 1, int pageSize = 10)
         {
             if (pageNumber < 1) pageNumber = 1;
-            if (pageSize < 1) pageSize = 20;
+            if (pageSize < 1) pageSize = 10;
 
             var products = await _context.Products
-                .Where(p => p.IsActive == true && p.Stock > 0)
+                .Where(p => p.IsActive == true && p.Stock > 0 && p.Entrepreneur.IsActive == true)
                 .OrderByDescending(p => p.CreatedAt) 
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
@@ -104,7 +111,9 @@ namespace gus_API.Service
             if (!products.Any())
                 throw new InvalidOperationException("Товары не найдены");
 
-            return await GetCards(products);
+            var cards = await GetCards(products);
+            cards = cards.Shuffle().ToList();
+            return cards;
         }
 
 
@@ -144,7 +153,8 @@ namespace gus_API.Service
             string sortBy = "id")
         {
             var q = _context.Products
-                .Where(p => p.IsActive == true && EF.Functions.Like(p.Name, $"%{query}%"));
+                .Where(p => p.IsActive == true && p.Name.ToLower().Contains(query.ToLower()));
+
 
             q = ApplyFilterAndSort(q, null, sortBy);
 
@@ -278,5 +288,6 @@ namespace gus_API.Service
                 }).ToList()
             };
         }
+
     }
 }

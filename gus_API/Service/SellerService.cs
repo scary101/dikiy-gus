@@ -61,6 +61,7 @@ namespace gus_API.Service
                 LegalAddress = model.LegalAddress,
                 MagazinName = model.MagazinName
             };
+            user.Isep = true;
             _context.Entrepreneurs.Add(ep);
             await _context.SaveChangesAsync();
             var wallet = new Wallet
@@ -72,27 +73,26 @@ namespace gus_API.Service
         }
         public async Task EnterEp(int id)
         {
-            var ep = _context.Entrepreneurs.FirstOrDefault(e => e.Id == id);
-            var user = await _userService.GetCurrentUserAsync();
+            var user = await _context.Users.FirstOrDefaultAsync(i => i.Id == id);
+            var ep = await _context.Entrepreneurs.FirstOrDefaultAsync(e => e.UserId == user.Id);
+            
 
             if(ep.IsActive == false)
             {
                 ep.IsActive = true;
-                user.Isep = true;
             }
             else
             {
-                if (_context.Entrepreneurs.Any(i => i.UserId == user.Id))
+                if (ep != null)
                 {
                     ep.IsActive = false;
-                    user.Isep = false;
                 }
                 else
                 {
                     throw new InvalidOperationException("Пользователь не имеет коммерческого аккаунта");
                 } 
             }
-            await _emailService.SendEmailEpEntry(_context.Users.FirstOrDefault(i => i.Id == ep.UserId).Email, ep.IsActive);
+            await _emailService.SendEmailEpEntry(user.Email, ep.IsActive);
             await _context.SaveChangesAsync();
         }
         public async Task<InfoEntrepreneurDto> GetInfoEp()

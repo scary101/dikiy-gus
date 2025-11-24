@@ -15,7 +15,7 @@ namespace gus_API.Controllers
         {
             _sellerService = sellerService;
         }
-
+        [Authorize(Roles = "Client")]
         [HttpPost("register")]
         public async Task<IActionResult> RegisterEp([FromBody] EntrepreneurDto model)
         {
@@ -33,7 +33,7 @@ namespace gus_API.Controllers
             }
         }
 
-
+        [Authorize(Roles = "Admin")]
         [HttpPost("toggle/{id}")]
         public async Task<IActionResult> ToggleEp(int id)
         {
@@ -47,7 +47,7 @@ namespace gus_API.Controllers
                 return BadRequest(new { error = ex.Message });
             }
         }
-
+        
         [HttpGet("me")]
         public async Task<IActionResult> GetMyEp()
         {
@@ -65,6 +65,7 @@ namespace gus_API.Controllers
                 return BadRequest(new { error = ex.Message });
             }
         }
+        [Authorize(Roles = "Admin")]
         [HttpGet("getall")]
         public async Task<IActionResult> GetAll()
         {
@@ -78,6 +79,7 @@ namespace gus_API.Controllers
                 return BadRequest(new { error = ex.Message });
             }
         }
+        [Authorize(Roles = "Admin")]
         [HttpGet("getById/{id}")]
         public async Task<IActionResult> GetById(int id)
         {

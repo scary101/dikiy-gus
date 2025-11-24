@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace gus_API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class ReviewController : ControllerBase

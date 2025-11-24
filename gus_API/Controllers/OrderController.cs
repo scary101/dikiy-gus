@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace gus_API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class OrderController : ControllerBase
@@ -37,7 +38,7 @@ namespace gus_API.Controllers
             var orders = await _orderService.GetAllOrdersByStatus(status);
             return Ok(orders);
         }
-
+        [Authorize]
         [HttpPut("{orderId}/status/{newStatus}")]
         public async Task<IActionResult> UpdateOrderStatus(int orderId, OrderStatusEnum newStatus)
         {

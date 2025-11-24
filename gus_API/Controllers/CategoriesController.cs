@@ -1,6 +1,7 @@
 ﻿using gus_API.Models;
 using gus_API.Models.DTOs.CategoryDTOs;
 using gus_API.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Npgsql.PostgresTypes;
@@ -19,6 +20,7 @@ namespace gus_API.Controllers
             _categoryService = categoryService;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost("add")]
         public async Task<IActionResult> AddCategory([FromBody] CreateCategoryDto model)
         {
@@ -69,6 +71,7 @@ namespace gus_API.Controllers
 
             }catch (Exception ex) { return BadRequest(ex.Message); }
         }
+        [Authorize(Roles = "Admin")]
         [HttpPut("update/{id}")]
         public async Task<IActionResult> PutCategories([FromBody] CategoryDto model)
         {

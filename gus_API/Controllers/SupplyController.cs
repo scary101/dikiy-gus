@@ -19,7 +19,7 @@ namespace gus_API.Controllers
             _supplyService = supplyService;
             _pdfService = pdfService;
         }
-
+        
         [HttpPost("create")]
         public async Task<IActionResult> CreateSupply([FromBody] SupplyCreateDto model)
         {
@@ -42,7 +42,7 @@ namespace gus_API.Controllers
                 return StatusCode(500, new { message = "Внутренняя ошибка сервера" });
             }
         }
-
+        [Authorize(Roles = "Storage")]
         [HttpPut("status")]
         public async Task<IActionResult> UpdateSupplyStatus([FromBody] SupplyStatusDto model)
         {
@@ -65,7 +65,7 @@ namespace gus_API.Controllers
                 return BadRequest("В доступе отказано"); ;
             }
         }
-
+        [Authorize(Roles = "Storage")]
         [HttpGet("all")]
         public async Task<IActionResult> GetAllSupplies()
         {
@@ -80,8 +80,8 @@ namespace gus_API.Controllers
             }
         }
 
-        [HttpGet("my-supplies")]
         
+        [HttpGet("my-supplies")]
         public async Task<IActionResult> GetMySupplies()
         {
             try

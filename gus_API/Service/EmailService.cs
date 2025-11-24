@@ -169,7 +169,7 @@ namespace gus_API.Service
 
         public async Task SendPasswordResetEmailAsync(string email, string token)
         {
-            var link = $"https://localhost:7204/reset-password?token={token}";
+            var link = $"http://localhost:7204/reset-password?token={token}";
             var subject = "🔄 Сброс пароля";
             var body = $@"<!DOCTYPE html>
 <html lang=""ru"">

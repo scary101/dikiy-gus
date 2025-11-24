@@ -70,18 +70,27 @@ namespace gus_API.Service
             };
         }
 
-        public async Task<List<AccrualDto>> GetWalletTransactionsAsync()
+        public async Task<List<AccrualDto>> GetWalletTransactionsAsync(DateTime? dateFrom = null, DateTime? dateTo = null)
         {
             var user = await _userService.GetCurrentEntrepreneurAsync();
             if (user == null) throw new InvalidOperationException("Пользователь не авторизован");
 
             var wallet = await _context.Wallets
                 .Include(w => w.Accruals)
+                    .ThenInclude(a => a.Order)
                 .FirstOrDefaultAsync(w => w.EntrepreneurId == user.Id);
 
             if (wallet == null) throw new InvalidOperationException("Кошелек не найден");
 
-            return wallet.Accruals
+            var accruals = wallet.Accruals.AsQueryable();
+
+            if (dateFrom.HasValue)
+                accruals = accruals.Where(a => a.Order != null && a.Order.CreatedAt >= dateFrom.Value);
+
+            if (dateTo.HasValue)
+                accruals = accruals.Where(a => a.Order != null && a.Order.CreatedAt <= dateTo.Value);
+            var debug = wallet.Accruals.ToList();
+            return accruals
                 .Select(a => new AccrualDto
                 {
                     Id = a.Id,
@@ -89,12 +98,13 @@ namespace gus_API.Service
                     Amount = a.Amount,
                     Commission = a.Commission ?? 0,
                     Payout = a.Payout ?? 0,
-                    CreatedAt = a.Order?.CreatedAt ?? DateTime.Now
+                    CreatedAt = (DateTime)a.Order.CreatedAt
                 })
                 .OrderByDescending(a => a.CreatedAt)
                 .ToList();
         }
 
- 
+
+
     }
 }

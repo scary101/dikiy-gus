@@ -99,9 +99,5 @@ namespace gus_API.Service
 
             return completedOrder != null;
         }
-
-
-
-
     }
 }

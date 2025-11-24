@@ -77,6 +77,7 @@ namespace gus_API.Service
                 .Include(i => i.Characteristic)
                 .Select(i => new CharacteristicDto
                 {
+                    Id = i.Id,
                     Name = i.Characteristic.Name,
                     Unit = i.Characteristic.Unit
                 })

@@ -65,7 +65,7 @@ namespace gus_API.Service
                 House = model.House,
                 Apartment = model.Apartment
             };
-
+            address.IsActive = true;
             _context.Addresses.Add(address);
             await _context.SaveChangesAsync();
 

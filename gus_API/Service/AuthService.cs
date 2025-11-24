@@ -112,6 +112,7 @@ namespace gus_API.Service
 
         public async Task ResetPasswordAsync(ResetPasswordDto model)
         {
+            model.Token = model.Token.Replace(" ", "+");
             var tokenRecord = await _context.PasswordResets
                 .FirstOrDefaultAsync(t => t.Token == model.Token);
 

@@ -116,28 +116,42 @@ namespace gus_API.Service
         public async Task UpdateOrderStatus(int orderId, OrderStatusEnum newStatus)
         {
             var user = await _userService.GetCurrentUserAsync();
+            
 
             var order = await _context.Orders.FirstOrDefaultAsync(o => o.Id == orderId)
                 ?? throw new InvalidOperationException("Заказ не найден");
 
-            var currentStatus = (OrderStatusEnum)order.StatusId;
-
-            CheckStatusTransition((RoleEnum)user.RoleId, currentStatus, newStatus);
-
-            order.StatusId = (int)newStatus;
-            order.UpdatedAt = DateTime.Now;
-
-            await _context.SaveChangesAsync();
-
-            if (newStatus == OrderStatusEnum.Завершен)
+            if (newStatus == OrderStatusEnum.Отменен)
             {
-                order = await _context.Orders
-                    .Include(o => o.OrderItems)
-                        .ThenInclude(oi => oi.Product)
-                    .FirstOrDefaultAsync(o => o.Id == orderId);
-
-                await _walletService.AddAccrualsForCompletedOrderAsync(order);
+                if (order.StatusId == (int)OrderStatusEnum.Создан || order.StatusId == (int)OrderStatusEnum.Собран || order.StatusId == (int)OrderStatusEnum.ПринятНаСкладе)
+                {
+                    order.StatusId = (int)OrderStatusEnum.Отменен;
+                    await _context.SaveChangesAsync();
+                }
             }
+            else
+            {
+                var currentStatus = (OrderStatusEnum)order.StatusId;
+
+                CheckStatusTransition((RoleEnum)user.RoleId, currentStatus, newStatus);
+
+                order.StatusId = (int)newStatus;
+                order.UpdatedAt = DateTime.Now;
+
+                await _context.SaveChangesAsync();
+
+                if (newStatus == OrderStatusEnum.Завершен)
+                {
+                    order = await _context.Orders
+                        .Include(o => o.OrderItems)
+                            .ThenInclude(oi => oi.Product)
+                        .FirstOrDefaultAsync(o => o.Id == orderId);
+
+                    await _walletService.AddAccrualsForCompletedOrderAsync(order);
+                }
+            }
+
+                
         }
 
 
@@ -226,7 +240,7 @@ namespace gus_API.Service
         {
             (OrderStatusEnum.ПереданВДоставку, OrderStatusEnum.Доставляется),
             (OrderStatusEnum.Доставляется, OrderStatusEnum.Завершен),
-            (OrderStatusEnum.Доставляется, OrderStatusEnum.Отменен) // 🚚 клиент отказался от заказа
+            (OrderStatusEnum.Доставляется, OrderStatusEnum.Отменен)
         },
         [RoleEnum.Админ] = new()
     };

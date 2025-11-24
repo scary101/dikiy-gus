@@ -1,6 +1,7 @@
 ﻿using gus_API.Models;
 using gus_API.Models.DTOs.AccountDTOs;
 using gus_API.Models.DTOs.AdminDTOs;
+using gus_API.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace gus_API.Service
@@ -9,17 +10,24 @@ namespace gus_API.Service
     {
         private readonly AppDbContext _context;
         private readonly EmailService _emailService;
+        private readonly SellerService _sellerService;
+        private readonly UserService _userService;
 
-        public AccountService(AppDbContext context, EmailService emailService)
+        public AccountService(AppDbContext context, EmailService emailService, SellerService sellerService, UserService userService)
         {
             _context = context;
             _emailService = emailService;
+            _sellerService = sellerService;
+            _userService = userService;
         }
         public async Task<List<AccountInfoDto>> GetAll()
         {
+            var user = _userService.GetCurrentUserId();
             var accounts = await _context.Users
                 .Include(i => i.Role)
+                .Where(u => u.Id != user)
                 .ToListAsync();
+            
 
             return accounts.Select(i => new AccountInfoDto
             {
@@ -71,9 +79,24 @@ namespace gus_API.Service
             {
                 user.IsActive = true;
             }
+            if(user.Isep == true)
+            {
+                await _sellerService.EnterEp(id);
+            }
 
             await _emailService.SendEmailBanEntry(user.Email, user.IsActive);
             await _context.SaveChangesAsync();
         }
+        public async Task<List<AccountStatDto>> GetStatRegister()
+        {
+            var users = await _context.Users.Where(u => u.RoleId == (int)RoleEnum.Клиент).ToListAsync();
+
+            return users.Select(i => new AccountStatDto
+            {
+                Id = i.Id,
+                RegisterDate = i.CreatedAt
+            }).ToList();
+        }
+        
     }
 }

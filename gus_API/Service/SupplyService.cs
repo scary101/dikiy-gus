@@ -49,8 +49,8 @@ namespace gus_API.Service
         }
         public async Task PutStatus(SupplyStatusDto model)
         {
-            var manager = await _userService.GetCurrentManagerId();
 
+            var manager = await _userService.GetCurrentManagerId();
             var supply = await _context.Supplies
                 .Include(s => s.SupplyItems)
                 .FirstOrDefaultAsync(i => i.Id == model.Supply_id);
@@ -62,7 +62,7 @@ namespace gus_API.Service
                 throw new InvalidOperationException("Поставка была завершнена");
 
             supply.StatusId = model.Status_id;
-
+            
             if (model.Status_id == 3)
             {
                 supply.ManagerId = manager;

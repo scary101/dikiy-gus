@@ -1,98 +1,158 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\",
+  "WorkspaceRootPath": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\reviewservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\reviewservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\backupservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\backupservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\controllers\\reviewcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\controllers\\reviewcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\catalogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\catalogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\controllers\\catalogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\controllers\\catalogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productcarddtos\\productdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productcarddtos\\productdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\models\\enums\\orderstatusenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\enums\\orderstatusenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\favoriteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\favoriteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productcarddtos\\productcardepdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productcarddtos\\productcardepdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productcarddtos\\productcarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productcarddtos\\productcarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\supplyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\supplyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\models\\enums\\supplystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\enums\\supplystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\models\\dtos\\entrepreneurdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\entrepreneurdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\sellerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\sellerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\sellerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\profileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\catalogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\catalogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\pdfservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\pdfservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\controllers\\supplycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\controllers\\supplycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\supplyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\supplyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\controllers\\catalogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\controllers\\catalogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\gus_api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\gus_api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\accountdtos\\adminregisterdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\accountdtos\\adminregisterdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\enums\\supplystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\enums\\supplystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\enums\\orderstatusenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\enums\\orderstatusenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productcarddtos\\productdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productcarddtos\\productdetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productcarddtos\\productcardepdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productcarddtos\\productcardepdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productcarddtos\\productcarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productcarddtos\\productcarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productcarddtos\\cartcarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productcarddtos\\cartcarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\entrepreneurdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\entrepreneurdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\adressdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\adressdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\userdetailsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\userdetailsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\accountdtos\\accountinfodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\accountdtos\\accountinfodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\walletservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\walletservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\profileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\profileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\service\\auditservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\auditservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\favoriteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\favoriteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\source\\repos\\dikiy-gus\\gus_api\\models\\address.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\address.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\service\\characteristicservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\service\\characteristicservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\characteristicdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\characteristicdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|c:\\users\\meloc\\desktop\\itog\\dikiy-gus\\gus_api\\models\\dtos\\productdtos\\productcharacteristiccreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D534CC9-7A19-4986-B19A-CC08DEE1EB4F}|gus_API\\gus_API.csproj|solutionrelative:gus_api\\models\\dtos\\productdtos\\productcharacteristiccreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -102,7 +162,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Bookmark",
@@ -110,293 +170,461 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ReviewController.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Controllers\\ReviewController.cs",
-              "RelativeDocumentMoniker": "gus_API\\Controllers\\ReviewController.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Controllers\\ReviewController.cs",
-              "RelativeToolTip": "gus_API\\Controllers\\ReviewController.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAowD8AAAAJAAAAAAAAAA==",
+              "DocumentIndex": 8,
+              "Title": "PdfService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\PdfService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\PdfService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\PdfService.cs",
+              "RelativeToolTip": "gus_API\\Service\\PdfService.cs",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAowI4AAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-31T10:33:14.263Z",
+              "WhenOpened": "2025-11-24T03:04:04.35Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ProductService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\ProductService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\ProductService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\ProductService.cs",
+              "RelativeToolTip": "gus_API\\Service\\ProductService.cs",
+              "ViewState": "AgIAAOEAAAAAAAAAAAAQwPAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T13:50:36.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\AuthService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\AuthService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\AuthService.cs",
+              "RelativeToolTip": "gus_API\\Service\\AuthService.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAvwG8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T09:38:21.103Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\AccountService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\AccountService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\AccountService.cs",
+              "RelativeToolTip": "gus_API\\Service\\AccountService.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAawBgAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T13:38:16.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CatalogService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\CatalogService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\CatalogService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\CatalogService.cs",
+              "RelativeToolTip": "gus_API\\Service\\CatalogService.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAowFAAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T14:28:35.639Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ProductCardDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T13:32:15.348Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "SupplyController.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\SupplyController.cs",
+              "RelativeDocumentMoniker": "gus_API\\Controllers\\SupplyController.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\SupplyController.cs",
+              "RelativeToolTip": "gus_API\\Controllers\\SupplyController.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAIwGQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T14:27:41.489Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SupplyService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\SupplyService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\SupplyService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\SupplyService.cs",
+              "RelativeToolTip": "gus_API\\Service\\SupplyService.cs",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAcwJoAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T04:43:14.906Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Program.cs",
+              "RelativeDocumentMoniker": "gus_API\\Program.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Program.cs",
+              "RelativeToolTip": "gus_API\\Program.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAowF4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-24T02:00:25.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SellerService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\SellerService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\SellerService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\SellerService.cs",
+              "RelativeToolTip": "gus_API\\Service\\SellerService.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAowEgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T13:34:55.037Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "ReviewService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\ReviewService.cs",
-              "RelativeDocumentMoniker": "gus_API\\Service\\ReviewService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\ReviewService.cs",
-              "RelativeToolTip": "gus_API\\Service\\ReviewService.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAAAYwEMAAAA5AAAAAAAAAA==",
+              "Title": "BackupService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\BackupService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\BackupService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\BackupService.cs",
+              "RelativeToolTip": "gus_API\\Service\\BackupService.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwBgAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-31T10:23:51.088Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "OrderService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\OrderService.cs",
-              "RelativeDocumentMoniker": "gus_API\\Service\\OrderService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\OrderService.cs",
-              "RelativeToolTip": "gus_API\\Service\\OrderService.cs",
-              "ViewState": "AgIAAFwAAAAAAAAAAAAwwIcAAAA2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-31T09:53:05.09Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "FavoriteService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\FavoriteService.cs",
-              "RelativeDocumentMoniker": "gus_API\\Service\\FavoriteService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\FavoriteService.cs",
-              "RelativeToolTip": "gus_API\\Service\\FavoriteService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-31T08:41:39.2Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ProductDetailDto.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
-              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
-              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAhwCIAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-31T08:08:48.114Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "ProductCardEpDto.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
-              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
-              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T07:31:09.44Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "CatalogController.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Controllers\\CatalogController.cs",
-              "RelativeDocumentMoniker": "gus_API\\Controllers\\CatalogController.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Controllers\\CatalogController.cs",
-              "RelativeToolTip": "gus_API\\Controllers\\CatalogController.cs",
-              "ViewState": "AgIAABsAAAAAAAAAAAAowD8AAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T06:22:59.471Z",
+              "WhenOpened": "2025-11-23T15:44:04.042Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "CatalogService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\CatalogService.cs",
-              "RelativeDocumentMoniker": "gus_API\\Service\\CatalogService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\CatalogService.cs",
-              "RelativeToolTip": "gus_API\\Service\\CatalogService.cs",
-              "ViewState": "AgIAALoAAAAAAAAAAAAgwMgAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T06:19:35.651Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "ProductCardDto.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
-              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
-              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T06:19:00.458Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "SupplyService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\SupplyService.cs",
-              "RelativeDocumentMoniker": "gus_API\\Service\\SupplyService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\SupplyService.cs",
-              "RelativeToolTip": "gus_API\\Service\\SupplyService.cs",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAowDcAAABDAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T19:57:27.641Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "SupplyStatus.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\Enums\\SupplyStatus.cs",
-              "RelativeDocumentMoniker": "gus_API\\Models\\Enums\\SupplyStatus.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\Enums\\SupplyStatus.cs",
-              "RelativeToolTip": "gus_API\\Models\\Enums\\SupplyStatus.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T19:55:05.637Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Program.cs",
-              "RelativeDocumentMoniker": "gus_API\\Program.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Program.cs",
-              "RelativeToolTip": "gus_API\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T19:53:27.264Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "OrderStatusEnum.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\Enums\\OrderStatusEnum.cs",
-              "RelativeDocumentMoniker": "gus_API\\Models\\Enums\\OrderStatusEnum.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\Enums\\OrderStatusEnum.cs",
-              "RelativeToolTip": "gus_API\\Models\\Enums\\OrderStatusEnum.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-31T09:56:59.923Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "ProductDto.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
-              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
-              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-27T19:35:06.603Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "gus_API\\Controllers\\AuthController.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "gus_API\\Controllers\\AuthController.cs",
-              "ViewState": "AgIAAFAAAAAAAAAAAAAcwHYAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T21:00:39.529Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
               "Title": "EmailService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\EmailService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\EmailService.cs",
               "RelativeDocumentMoniker": "gus_API\\Service\\EmailService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\EmailService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\EmailService.cs",
               "RelativeToolTip": "gus_API\\Service\\EmailService.cs",
-              "ViewState": "AgIAAHEBAAAAAAAAAAAkwIkBAAAkAAAAAAAAAA==",
+              "ViewState": "AgIAAJsAAAAAAAAAAAAwwKsAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T20:14:16.377Z"
+              "WhenOpened": "2025-11-24T05:20:48.208Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "AuthService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\AuthService.cs",
-              "RelativeDocumentMoniker": "gus_API\\Service\\AuthService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\AuthService.cs",
-              "RelativeToolTip": "gus_API\\Service\\AuthService.cs",
-              "ViewState": "AgIAAEsAAAAAAAAAAAAYwIgAAAAsAAAAAAAAAA==",
+              "DocumentIndex": 9,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\UserService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\UserService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\UserService.cs",
+              "RelativeToolTip": "gus_API\\Service\\UserService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T20:37:10.453Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-24T03:37:48.906Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "EntrepreneurDto.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\EntrepreneurDto.cs",
-              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\EntrepreneurDto.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\DTOs\\EntrepreneurDto.cs",
-              "RelativeToolTip": "gus_API\\Models\\DTOs\\EntrepreneurDto.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAAkwCYAAAAEAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "CartService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\CartService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\CartService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\CartService.cs",
+              "RelativeToolTip": "gus_API\\Service\\CartService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAQwCQAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T20:33:28.697Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "SellerService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\SellerService.cs",
-              "RelativeDocumentMoniker": "gus_API\\Service\\SellerService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\SellerService.cs",
-              "RelativeToolTip": "gus_API\\Service\\SellerService.cs",
-              "ViewState": "AgIAAFAAAAAAAAAAAAAwwHcAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T18:43:16.98Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-24T00:06:42.718Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 22,
-              "Title": "Address.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\Address.cs",
-              "RelativeDocumentMoniker": "gus_API\\Models\\Address.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Models\\Address.cs",
-              "RelativeToolTip": "gus_API\\Models\\Address.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAQAAAAAAAAAA==",
+              "Title": "ProductDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductDto.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAQwBwAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T17:58:04.515Z"
+              "WhenOpened": "2025-11-22T14:32:50.304Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "AuditService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\AuditService.cs",
-              "RelativeDocumentMoniker": "gus_API\\Service\\AuditService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\AuditService.cs",
-              "RelativeToolTip": "gus_API\\Service\\AuditService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAA5AAAAAAAAAA==",
+              "DocumentIndex": 30,
+              "Title": "UserDetailsDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\UserDetailsDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\UserDetailsDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\UserDetailsDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\UserDetailsDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T17:44:05.475Z"
+              "WhenOpened": "2025-11-23T12:28:42.662Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "ProfileService.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\ProfileService.cs",
-              "RelativeDocumentMoniker": "gus_API\\Service\\ProfileService.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Service\\ProfileService.cs",
-              "RelativeToolTip": "gus_API\\Service\\ProfileService.cs",
-              "ViewState": "AgIAAHsAAAAAAAAAAAA3wKEAAAAIAAAAAAAAAA==",
+              "DocumentIndex": 29,
+              "Title": "AdressDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\AdressDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\AdressDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\AdressDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\AdressDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T17:40:11.094Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-23T12:35:15.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "OrderService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\OrderService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\OrderService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\OrderService.cs",
+              "RelativeToolTip": "gus_API\\Service\\OrderService.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAswIEAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T12:44:38.093Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "gus_API.csproj",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\gus_API.csproj",
+              "RelativeDocumentMoniker": "gus_API\\gus_API.csproj",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\gus_API.csproj",
+              "RelativeToolTip": "gus_API\\gus_API.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-24T01:37:36.562Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CatalogController.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\CatalogController.cs",
+              "RelativeDocumentMoniker": "gus_API\\Controllers\\CatalogController.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\CatalogController.cs",
+              "RelativeToolTip": "gus_API\\Controllers\\CatalogController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T16:23:39.033Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "EntrepreneurDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\EntrepreneurDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\EntrepreneurDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\EntrepreneurDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\EntrepreneurDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T13:01:54.317Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "gus_API\\Controllers\\CartController.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\CartController.cs",
+              "RelativeToolTip": "gus_API\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAawBYAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-24T00:10:53.237Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "CartCardDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\CartCardDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\CartCardDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\CartCardDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\CartCardDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T13:32:14.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "AdminRegisterDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\AccountDTOs\\AdminRegisterDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\AccountDTOs\\AdminRegisterDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\AccountDTOs\\AdminRegisterDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\AccountDTOs\\AdminRegisterDto.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAA9wBIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T15:29:34.723Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\AppDbContext.cs",
+              "RelativeToolTip": "gus_API\\Models\\AppDbContext.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAIAwwEcAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T13:52:56.971Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 19,
-              "Title": "ProfileController.cs",
-              "DocumentMoniker": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Controllers\\ProfileController.cs",
-              "RelativeDocumentMoniker": "gus_API\\Controllers\\ProfileController.cs",
-              "ToolTip": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\Controllers\\ProfileController.cs",
-              "RelativeToolTip": "gus_API\\Controllers\\ProfileController.cs",
-              "ViewState": "AgIAAGkAAAAAAAAAAAAgwIAAAAAIAAAAAAAAAA==",
+              "Title": "SupplyStatus.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\Enums\\SupplyStatus.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\Enums\\SupplyStatus.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\Enums\\SupplyStatus.cs",
+              "RelativeToolTip": "gus_API\\Models\\Enums\\SupplyStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T17:40:04.1Z"
+              "WhenOpened": "2025-11-23T14:46:43.004Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "OrderStatusEnum.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\Enums\\OrderStatusEnum.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\Enums\\OrderStatusEnum.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\Enums\\OrderStatusEnum.cs",
+              "RelativeToolTip": "gus_API\\Models\\Enums\\OrderStatusEnum.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T12:41:50.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ProductCardEpDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductCardEpDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T13:32:16.129Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "gus_API\\Controllers\\ProductController.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "gus_API\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAcwGcAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T13:50:42.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ProductDetailDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCardDTOs\\ProductDetailDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T13:32:16.849Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "gus_API\\Controllers\\OrderController.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "gus_API\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T12:53:48Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "AccountInfoDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\AccountDTOs\\AccountInfoDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\AccountDTOs\\AccountInfoDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\AccountDTOs\\AccountInfoDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\AccountDTOs\\AccountInfoDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-23T12:28:24.411Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "WalletService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\WalletService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\WalletService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\WalletService.cs",
+              "RelativeToolTip": "gus_API\\Service\\WalletService.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAiwF8AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T21:38:15.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "FavoriteService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\FavoriteService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\FavoriteService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\FavoriteService.cs",
+              "RelativeToolTip": "gus_API\\Service\\FavoriteService.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAowD4AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T19:07:56.515Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "ProfileService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\ProfileService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\ProfileService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\ProfileService.cs",
+              "RelativeToolTip": "gus_API\\Service\\ProfileService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAUwBMAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T19:02:04.577Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "CharacteristicDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\CharacteristicDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\CharacteristicDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\CharacteristicDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\CharacteristicDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T14:42:51.348Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "CharacteristicService.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\CharacteristicService.cs",
+              "RelativeDocumentMoniker": "gus_API\\Service\\CharacteristicService.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Service\\CharacteristicService.cs",
+              "RelativeToolTip": "gus_API\\Service\\CharacteristicService.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAwwE8AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T14:42:26.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "ProductCharacteristicCreateDto.cs",
+              "DocumentMoniker": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCharacteristicCreateDto.cs",
+              "RelativeDocumentMoniker": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCharacteristicCreateDto.cs",
+              "ToolTip": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\Models\\DTOs\\ProductDTOs\\ProductCharacteristicCreateDto.cs",
+              "RelativeToolTip": "gus_API\\Models\\DTOs\\ProductDTOs\\ProductCharacteristicCreateDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T14:33:25.475Z"
             }
           ]
         }

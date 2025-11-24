@@ -4,17 +4,25 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System.Security.Claims;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// DbContext
+// ------------------------------
+// Database
+// ------------------------------
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Контроллеры
+// ------------------------------
+// Controllers
+// ------------------------------
 builder.Services.AddControllers();
 
-// JWT
+// ------------------------------
+// JWT Authentication
+// ------------------------------
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -22,20 +30,37 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         {
             ValidateIssuer = true,
             ValidIssuer = Token.ISSUER,
+
             ValidateAudience = true,
             ValidAudience = Token.AUDIENCE,
+
             ValidateLifetime = true,
+
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = Token.GetSymmetricSecurityKey(),
-            ClockSkew = TimeSpan.Zero
+
+            ClockSkew = TimeSpan.Zero,
+
+            // --- КРИТИЧЕСКИ ВАЖНО: включает роль ClaimTypes.Role ---
+            RoleClaimType = ClaimTypes.Role
         };
     });
 
+// ------------------------------
+// Authorization
+// ------------------------------
+builder.Services.AddAuthorization();
+
+// ------------------------------
 // Swagger
+// ------------------------------
 builder.Services.AddEndpointsApiExplorer();
+
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Gus API", Version = "v1" });
+
+    c.EnableAnnotations();
 
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
@@ -61,21 +86,26 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+// ------------------------------
+// CORS
+// ------------------------------
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll",
-        policy =>
-        {
-            policy.AllowAnyOrigin()
-                  .AllowAnyHeader()
-                  .AllowAnyMethod();
-        });
+    options.AddPolicy("BlazorPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:7204")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
 });
 
 
+// ------------------------------
+// DI Services
+// ------------------------------
 builder.Services.AddHttpContextAccessor();
 
-// DI
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<BlockService>();
 builder.Services.AddScoped<EmailService>();
@@ -99,17 +129,15 @@ builder.Services.AddScoped<ReviewService>();
 builder.Services.AddScoped<AuditService>();
 builder.Services.AddScoped<BackupService>();
 builder.Services.AddScoped<ImportService>();
+builder.Services.AddScoped<ImpExpDataService>();
+builder.WebHost.UseUrls("http://0.0.0.0:7027");
 
-builder.Services.AddSwaggerGen(c =>
-{
-    c.EnableAnnotations();
-});
-
-
+// ------------------------------
+// Build app
+// ------------------------------
 var app = builder.Build();
-app.UseCors("AllowAll");
 
-// Middleware pipeline
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -119,10 +147,17 @@ if (app.Environment.IsDevelopment())
         c.RoutePrefix = "swagger";
     });
 }
+
 app.UseStaticFiles();
+
 app.UseRouting();
+
+// JWT + Roles
+app.UseCors("BlazorPolicy");
+
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapControllers();
+
+app.MapControllers().RequireCors("BlazorPolicy");
 
 app.Run();

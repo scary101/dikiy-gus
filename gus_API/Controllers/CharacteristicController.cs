@@ -1,5 +1,6 @@
 ﻿using gus_API.Models.DTOs.ProductDTOs;
 using gus_API.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace gus_API.Controllers
@@ -14,6 +15,7 @@ namespace gus_API.Controllers
         {
             _service = service;
         }
+        [Authorize(Roles = "Admin")]
         [HttpPost("add")]
         public async Task<IActionResult> AddCharacteristic([FromBody] CharacteristicDto model)
         {
@@ -35,7 +37,7 @@ namespace gus_API.Controllers
                 return StatusCode(500, new { error = "Внутренняя ошибка сервера" });
             }
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost("add-depend")]
         public async Task<IActionResult> AddDepend([FromBody] DependCharacterCategoryDto model)
         {

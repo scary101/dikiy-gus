@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ACL/sIRrQDY=",
+  "dgSpecHash": "nf980xFoiuc=",
   "success": true,
-  "projectFilePath": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\gus_API.csproj",
+  "projectFilePath": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\gus_API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\meloc\\.nuget\\packages\\bouncycastle.cryptography\\2.4.0\\bouncycastle.cryptography.2.4.0.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
@@ -42,6 +42,7 @@
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.identitymodel.tokens\\8.14.0\\microsoft.identitymodel.tokens.8.14.0.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\microsoft.openapi\\1.6.25\\microsoft.openapi.1.6.25.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\mono.texttemplating\\3.0.0\\mono.texttemplating.3.0.0.nupkg.sha512",
+    "C:\\Users\\meloc\\.nuget\\packages\\morelinq\\4.4.0\\morelinq.4.4.0.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\npgsql\\9.0.3\\npgsql.9.0.3.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\npgsql.entityframeworkcore.postgresql\\9.0.4\\npgsql.entityframeworkcore.postgresql.9.0.4.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\scrutor\\3.3.0\\scrutor.3.3.0.nupkg.sha512",
@@ -72,9 +73,9 @@
       "code": "NU1701",
       "level": "Warning",
       "message": "Пакет \"iTextSharp 5.5.13.4\" был восстановлен с помощью \".NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1\", а не целевой платформы проекта \"net9.0\". Этот пакет может быть не полностью совместим с вашим проектом.",
-      "projectPath": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\gus_API.csproj",
+      "projectPath": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\gus_API.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\meloc\\source\\repos\\dikiy-gus\\gus_API\\gus_API.csproj",
+      "filePath": "C:\\Users\\meloc\\Desktop\\itog\\dikiy-gus\\gus_API\\gus_API.csproj",
       "libraryId": "iTextSharp",
       "targetGraphs": [
         "net9.0"

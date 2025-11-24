@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace gus_API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class CartController : ControllerBase
@@ -15,7 +16,6 @@ namespace gus_API.Controllers
         {
             _cartService = cartService;
         }
-
 
         [HttpPost("add/{productId}")]
         public async Task<IActionResult> AddCart(int productId)

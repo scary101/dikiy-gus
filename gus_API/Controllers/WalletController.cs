@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
+
 [Route("api/[controller]")]
 [ApiController]
 
@@ -22,9 +23,10 @@ public class WalletController : ControllerBase
     }
 
     [HttpGet("transactions")]
-    public async Task<IActionResult> GetTransactions()
+    public async Task<IActionResult> GetTransactions([FromQuery] DateTime? dateFrom, [FromQuery] DateTime? dateTo)
     {
-        var transactions = await _walletService.GetWalletTransactionsAsync();
+        var transactions = await _walletService.GetWalletTransactionsAsync(dateFrom, dateTo);
         return Ok(transactions);
     }
+
 }

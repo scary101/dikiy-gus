@@ -17,7 +17,7 @@ namespace gus_API.Controllers
         [HttpGet("main")]
         public async Task<ActionResult<List<ProductCardDto>>> GetMainPageCards(
             [FromQuery] int pageNumber = 1,
-            [FromQuery] int pageSize = 20)
+            [FromQuery] int pageSize = 10)
         {
             try
             {
@@ -35,7 +35,7 @@ namespace gus_API.Controllers
         public async Task<IActionResult> GetByCategory(
             int categoryId,
             [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 20,
+            [FromQuery] int pageSize = 10,
             [FromQuery] string? filter = null,
             [FromQuery] string sortBy = "id")
         {
@@ -47,7 +47,7 @@ namespace gus_API.Controllers
         public async Task<IActionResult> GetByQuery(
             [FromQuery] string query,
             [FromQuery] int page = 1,
-            [FromQuery] int pageSize = 20,
+            [FromQuery] int pageSize = 10,
             [FromQuery] string sortBy = "id")
         {
             var products = await _catalogService.GetByQuery(query, page, pageSize, sortBy);
@@ -67,5 +67,6 @@ namespace gus_API.Controllers
             var product = await _catalogService.GetProductDetailsAsync(productId);
             return Ok(product);
         }
+
     }
 }

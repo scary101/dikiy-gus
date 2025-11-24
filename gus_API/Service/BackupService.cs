@@ -22,16 +22,15 @@ namespace gus_API.Service
 
             var startInfo = new ProcessStartInfo
             {
-                FileName = @"C:\Program Files\PostgreSQL\17\bin\pg_dump.exe",
-
+                FileName = "pg_dump", 
                 Arguments = $"-U {_dbUser} -h {_dbHost} -F c -b -v -f \"{backupPath}\" {_dbName}",
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
-
             startInfo.EnvironmentVariables["PGPASSWORD"] = _dbPassword;
+
 
             using var process = new Process { StartInfo = startInfo };
             process.Start();
@@ -55,27 +54,35 @@ namespace gus_API.Service
         {
             _userService.CheckAdmin();
             var tempPath = Path.GetTempFileName();
-            using var stream = File.Create(tempPath);
-            await backupFile.CopyToAsync(stream);
-
-            var process = new Process
+            try
             {
-                StartInfo = new ProcessStartInfo
-                {
-                    FileName = "pg_restore",
-                    Arguments = $"-U {_dbUser} -h {_dbHost} -d {_dbName} -v \"{tempPath}\"",
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true,
-                    UseShellExecute = false,
-                    Environment =
-                {
-                    ["PGPASSWORD"] = "your_password"
-                }
-                }
-            };
+                await using var stream = File.Create(tempPath);
+                await backupFile.CopyToAsync(stream);
 
-            process.Start();
-            await process.WaitForExitAsync();
+                var process = new Process
+                {
+                    StartInfo = new ProcessStartInfo
+                    {
+                        FileName = "pg_restore",
+                        Arguments = $"-U {_dbUser} -h {_dbHost} -d {_dbName} -v \"{tempPath}\"",
+                        RedirectStandardOutput = true,
+                        RedirectStandardError = true,
+                        UseShellExecute = false,
+                        Environment =
+            {
+                ["PGPASSWORD"] = "super"
+            }
+                    }
+                };
+
+                process.Start();
+                await process.WaitForExitAsync();
+            }
+            finally
+            {
+                File.Delete(tempPath);
+            }
+
         }
     }
 

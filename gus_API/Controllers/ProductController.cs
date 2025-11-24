@@ -1,5 +1,6 @@
 ﻿using gus_API.Models.DTOs.ProductDTOs;
 using gus_API.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace gus_API.Controllers
@@ -14,7 +15,6 @@ namespace gus_API.Controllers
         {
             _service = service;
         }
-
 
         [HttpPost("add")]
         public async Task<IActionResult> AddProduct([FromForm] ProductCreateDto model)
@@ -58,7 +58,7 @@ namespace gus_API.Controllers
                 return StatusCode(500, new { error = "Ошибка при изменении товара" });
             }
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpGet("all")]
         public async Task<IActionResult> GetAllProducts()
         {
@@ -72,7 +72,6 @@ namespace gus_API.Controllers
                 return StatusCode(500, new { error = "Ошибка при получении списка товаров" });
             }
         }
-
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetProductById(int id)
         {
@@ -91,6 +90,7 @@ namespace gus_API.Controllers
                 return StatusCode(500, new { error = "Ошибка при получении товара" });
             }
         }
+        
         [HttpGet("byep")]
         public async Task<IActionResult> GetProductsByEp()
         {
@@ -98,6 +98,19 @@ namespace gus_API.Controllers
             {
                 var products = await _service.GetProductsByEp();
                 return Ok(products);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { ex.Message });
+            }
+        }
+        [HttpDelete("delete/{id}")]
+        public async Task<IActionResult> DeleteProduct(int id)
+        {
+            try
+            {
+                await _service.DeleteProduct(id);
+                return Ok();
             }
             catch (Exception ex)
             {

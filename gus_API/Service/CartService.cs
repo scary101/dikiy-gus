@@ -18,9 +18,11 @@ namespace gus_API.Service
         public async Task AddCart(int productId)
         {
             var user = await _userService.GetCurrentUserAsync();
+            if (user == null)
+                throw new InvalidOperationException("Пользователь не найден или не авторизован");
 
             var product = await _context.Products.FindAsync(productId);
-            if (product == null || product.Stock <= 0 || product.IsActive == false || product.Stock == null )
+            if (product == null || product.Stock <= 0 || product.IsActive == false)
                 throw new InvalidOperationException("Товар не найден или закончился");
 
             var cartItem = await _context.Carts
@@ -28,6 +30,11 @@ namespace gus_API.Service
 
             if (cartItem != null)
             {
+                if (cartItem.Quantity >= product.Stock)
+                {
+                    return;
+                }
+                
                 cartItem.Quantity++;
             }
             else
@@ -43,6 +50,7 @@ namespace gus_API.Service
 
             await _context.SaveChangesAsync();
         }
+
 
         public async Task MinusCart(int productId)
         {

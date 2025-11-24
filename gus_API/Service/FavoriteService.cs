@@ -60,6 +60,7 @@ namespace gus_API.Service
                 Price = card.Price,
                 Stock = card.Stock,
                 Rating = card.Rating,
+                PhotoPath = card.PhotoPath,
                 ReviewsCount = card.ReviewsCount,
                 IsFavorite = user != null && favoriteProductIds.Contains(card.Id)
             }).ToList();

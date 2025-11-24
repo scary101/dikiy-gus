@@ -15,13 +15,16 @@ public class PdfService
 
     public byte[] GenerateSupplyPdf(SupplyDocumentDto dto)
     {
+        string fontPath = Path.Combine(AppContext.BaseDirectory, "wwwroot/fonts/ARIAL.TTF");
+        BaseFont baseFont = BaseFont.CreateFont(fontPath, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
         using var ms = new MemoryStream();
         var doc = new Document(PageSize.A4, 25, 25, 40, 40); // Увеличены отступы для официального вида
         PdfWriter.GetInstance(doc, ms);
         doc.Open();
 
         // Шрифты с поддержкой кириллицы
-        BaseFont baseFont = BaseFont.CreateFont("c:/windows/fonts/arial.ttf", BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+        
+
         var titleFont = new Font(baseFont, 16, Font.BOLD);
         var headerFont = new Font(baseFont, 12, Font.BOLD);
         var regularFont = new Font(baseFont, 10);
@@ -126,11 +129,12 @@ public class PdfService
         signatureTable.AddCell(new PdfPCell(new Phrase("____________________", regularFont)) { Border = Rectangle.NO_BORDER });
         doc.Add(signatureTable);
 
+ 
         // Универсальная печать (смещена правее)
         doc.Add(new Paragraph(" "));
         try
         {
-            string sealPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Seals", "sup_seal.png");
+            string sealPath = Path.Combine(AppContext.BaseDirectory, "wwwroot/Resources/Seals/sup_seal.png");
             if (File.Exists(sealPath))
             {
                 var sealTable = new PdfPTable(1) { WidthPercentage = 100 };
