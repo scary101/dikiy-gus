@@ -61,7 +61,10 @@
 .product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+	/* Show full image without cropping */
+	object-fit: contain;
+	object-position: center;
+	background: var(--card-bg);
 }
 
 .no-image {

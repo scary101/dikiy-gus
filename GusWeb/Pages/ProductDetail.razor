@@ -10,6 +10,8 @@
 @inject NavigationManager NavManager
 @inject IJSRuntime JSRuntime
 @inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
+@inject GusWeb.Service.CurrencyService CurrencyService
+@implements IDisposable
 
 <PageTitle>@(product?.Name ?? "Товар") - GusWeb</PageTitle>
 
@@ -82,7 +84,7 @@
 
                             <!-- Цена -->
                             <div class="product-price-section mb-4">
-                                <div class="product-price-large">@product.Price.ToString("N0") ₽</div>
+                                <div class="product-price-large">@CurrencyService.FormatPrice(product.Price)</div>
                                 @if (product.Stock.HasValue)
                                 {
                                     <div class="product-stock mt-2">
@@ -195,6 +197,13 @@
                                 </tbody>
                             </table>
                         </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="product-characteristics-section mb-4">
+                        <h2 class="h4 mb-3">Характеристики</h2>
+                        <div class="text-muted">Характеристики отсутствуют.</div>
                     </div>
                 }
 
@@ -320,12 +329,18 @@
 
     protected override async Task OnInitializedAsync()
     {
+        CurrencyService.CurrencyChanged += OnCurrencyChanged;
         await LoadProduct();
     }
 
     protected override async Task OnParametersSetAsync()
     {
         await LoadProduct();
+    }
+
+    private void OnCurrencyChanged(string currency)
+    {
+        StateHasChanged();
     }
 
     private async Task LoadProduct()
@@ -366,7 +381,7 @@
         if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
             return photoPath;
         
-        return $"https://localhost:7027{photoPath}";
+        return $"http://localhost:7027{photoPath}";
     }
 
     private async Task AddToCart()
@@ -476,5 +491,10 @@
             isSubmitting = false;
             StateHasChanged();
         }
+    }
+
+    public void Dispose()
+    {
+        CurrencyService.CurrencyChanged -= OnCurrencyChanged;
     }
 }

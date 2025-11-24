@@ -1,10 +1,10 @@
 ﻿/* Основной контейнер sidebar */
 .sidebar {
     position: sticky;
-    top: 80px; /* Высота хедера (20px padding + 60px logo + 15px padding) */
-    width: 220px;
-    height: calc(100vh - 80px);
-    max-height: calc(100vh - 80px);
+	top: 80px; /* Высота хедера (20px padding + 60px logo + 15px padding) */
+	width: clamp(200px, 18vw, 280px);
+	height: calc(100vh - 80px);
+	max-height: calc(100vh - 80px);
     background-color: #0b8a47;
     display: flex;
     flex-direction: column;
@@ -83,35 +83,34 @@
     max-height: calc(100vh - 80px);
 }
 
-/* Адаптивность */
-@media (max-width: 768px) {
-    .sidebar {
-        width: 180px;
-        position: relative;
-        top: 0;
-        height: auto;
-        max-height: none;
-        min-height: auto;
-    }
+/* Адаптивность и off-canvas для планшетов и ниже */
+@media (max-width: 992px) {
+	.sidebar {
+		position: fixed;
+		inset: 0 auto 0 0;
+		width: min(82vw, 320px);
+		height: 100vh;
+		max-height: 100vh;
+		border-radius: 0;
+		transform: translateX(-100%);
+		transition: transform 0.2s ease;
+	}
 
-    .menu-list li {
-        padding: 10px 12px;
-        font-size: 0.95rem;
-    }
+	body.sidebar-open .sidebar {
+		transform: translateX(0);
+	}
 
-    .logout-btn {
-        padding: 8px 12px;
-        font-size: 0.95rem;
-    }
-    
-    .col-12.col-md-3.col-lg-2 {
-        min-height: auto;
-    }
-    
-    .col-12.col-md-3.col-lg-2 .sidebar {
-        position: relative;
-        top: 0;
-        height: auto;
-        max-height: none;
-    }
+	.menu-list li {
+		padding: 12px 14px;
+		font-size: 1rem;
+	}
+
+	.logout-btn {
+		padding: 10px 14px;
+		font-size: 1rem;
+	}
+
+	.col-12.col-md-3.col-lg-2 {
+		min-height: auto;
+	}
 }

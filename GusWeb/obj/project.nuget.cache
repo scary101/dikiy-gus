@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "QjDNzUJn4zY=",
+  "dgSpecHash": "pb7GW4urmtc=",
   "success": true,
-  "projectFilePath": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\GusWeb.csproj",
+  "projectFilePath": "C:\\Users\\meloc\\Desktop\\itog\\GusWeb\\GusWeb\\GusWeb.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\meloc\\.nuget\\packages\\blazicons\\2.2.39\\blazicons.2.2.39.nupkg.sha512",
     "C:\\Users\\meloc\\.nuget\\packages\\blazicons.lucide\\1.13.35\\blazicons.lucide.1.13.35.nupkg.sha512",

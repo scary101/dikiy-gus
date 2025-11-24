@@ -115,8 +115,22 @@ namespace GusWeb.Client.ViewModels
         {
             await AddAuthHeaderAsync();
             var response = await _httpClient.GetAsync("api/product/byep");
-            response.EnsureSuccessStatusCode();
-            return await response.Content.ReadFromJsonAsync<List<ProductListDto>>() ?? new List<ProductListDto>();
+			if (response.StatusCode == System.Net.HttpStatusCode.Forbidden ||
+				response.StatusCode == System.Net.HttpStatusCode.NotFound)
+			{
+				// Нет прав или нет данных — возвращаем пустой список для показа заглушки
+				return new List<ProductListDto>();
+			}
+			response.EnsureSuccessStatusCode();
+			return await response.Content.ReadFromJsonAsync<List<ProductListDto>>() ?? new List<ProductListDto>();
+        }
+
+        /// <summary>Удаляет товар по идентификатору</summary>
+        public async Task<bool> DeleteProductAsync(int id)
+        {
+            await AddAuthHeaderAsync();
+            var response = await _httpClient.DeleteAsync($"api/product/delete/{id}");
+            return response.IsSuccessStatusCode;
         }
     }
 

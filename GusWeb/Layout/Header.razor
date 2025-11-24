@@ -1,9 +1,15 @@
 ﻿@inject NavigationManager NavManager
 @inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
 @inject GusWeb.Service.ThemeService ThemeService
+@inject GusWeb.Service.CurrencyService CurrencyService
+@inject IJSRuntime JS
+
 
 <header class="main-header">
     <div class="left-section">
+        <button class="sidebar-toggle" @onclick="ToggleSidebar" title="Меню">
+            <Blazicon Svg="Lucide.Menu" class="icon" />
+        </button>
         <div class="logo-circle" @onclick="NavigateHome">
             <img src="goose-logo.png" alt="Гусь" />
         </div>
@@ -27,6 +33,15 @@
     </div>
 
     <div class="right-section">
+        <div class="currency-selector">
+            <select value="@selectedCurrency" @onchange="OnCurrencyChangeAsync" class="currency-dropdown">
+                @foreach (var currency in CurrencyService.AvailableCurrencies)
+                {
+                    <option value="@currency">@CurrencyService.GetCurrencySymbol(currency) @currency</option>
+                }
+            </select>
+
+        </div>
         <button class="theme-toggle" @onclick="ToggleTheme" title="@(ThemeService.IsDarkMode ? "Светлая тема" : "Темная тема")">
             @if (ThemeService.IsDarkMode)
             {
@@ -36,6 +51,9 @@
             {
                 <Blazicon Svg="Lucide.Moon" class="icon" />
             }
+        </button>
+        <button class="help-toggle" @onclick="ShowHotkeysHelp" title="Горячие клавиши">
+            <Blazicon Svg="Lucide.CircleQuestionMark" class="icon" />
         </button>
         <div class="icon-button" @onclick="NavigateToFavorites">
             <Blazicon Svg="Lucide.Heart" class="icon" />
@@ -68,14 +86,28 @@
     private string displayName = "user";
     private bool isUserLoggedIn = false;
     private string searchQuery = "";
+    private string _selectedCurrency;
+    private string selectedCurrency
+    {
+        get => _selectedCurrency;
+        set => _selectedCurrency = value;
+    }
+
 
     protected override async Task OnInitializedAsync()
     {
         ThemeService.ThemeChanged += OnThemeChanged;
-        
+        CurrencyService.CurrencyChanged += OnCurrencyChanged;
+
+        await CurrencyService.InitializeAsync(JS);
+
+        _selectedCurrency = CurrencyService.CurrentCurrency;
+
         var user = await ProfileVM.GetProfileAsync();
         isUserLoggedIn = user != null;
-        displayName = isUserLoggedIn ? user.FirstName.Split(' ').First() : "user";
+        displayName = isUserLoggedIn && !string.IsNullOrWhiteSpace(user.FirstName)
+            ? user.FirstName.Split(' ')[0]
+            : "user";
     }
 
     private async Task ToggleTheme()
@@ -83,9 +115,45 @@
         await ThemeService.ToggleThemeAsync();
     }
 
+    private async Task ShowHotkeysHelp()
+    {
+        await JS.InvokeVoidAsync("hotkeys.showHelp");
+    }
+
+    private async Task ToggleSidebar()
+    {
+        await JS.InvokeVoidAsync("sidebar.toggle");
+    }
+
     private void OnThemeChanged(bool isDark)
     {
         StateHasChanged();
+    }
+
+    private async Task OnCurrencyChangeAsync(ChangeEventArgs e)
+    {
+        var newCurrency = e.Value?.ToString();
+        if (!string.IsNullOrEmpty(newCurrency) && newCurrency != selectedCurrency)
+        {
+            await CurrencyService.SetCurrencyAsync(newCurrency);
+            selectedCurrency = newCurrency;
+        }
+    }
+
+    private void OnCurrencyChanged(string currency)
+    {
+        _selectedCurrency = currency;
+        StateHasChanged();
+    }
+
+    private async Task OnCurrencyChangedAsync(ChangeEventArgs e)
+    {
+        if (e.Value != null)
+        {
+            string newCurrency = e.Value.ToString()!;
+            await CurrencyService.SetCurrencyAsync(newCurrency);
+            selectedCurrency = newCurrency;
+        }
     }
 
     private void NavigateToCatalog()

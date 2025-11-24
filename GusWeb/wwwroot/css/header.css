@@ -133,6 +133,26 @@
     gap: 30px; /* увеличение на 1.2 */
 }
 
+.sidebar-toggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: none;
+	background: transparent;
+	border-radius: 8px;
+	cursor: pointer;
+	color: var(--text-color);
+	transition: background 0.2s, transform 0.2s;
+	padding: 0;
+}
+
+.sidebar-toggle:hover {
+	background: var(--border-color);
+	transform: scale(1.05);
+}
+
 .icon-button {
     display: flex;
     flex-direction: column;
@@ -238,6 +258,53 @@
     height: 22px;
 }
 
+.help-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: none;
+	background: transparent;
+	border-radius: 8px;
+	cursor: pointer;
+	color: var(--text-color);
+	transition: background 0.2s, transform 0.2s;
+	padding: 0;
+}
+
+.help-toggle:hover {
+	background: var(--border-color);
+	transform: scale(1.1);
+}
+
+.currency-selector {
+    display: flex;
+    align-items: center;
+}
+
+.currency-dropdown {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    min-width: 80px;
+}
+
+.currency-dropdown:focus {
+    outline: none;
+    border-color: #0b8a47;
+    box-shadow: 0 0 0 2px rgba(11, 138, 71, 0.15);
+}
+
+.currency-dropdown:hover {
+    border-color: #0b8a47;
+}
+
 /* Адаптивность */
 @media (max-width: 1200px) {
     .main-header {
@@ -259,6 +326,9 @@
     .left-section {
         gap: 12px;
     }
+	.sidebar-toggle {
+		display: inline-flex;
+	}
 
     .logo-circle {
         width: 48px;

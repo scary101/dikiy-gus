@@ -25,7 +25,7 @@ body, html {
 
 .auth-container {
 	width: 100%;
-	min-height: 100vh;
+	min-height: 100dvh;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -33,8 +33,8 @@ body, html {
 }
 
 .wrapper {
-	width: 380px;
-	max-width: 95%;
+	/* от узкого телефона до комфортного десктопного модального */
+	width: clamp(320px, 90vw, 420px);
 	background: #fff;
 	border-radius: 16px;
 	padding: 40px 35px;
@@ -180,6 +180,35 @@ button {
 	}
 
 /* Адаптивность */
+@media (max-width: 992px) {
+	.wrapper {
+		padding: 34px 28px;
+	}
+
+	h2 {
+		font-size: 1.6rem;
+	}
+
+	.input-field input {
+		padding: 12px 12px;
+		font-size: 0.95rem;
+	}
+}
+
+@media (max-width: 768px) {
+	.auth-container {
+		padding: 16px;
+	}
+
+	.wrapper {
+		padding: 28px 22px;
+	}
+
+	.register {
+		font-size: 0.85rem;
+	}
+}
+
 @media (max-width: 480px) {
 	.wrapper {
 		padding: 30px 20px;

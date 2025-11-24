@@ -61,7 +61,8 @@ namespace GusWeb.Client.ViewModels
         {
             await AddAuthHeaderAsync();
             var response = await _httpClient.GetAsync($"api/supply/{id}/document/pdf");
-            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+			if (response.StatusCode == System.Net.HttpStatusCode.NotFound ||
+				response.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 return null;
             response.EnsureSuccessStatusCode();
             return await response.Content.ReadAsByteArrayAsync();

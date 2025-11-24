@@ -4,6 +4,8 @@
 @inject FavoritesViewModel FavoritesViewModel
 @inject NavigationManager NavManager
 @inject IJSRuntime JSRuntime
+@inject GusWeb.Service.CurrencyService CurrencyService
+@implements IDisposable
 
 <PageTitle>Избранное - GusWeb</PageTitle>
 <link href="css/favorites.css" rel="stylesheet" />
@@ -38,8 +40,8 @@
                         @foreach (var item in favoriteItems)
                         {
                             <div class="favorite-item">
-                                <div class="favorite-item-image" @onclick="() => NavigateToProduct(item.Id)">
-                                    <img src="@GetImageUrl(item.PhotoPath)" alt="@item.Name" />
+								<div class="favorite-item-image" @onclick="() => NavigateToProduct(item.Id)">
+									<img src="@GetImageUrl(item.PhotoPath)" alt="@item.Name" onerror="this.onerror=null;this.src='/goose-logo.png';" />
                                     @if (item.Rating.HasValue && item.Rating > 0)
                                     {
                                         <div class="item-rating">
@@ -65,7 +67,7 @@
                                     }
                                     
                                     <div class="favorite-item-price">
-                                        @item.Price.ToString("N0") ₽
+                                        @CurrencyService.FormatPrice(item.Price)
                                     </div>
                                     
                                     @if (item.Stock.HasValue)
@@ -128,6 +130,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        CurrencyService.CurrencyChanged += OnCurrencyChanged;
         await LoadFavorites();
     }
 
@@ -185,11 +188,21 @@
     {
         if (string.IsNullOrEmpty(photoPath))
             return "/goose-logo.png";
-        
+
         if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
             return photoPath;
-        
-        return $"https://localhost:7027{photoPath}";
+
+        return $"http://localhost:7027{photoPath}";
+    }
+
+    private void OnCurrencyChanged(string currency)
+    {
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        CurrencyService.CurrencyChanged -= OnCurrencyChanged;
     }
 }
 

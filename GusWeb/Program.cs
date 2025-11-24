@@ -33,13 +33,15 @@ builder.Services.AddScoped<DataViewModel>();
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<GusWeb.Service.ThemeService>();
+builder.Services.AddScoped<GusWeb.Service.CurrencyService>();
+builder.Services.AddScoped<GusWeb.Service.IRoutePermissionsService, GusWeb.Service.RoutePermissionsService>();
 
 builder.Services.AddScoped<AuthorizationMessageHandler>();
 
-builder.Services.AddScoped(sp => new HttpClient
-{
-    BaseAddress = new Uri("https://localhost:7027/")
-});
+
+builder.Services.AddScoped(sp =>
+    new HttpClient { BaseAddress = new Uri("http://localhost:7027") });
+
 
 
 await builder.Build().RunAsync();

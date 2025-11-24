@@ -142,7 +142,7 @@
         if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
             return photoPath;
         
-        return $"https://localhost:7027{photoPath}";
+        return $"http://localhost:7027{photoPath}";
     }
 }
 

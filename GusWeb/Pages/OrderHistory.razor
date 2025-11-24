@@ -1,8 +1,10 @@
 @page "/order-history"
 @inject GusWeb.Client.ViewModels.OrderViewModel OrderVM
 @inject NavigationManager NavManager
+@inject GusWeb.Service.CurrencyService CurrencyService
 @using GusWeb.Models.DTOs.OrderDTOs
 @using GusWeb.Models.Enums
+@implements IDisposable
 
 <link href="css/orders.css" rel="stylesheet" />
 
@@ -45,7 +47,7 @@
                             </div>
                             <div class="detail-row">
                                 <strong>Сумма заказа:</strong>
-                                <span class="order-total">@order.Total.ToString("N2") ₽</span>
+                                <span class="order-total">@CurrencyService.FormatPrice(order.Total)</span>
                             </div>
                         </div>
 
@@ -57,7 +59,7 @@
                                     <div class="item-row">
                                         <span class="item-name">@item.ProductName</span>
                                         <span class="item-quantity">@item.Quantity шт.</span>
-                                        <span class="item-price">@item.FinalPrice.ToString("N2") ₽</span>
+                                        <span class="item-price">@CurrencyService.FormatPrice(item.FinalPrice)</span>
                                     </div>
                                 }
                             </div>
@@ -75,6 +77,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        CurrencyService.CurrencyChanged += OnCurrencyChanged;
         await LoadOrders();
     }
 
@@ -106,6 +109,16 @@
             "Отменен" => "cancelled",
             _ => ""
         };
+    }
+
+    private void OnCurrencyChanged(string currency)
+    {
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        CurrencyService.CurrencyChanged -= OnCurrencyChanged;
     }
 }
 

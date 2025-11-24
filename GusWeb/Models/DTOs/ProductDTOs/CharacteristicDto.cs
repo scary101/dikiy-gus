@@ -4,6 +4,7 @@ namespace GusWeb.Models.DTOs.ProductDTOs
 {
     public class CharacteristicDto
     {
+        public int Id { get; set; }
         [Required(ErrorMessage = "Поле 'Name' обязательно для заполнения")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Длина названия должна быть от 2 до 100 символов")]
         public string Name { get; set; } = null!;

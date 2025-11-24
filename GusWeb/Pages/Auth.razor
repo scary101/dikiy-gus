@@ -57,8 +57,23 @@
     private async Task HandleRegister()
     {
         isLoading = true;
-        message = await AuthViewModel.RegisterUserAsync(registerModel);
-        isLoading = false;
+        try
+        {
+            message = await AuthViewModel.RegisterUserAsync(registerModel);
+
+            if (AuthViewModel.LastResponseSuccess)
+            {
+                // После успешной регистрации переходим к форме входа
+                SwitchTo(AuthStage.Login);
+                message = "Регистрация прошла успешно. Введите Email и пароль для входа.";
+                // Заполняем email, чтобы пользователю было удобнее
+                loginModel.Email = registerModel.Email;
+            }
+        }
+        finally
+        {
+            isLoading = false;
+        }
     }
 
     private async Task HandleVerify()

@@ -182,37 +182,7 @@
         }
     }
 
-    private void HandleAltN()
-    {
-        if (!showCreateModal && !showViewModal)
-        {
-            InvokeAsync(() => { OpenCreateSupplyModal(); StateHasChanged(); });
-        }
-    }
-
-    [JSInvokable]
-    public void HandleAltS()
-    {
-        if (showCreateModal && supplyItems.Any())
-        {
-            InvokeAsync(async () => { await CreateSupply(); StateHasChanged(); });
-        }
-    }
-
-    [JSInvokable]
-    public void HandleEscape()
-    {
-        if (showCreateModal)
-        {
-            CloseCreateModal();
-            StateHasChanged();
-        }
-        else if (showViewModal)
-        {
-            CloseViewModal();
-            StateHasChanged();
-        }
-    }
+	// Hotkeys handlers removed
 
     public async ValueTask DisposeAsync()
     {
@@ -317,10 +287,14 @@
                 var fileName = $"invoice_{supplyId}.pdf";
                 await JSRuntime.InvokeVoidAsync("downloadFile", fileName, pdfBytes, "application/pdf");
             }
+			else
+			{
+				await JSRuntime.InvokeVoidAsync("alert", "Накладная недоступна. Поставка должна быть завершена, либо у вас нет доступа.");
+			}
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Ошибка при скачивании файла: {ex.Message}");
+			await JSRuntime.InvokeVoidAsync("alert", "Не удалось загрузить накладную.");
         }
     }
 

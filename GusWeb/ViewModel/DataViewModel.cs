@@ -91,21 +91,6 @@ namespace GusWeb.Client.ViewModels
             return await response.Content.ReadAsByteArrayAsync();
         }
 
-        // POST api/backup/upload with backup file
-        public async Task<bool> RestoreBackupAsync(IBrowserFile file)
-        {
-            if (file == null) return false;
-            await AddAuthHeaderAsync();
-            using var content = new MultipartFormDataContent();
-            await using var stream = file.OpenReadStream(long.MaxValue);
-            var streamContent = new StreamContent(stream);
-            streamContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.ContentType ?? "application/octet-stream");
-            content.Add(streamContent, "file", file.Name ?? "backup.backup");
-
-            var response = await _httpClient.PostAsync("api/backup/upload", content);
-            return response.IsSuccessStatusCode;
-        }
-
     }
 }
 

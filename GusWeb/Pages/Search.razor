@@ -5,6 +5,8 @@
 @inject IJSRuntime JSRuntime
 @inject NavigationManager NavManager
 @inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
+@inject GusWeb.Service.CurrencyService CurrencyService
+@inject GusWeb.Client.ViewModels.FavoritesViewModel FavoriteVM
 @implements IDisposable
 @using Microsoft.AspNetCore.WebUtilities;
 
@@ -77,10 +79,10 @@
                             
                             <div class="product-info">
                                 <div class="product-price">
-                                    <span class="current-price">@product.Price.ToString("N0") ₽</span>
+                                    <span class="current-price">@CurrencyService.FormatPrice(product.Price)</span>
                                     @if (product.Price < 100)
                                     {
-                                        <span class="original-price">@((product.Price * 1.5m).ToString("N0")) ₽</span>
+                                        <span class="original-price">@CurrencyService.FormatPrice(product.Price * 1.5m)</span>
                                         <span class="discount-percent">-33%</span>
                                     }
                                 </div>
@@ -161,12 +163,14 @@
 </div>
 
 @code {
+
     private DotNetObjectReference<Search>? dotNetRef;
     private string? currentQuery;
 
     protected override async Task OnInitializedAsync()
     {
         dotNetRef = DotNetObjectReference.Create(this);
+        CurrencyService.CurrencyChanged += OnCurrencyChanged;
         await JSRuntime.InvokeVoidAsync("infiniteScroll.init", dotNetRef);
 
         NavManager.LocationChanged += OnLocationChanged;
@@ -241,7 +245,8 @@
             NavManager.NavigateTo("/auth");
             return;
         }
-        
+
+        await FavoriteVM.ToggleFavoriteAsync(product.Id);
         product.IsFavorite = !product.IsFavorite;
         StateHasChanged();
     }
@@ -254,7 +259,7 @@
         if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
             return photoPath;
         
-        return $"https://localhost:7027{photoPath}";
+        return $"http://localhost:7027{photoPath}";
     }
 
     [JSInvokable]
@@ -280,8 +285,14 @@
     }
 
 
+    private void OnCurrencyChanged(string currency)
+    {
+        StateHasChanged();
+    }
+
     public void Dispose()
     {
+        CurrencyService.CurrencyChanged -= OnCurrencyChanged;
         NavManager.LocationChanged -= OnLocationChanged;
         dotNetRef?.Dispose();
     }

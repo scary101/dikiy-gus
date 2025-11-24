@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+
   <ItemGroup>
     <PackageReference Include="Blazicons.Lucide" Version="1.13.35" />
     <PackageReference Include="Blazored.LocalStorage" Version="4.5.0" />

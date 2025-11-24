@@ -138,8 +138,10 @@
 
     private void SetLast30Days()
     {
-        dateTo = DateTime.UtcNow.Date;
-        dateFrom = dateTo.Value.AddDays(-30);
+		// Include current day by extending the end date by +1 day
+		var today = DateTime.UtcNow.Date;
+		dateTo = today.AddDays(2);
+		dateFrom = today.AddDays(-30);
     }
 
     private async Task LoadData()
@@ -170,7 +172,13 @@
 
     private async Task ExportChartPdf()
     {
-        await JSRuntime.InvokeVoidAsync("walletChart.exportChartPdf", "earningsChart", $"earnings_{DateTime.UtcNow:yyyyMMdd}.pdf", "Доходы по дням");
+		var today = DateTime.UtcNow.Date;
+		var from = (dateFrom ?? today.AddDays(-30)).ToString("dd.MM.yyyy");
+		// dateTo у нас смещена на +1-2 для включения текущего дня — для отображения в заголовке вернём на 1 день назад
+		var toDisplay = (dateTo ?? today);
+		var to = toDisplay.AddDays(-1).ToString("dd.MM.yyyy");
+		var title = $"График начислений на кошелек за {from} — {to}";
+		await JSRuntime.InvokeVoidAsync("walletChart.exportChartPdf", "earningsChart", $"earnings_{DateTime.UtcNow:yyyyMMdd}.pdf", title);
     }
 
     private async Task ExportCsv()

@@ -1,4 +1,9 @@
-﻿<Router AppAssembly="@typeof(App).Assembly">
+﻿@using Microsoft.AspNetCore.Components.Routing
+@inject NavigationManager NavManager
+@inject GusWeb.Service.IRoutePermissionsService RoutePermissions
+@inject IAuthService AuthService
+
+<Router AppAssembly="@typeof(App).Assembly" OnNavigateAsync="HandleNavigateAsync">
     <Found Context="routeData">
         <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
         <FocusOnNavigate RouteData="@routeData" Selector="h1" />
@@ -10,3 +15,21 @@
         </LayoutView>
     </NotFound>
 </Router>
+
+@code {
+	private async Task HandleNavigateAsync(NavigationContext context)
+	{
+		var relative = context.Path ?? string.Empty;
+		var allowed = await RoutePermissions.IsRouteAllowedAsync(relative);
+		if (!allowed)
+		{
+			var token = await AuthService.GetTokenAsync();
+			var target = string.IsNullOrEmpty(token) ? "/auth" : "/";
+
+			if (!string.Equals("/" + relative.TrimStart('/'), target, StringComparison.OrdinalIgnoreCase))
+			{
+				NavManager.NavigateTo(target, replace: true);
+			}
+		}
+	}
+}

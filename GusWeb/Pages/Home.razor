@@ -5,6 +5,8 @@
 @inject IJSRuntime JSRuntime
 @inject NavigationManager NavManager
 @inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
+@inject GusWeb.Client.ViewModels.FavoritesViewModel FavoriteVM
+@inject GusWeb.Service.CurrencyService CurrencyService
 @implements IAsyncDisposable
 
 <PageTitle>Главная - GusWeb</PageTitle>
@@ -55,10 +57,10 @@
                             
                             <div class="product-info">
                                 <div class="product-price">
-                                    <span class="current-price">@product.Price.ToString("N0") ₽</span>
+                                    <span class="current-price">@CurrencyService.FormatPrice(product.Price)</span>
                                     @if (product.Price < 100)
                                     {
-                                        <span class="original-price">@((product.Price * 1.5m).ToString("N0")) ₽</span>
+                                        <span class="original-price">@CurrencyService.FormatPrice(product.Price * 1.5m)</span>
                                         <span class="discount-percent">-33%</span>
                                     }
                                 </div>
@@ -129,6 +131,7 @@
 </div>
 
 @code {
+
     private DotNetObjectReference<Home>? dotNetRef;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -136,6 +139,7 @@
         if (firstRender)
         {
             dotNetRef = DotNetObjectReference.Create(this);
+            CurrencyService.CurrencyChanged += OnCurrencyChanged;
             await JSRuntime.InvokeVoidAsync("infiniteScroll.init", dotNetRef);
             await CatalogViewModel.LoadInitialProductsAsync();
             // Устанавливаем начальное состояние
@@ -152,9 +156,10 @@
             NavManager.NavigateTo("/auth");
             return;
         }
-        
+
         product.IsFavorite = !product.IsFavorite;
-        // Здесь можно добавить логику для сохранения в избранное
+
+        await FavoriteVM.ToggleFavoriteAsync(product.Id);
         StateHasChanged();
     }
 
@@ -171,7 +176,7 @@
         if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
             return photoPath;
         
-        return $"https://localhost:7027{photoPath}";
+        return $"http://localhost:7027{photoPath}";
     }
 
     [JSInvokable]
@@ -192,8 +197,14 @@
         return CatalogViewModel.HasMoreData;
     }
 
+    private void OnCurrencyChanged(string currency)
+    {
+        StateHasChanged();
+    }
+
     public async ValueTask DisposeAsync()
     {
+        CurrencyService.CurrencyChanged -= OnCurrencyChanged;
         if (dotNetRef != null)
         {
             await JSRuntime.InvokeVoidAsync("infiniteScroll.dispose");

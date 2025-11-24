@@ -6,6 +6,8 @@
 @inject IJSRuntime JSRuntime
 @inject NavigationManager NavManager
 @inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
+@inject GusWeb.Client.ViewModels.FavoritesViewModel FavoriteVM
+@inject GusWeb.Service.CurrencyService CurrencyService
 @implements IDisposable
 @using Microsoft.AspNetCore.WebUtilities;
 
@@ -77,14 +79,14 @@
                             </div>
                             
                             <div class="product-info">
-                                <div class="product-price">
-                                    <span class="current-price">@product.Price.ToString("N0") ₽</span>
-                                    @if (product.Price < 100)
-                                    {
-                                        <span class="original-price">@((product.Price * 1.5m).ToString("N0")) ₽</span>
-                                        <span class="discount-percent">-33%</span>
-                                    }
-                                </div>
+                            <div class="product-price">
+                                <span class="current-price">@CurrencyService.FormatPrice(product.Price)</span>
+                                @if (product.Price < 100)
+                                {
+                                    <span class="original-price">@CurrencyService.FormatPrice(product.Price * 1.5m)</span>
+                                    <span class="discount-percent">-33%</span>
+                                }
+                            </div>
                                 
                                 <div class="product-title">@product.Name</div>
                                 
@@ -151,6 +153,7 @@
 </div>
 
 @code {
+
     [Parameter]
     public int CategoryId { get; set; }
 
@@ -164,6 +167,7 @@
         await JSRuntime.InvokeVoidAsync("infiniteScroll.init", dotNetRef);
 
         NavManager.LocationChanged += OnLocationChanged;
+        CurrencyService.CurrencyChanged += OnCurrencyChanged;
 
         await LoadCategoryProducts();
     }
@@ -187,7 +191,7 @@
             // Попытаемся получить название категории
             var allCategories = await CatalogViewModel.GetParentCategoriesAsync();
             var category = allCategories?.FirstOrDefault(c => c.Id == CategoryId);
-            
+
             if (category == null)
             {
                 // Попробуем найти в подкатегориях
@@ -213,7 +217,7 @@
         if (CatalogViewModel.CurrentCategoryId.HasValue)
         {
             NavManager.NavigateTo($"/category/{CategoryId}?sort={CatalogViewModel.CurrentSortBy}");
-            
+
             await CatalogViewModel.LoadInitialProductsByCategoryAsync(CategoryId, CatalogViewModel.CurrentSortBy);
             await JSRuntime.InvokeVoidAsync("infiniteScroll.setHasMoreData", CatalogViewModel.HasMoreData);
             StateHasChanged();
@@ -233,7 +237,8 @@
             NavManager.NavigateTo("/auth");
             return;
         }
-        
+
+        await FavoriteVM.ToggleFavoriteAsync(product.Id);
         product.IsFavorite = !product.IsFavorite;
         StateHasChanged();
     }
@@ -246,7 +251,7 @@
         if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
             return photoPath;
         
-        return $"https://localhost:7027{photoPath}";
+        return $"http://localhost:7027{photoPath}";
     }
 
     [JSInvokable]
@@ -266,6 +271,11 @@
         return CatalogViewModel.HasMoreData;
     }
 
+    private void OnCurrencyChanged(string currency)
+    {
+        StateHasChanged();
+    }
+
     private async void OnLocationChanged(object? sender, LocationChangedEventArgs e)
     {
         await LoadCategoryProducts();
@@ -275,6 +285,7 @@
     public void Dispose()
     {
         NavManager.LocationChanged -= OnLocationChanged;
+        CurrencyService.CurrencyChanged -= OnCurrencyChanged;
         dotNetRef?.Dispose();
     }
 }

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\GusWeb.csproj": {}
+    "C:\\Users\\meloc\\Desktop\\itog\\GusWeb\\GusWeb\\GusWeb.csproj": {}
   },
   "projects": {
-    "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\GusWeb.csproj": {
+    "C:\\Users\\meloc\\Desktop\\itog\\GusWeb\\GusWeb\\GusWeb.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\GusWeb.csproj",
+        "projectUniqueName": "C:\\Users\\meloc\\Desktop\\itog\\GusWeb\\GusWeb\\GusWeb.csproj",
         "projectName": "GusWeb",
-        "projectPath": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\GusWeb.csproj",
+        "projectPath": "C:\\Users\\meloc\\Desktop\\itog\\GusWeb\\GusWeb\\GusWeb.csproj",
         "packagesPath": "C:\\Users\\meloc\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\meloc\\source\\repos\\GusWeb\\GusWeb\\obj\\",
+        "outputPath": "C:\\Users\\meloc\\Desktop\\itog\\GusWeb\\GusWeb\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

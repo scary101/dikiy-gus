@@ -1,15 +1,12 @@
 ﻿<link href="css/sidebar.css" rel="stylesheet" />
 
-<nav class="sidebar">
+<nav class="sidebar" role="navigation" aria-label="Боковое меню">
     <ul class="menu-list">
         <li @onclick="GoToProfile">Профиль</li>
         <li @onclick="GoToActiveOrders">Активные заказы</li>
         <li @onclick="GoToOrderHistory">История заказов</li>
         <li @onclick="GoToMyReviews">Мои отзывы</li>
-        <li @onclick="GoToAccountList">Аккаунты пользователей</li>
-        <li @onclick="GoToAudit">Аудит</li>
-        <li @onclick="GoToDataTools">Работа с данными</li>
-        @if (userRole == "User")
+        @if (userRole == "Client")
         {
             <li @onclick="GoToBecomeSeller">Стать продавцом</li>
         }
@@ -28,7 +25,7 @@
             <li @onclick="GoToWarehouseSupplies">Управление поставками</li>
         }
 
-        @if (userRole == "Delivery")
+        @if (userRole == "Deliver")
         {
             <li @onclick="GoToDeliveryOrders">Управление заказами</li>
         }
@@ -47,7 +44,7 @@
 </nav>
 
 @code {
-    private string userRole;
+    private string? userRole;
 
     [Inject] private GusWeb.Client.ViewModels.ProfileViewModel ProfileVM { get; set; } = null!;
 

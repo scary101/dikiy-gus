@@ -13,141 +13,141 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = browser
 build_property.RootNamespace = GusWeb
 build_property.RootNamespace = GusWeb
-build_property.ProjectDir = C:\Users\meloc\source\repos\GusWeb\GusWeb\
+build_property.ProjectDir = C:\Users\meloc\Desktop\itog\GusWeb\GusWeb\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = false
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\meloc\source\repos\GusWeb\GusWeb
+build_property.MSBuildProjectDirectory = C:\Users\meloc\Desktop\itog\GusWeb\GusWeb
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/App.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/App.razor]
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Layout/AuthLayout.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Layout/AuthLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XEF1dGhMYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Layout/Header.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Layout/Header.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XEhlYWRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Layout/MainLayout.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Layout/Sidebar.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Layout/Sidebar.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XFNpZGViYXIucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Accounts.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Accounts.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWNjb3VudHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/ActiveOrders.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/ActiveOrders.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWN0aXZlT3JkZXJzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Audit.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Audit.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXVkaXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Auth.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Auth.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Cart.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Cart.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2FydC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Catalog.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Catalog.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2F0YWxvZy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Category.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Category.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2F0ZWdvcnkucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Checkout.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Checkout.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hlY2tvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/DataTools.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/DataTools.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGF0YVRvb2xzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/DeliveryOrders.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/DeliveryOrders.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGVsaXZlcnlPcmRlcnMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Favorites.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Favorites.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRmF2b3JpdGVzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Home.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/MyProducts.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/MyProducts.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTXlQcm9kdWN0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/MyReviews.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/MyReviews.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTXlSZXZpZXdzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/MySupplies.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/MySupplies.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTXlTdXBwbGllcy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/OrderHistory.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/OrderHistory.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3JkZXJIaXN0b3J5LnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/ProductDetail.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/ProductDetail.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZHVjdERldGFpbC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Profile.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Profile.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/RegisterSeller.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/RegisterSeller.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmVnaXN0ZXJTZWxsZXIucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/ResetPassword.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/ResetPassword.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmVzZXRQYXNzd29yZC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Search.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Search.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VhcmNoLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/SellerProfile.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/SellerProfile.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2VsbGVyUHJvZmlsZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Shop.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Shop.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hvcC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/Wallet.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/Wallet.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV2FsbGV0LnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/WarehouseOrders.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/WarehouseOrders.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV2FyZWhvdXNlT3JkZXJzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/Pages/WarehouseSupplies.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/Pages/WarehouseSupplies.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV2FyZWhvdXNlU3VwcGxpZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/meloc/source/repos/GusWeb/GusWeb/_Imports.razor]
+[C:/Users/meloc/Desktop/itog/GusWeb/GusWeb/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 

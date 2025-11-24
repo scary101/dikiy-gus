@@ -5,6 +5,7 @@
 @inject IJSRuntime JSRuntime
 @inject NavigationManager NavManager
 @inject GusWeb.Client.ViewModels.ProfileViewModel ProfileVM
+@inject GusWeb.Client.ViewModels.FavoritesViewModel FavoriteVM
 @implements IDisposable
 @using Microsoft.AspNetCore.WebUtilities;
 
@@ -189,6 +190,7 @@
 </div>
 
 @code {
+
     [Parameter]
     public int EntrepreneurId { get; set; }
 
@@ -267,7 +269,8 @@
             NavManager.NavigateTo("/auth");
             return;
         }
-        
+
+        await FavoriteVM.ToggleFavoriteAsync(product.Id);
         product.IsFavorite = !product.IsFavorite;
         StateHasChanged();
     }
@@ -280,7 +283,7 @@
         if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
             return photoPath;
         
-        return $"https://localhost:7027{photoPath}";
+        return $"http://localhost:7027{photoPath}";
     }
 
     [JSInvokable]

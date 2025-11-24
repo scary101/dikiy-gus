@@ -162,7 +162,46 @@
             await ensureJsPdfLoaded();
             const canvas = document.getElementById(canvasId);
             if (!canvas) { return; }
-            const imgData = canvas.toDataURL('image/png', 1.0);
+            // Compose an offscreen canvas with title (to support Cyrillic without custom PDF fonts)
+            const titleText = (title || '').toString();
+            const titlePadding = 20;
+            const titleHeight = titleText ? 40 : 0;
+            const composed = document.createElement('canvas');
+            // Match source canvas width, extend height for title
+            composed.width = canvas.width;
+            composed.height = canvas.height + titleHeight;
+            const cctx = composed.getContext('2d');
+            // Background
+            cctx.fillStyle = '#ffffff';
+            cctx.fillRect(0, 0, composed.width, composed.height);
+            // Draw title
+            if (titleText) {
+                cctx.fillStyle = '#111111';
+                cctx.font = 'bold 20px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif';
+                cctx.textBaseline = 'top';
+                // Wrap long title
+                const maxWidth = composed.width - titlePadding * 2;
+                const words = titleText.split(' ');
+                let line = '';
+                let y = titlePadding - 8;
+                const lineHeight = 24;
+                for (let i = 0; i < words.length; i++) {
+                    const testLine = line ? line + ' ' + words[i] : words[i];
+                    const metrics = cctx.measureText(testLine);
+                    if (metrics.width > maxWidth && line) {
+                        cctx.fillText(line, titlePadding, y);
+                        line = words[i];
+                        y += lineHeight;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (line) cctx.fillText(line, titlePadding, y);
+            }
+            // Draw chart image
+            cctx.drawImage(canvas, 0, titleHeight, canvas.width, canvas.height);
+
+            const composedImg = composed.toDataURL('image/png', 1.0);
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF('p', 'mm', 'a4');
             const pageWidth = doc.internal.pageSize.getWidth();
@@ -170,17 +209,11 @@
 
             const margin = 10;
             const availableWidth = pageWidth - margin * 2;
-            // Calculate height keeping aspect ratio
-            const ratio = canvas.height ? (canvas.width / canvas.height) : (16 / 9);
+            const ratio = composed.height ? (composed.width / composed.height) : (16 / 9);
             const imgWidth = availableWidth;
             const imgHeight = imgWidth / ratio;
-
-            if (title) {
-                doc.setFontSize(14);
-                doc.text(String(title), margin, margin + 2);
-            }
-            const y = title ? margin + 8 : margin;
-            doc.addImage(imgData, 'PNG', margin, y, imgWidth, Math.min(imgHeight, pageHeight - y - margin));
+            const y = margin;
+            doc.addImage(composedImg, 'PNG', margin, y, imgWidth, Math.min(imgHeight, pageHeight - y - margin));
             const bytes = doc.output('arraybuffer');
             window.downloadFile(filename || 'earnings.pdf', new Uint8Array(bytes), 'application/pdf');
         },

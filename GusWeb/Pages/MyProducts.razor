@@ -111,7 +111,7 @@
 
                     <div class="form-group">
                         <label>Родительская категория *</label>
-                        <InputSelect @bind-Value="selectedParentCategoryId" @bind-Value:after="LoadSubCategories" class="input">
+                        <InputSelect @bind-Value="selectedParentCategoryId" @bind-Value:after="async () => await LoadSubCategories()" class="input">
                             <option value="0">Выберите родительскую категорию</option>
                             @if (parentCategories != null)
                             {
@@ -127,7 +127,7 @@
                     {
                         <div class="form-group">
                             <label>Подкатегория *</label>
-                            <InputSelect @bind-Value="productForm.CategoryId" @bind-Value:after="LoadCharacteristicsForCategory" class="input">
+                            <InputSelect @bind-Value="productForm.CategoryId" @bind-Value:after="async () => await LoadCharacteristicsForCategory()" class="input">
                                 <option value="0">Выберите подкатегорию</option>
                                 @foreach (var subCat in subCategories)
                                 {
@@ -144,17 +144,16 @@
                             <label>Характеристики товара</label>
                             @for (int i = 0; i < characteristics.Count; i++)
                             {
+                                var index = i;
                                 var characteristic = characteristics[i];
-                                var index = i; // Capture index for closure
                                 var placeHolderText = $"Введите значение {characteristic.Name}";
                                 <div class="characteristic-input">
                                     <label>@characteristic.Name @(characteristic.Unit != null ? $"({characteristic.Unit})" : "") *</label>
                                     <input type="text"
                                            value="@GetCharacteristicValue(index)"
-                                           @oninput="(e) => SetCharacteristicValue(index, ((ChangeEventArgs)e).Value?.ToString() ?? string.Empty)"
+                                           @oninput="@(e => SetCharacteristicValue(index, e.Value?.ToString() ?? string.Empty))"
                                            class="input"
                                            placeholder="@placeHolderText" />
-
                                 </div>
                             }
                         </div>
@@ -190,6 +189,7 @@
     </div>
 }
 
+
 <!-- Модальное окно подтверждения удаления -->
 @if (showDeleteConfirm)
 {
@@ -206,6 +206,7 @@
 }
 
 @code {
+
     private List<ProductListDto>? products;
     private List<CategoryDto>? parentCategories;
     private List<CategoryDto>? subCategories;
@@ -226,56 +227,18 @@
         await LoadData();
     }
 
-    [JSInvokable]
-    public void HandleAltN()
-    {
-        if (!showProductModal && !showDeleteConfirm)
-        {
-            InvokeAsync(() => OpenAddProductModal());
-            StateHasChanged();
-        }
-    }
-
-    [JSInvokable]
-    public void HandleCtrlS()
-    {
-        if (showProductModal)
-        {
-            InvokeAsync(async () => { await SaveProduct(); StateHasChanged(); });
-        }
-    }
-
-    [JSInvokable]
-    public void HandleEscape()
-    {
-        if (showProductModal)
-        {
-            CloseProductModal();
-            StateHasChanged();
-        }
-        else if (showDeleteConfirm)
-        {
-            showDeleteConfirm = false;
-            StateHasChanged();
-        }
-    }
-
-    [JSInvokable]
-    public void HandleCtrlQ()
-    {
-        JSRuntime.InvokeVoidAsync("hotkeys.showHelp");
-    }
+    // Hotkeys handlers removed
 
 
     private string GetImageUrl(string? photoPath)
     {
         if (string.IsNullOrEmpty(photoPath))
             return string.Empty;
-        
+
         if (photoPath.StartsWith("http://") || photoPath.StartsWith("https://"))
             return photoPath;
-        
-        var baseUrl = "https://localhost:7027";
+
+        var baseUrl = "http://localhost:7027";
         return $"{baseUrl}{photoPath}";
     }
 
@@ -343,9 +306,9 @@
     private async Task OpenEditProductModal(ProductListDto product)
     {
         editingProduct = product;
-        
+
         var fullProduct = await ProductVM.GetProductByIdAsync(product.Id);
-        
+
         if (fullProduct != null)
         {
             productForm = new ProductCreateDto
@@ -356,16 +319,20 @@
                 CategoryId = 0,
                 IsActive = fullProduct.IsActive,
             };
-            
+            if (productForm.IsActive == null)
+            {
+                productForm.IsActive = false;
+            }
+
             if (!string.IsNullOrEmpty(fullProduct.CategoryName))
             {
                 var allCategories = await CategoriesVM.GetAllCategoriesAsync();
                 var category = allCategories?.FirstOrDefault(c => c.Name == fullProduct.CategoryName);
-                
+
                 if (category != null)
                 {
                     productForm.CategoryId = category.Id;
-                    
+
                     if (category.ParentId.HasValue)
                     {
                         var parentCategory = allCategories?.FirstOrDefault(c => c.Id == category.ParentId.Value);
@@ -373,7 +340,7 @@
                         {
                             selectedParentCategoryId = parentCategory.Id;
                             await LoadSubCategories();
-                            
+
                             await LoadCharacteristicsForCategory();
 
                             if (fullProduct.Characteristics != null && characteristics != null)
@@ -396,7 +363,7 @@
                         parentCategories = await CategoriesVM.GetParentCategoriesAsync();
                         selectedParentCategoryId = category.Id;
                         await LoadSubCategories();
-                        
+
                         if (productForm.CategoryId > 0)
                         {
                             await LoadCharacteristicsForCategory();
@@ -416,7 +383,7 @@
                 IsActive = product.IsActive,
             };
         }
-        
+
         selectedFile = null;
         if (selectedParentCategoryId == 0)
         {
@@ -424,7 +391,7 @@
             characteristics = null;
             characteristicValues = new List<string>();
         }
-        
+
         showProductModal = true;
         StateHasChanged();
     }
@@ -454,23 +421,25 @@
         if (characteristics != null && characteristicValues.Any() && characteristics.Count == characteristicValues.Count)
         {
             var allCharacteristics = await CharacteristicVM.GetAllCharacteristicsAsync();
-            
+
             productForm.Characteristics = new List<ProductCharacteristicCreateDto>();
             for (int i = 0; i < characteristics.Count; i++)
             {
                 if (!string.IsNullOrWhiteSpace(characteristicValues[i]))
                 {
                     var characteristic = allCharacteristics?.FirstOrDefault(c => c.Name == characteristics[i].Name);
-                    if (characteristic != null)
+                    if (characteristics != null && characteristicValues.Count == characteristics.Count)
                     {
-                        var characteristicId = characteristics[i].Name.GetHashCode();
-                        
-                        productForm.Characteristics.Add(new ProductCharacteristicCreateDto
-                        {
-                            CharacteristicId = characteristicId,
-                            Value = characteristicValues[i]
-                        });
+                        productForm.Characteristics = characteristics
+                            .Select((c, i) => new ProductCharacteristicCreateDto
+                            {
+                                CharacteristicId = c.Id,
+                                Value = characteristicValues[i]
+                            })
+                            .Where(c => !string.IsNullOrWhiteSpace(c.Value))
+                            .ToList();
                     }
+
                 }
             }
         }
@@ -506,7 +475,15 @@
     private async Task DeleteConfirmed()
     {
         showDeleteConfirm = false;
-        await LoadData();
+        var success = await ProductVM.DeleteProductAsync(productIdToDelete);
+        if (success)
+        {
+            await LoadData();
+        }
+        else
+        {
+            await JSRuntime.InvokeVoidAsync("alert", "Не удалось удалить товар");
+        }
         StateHasChanged();
     }
 }

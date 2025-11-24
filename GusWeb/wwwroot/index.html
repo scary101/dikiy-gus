@@ -19,9 +19,16 @@
     <script src="js/downloadHelper.js"></script>
     <script src="js/infinite-scroll.js"></script>
     <script src="js/theme.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/hotkeys.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <script src="js/walletChart.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            try { window.hotkeys && window.hotkeys.init(); } catch (e) { console.warn(e); }
+        });
+    </script>
 </head>
 
 <body>
